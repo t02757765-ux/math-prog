@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""MathProg başlatıcı betiği:  ./bin/mp dosya.mp   veya   ./bin/mp  (REPL)"""
+
+import os
+import sys
+
+# Depo kökünü yol ekle ki 'mathprog' paketi bulunsun
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from mathprog.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())
