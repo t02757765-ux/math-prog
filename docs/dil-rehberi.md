@@ -1,0 +1,249 @@
+# MathProg Dil Rehberi
+
+MathProg, matematik hesabı için tasarlanmış küçük bir programlama dilidir.
+Anahtar kelimeleri hem Türkçe hem İngilizcedir; `yaz 2+2` ile `print 2+2` aynıdır.
+
+Bu belge dilin tam sözdizimini ve çalışma kurallarını anlatır.
+
+---
+
+## 1. Hızlı hatırlatma
+
+```
+# Yorum satırları # ile başlar
+x = 5                    # değişken atama
+yaz x ^ 2 + 1            # ekrana yaz: 26
+```
+
+Program çalıştırmak:
+
+```bash
+python -m mathprog dosya.mp          # dosya çalıştır
+python -m mathprog -c "yaz 2+2"      # doğrudan kod
+python -m mathprog                   # etkileşimli kabuk (REPL)
+./bin/mp dosya.mp                    # başlatıcı betikle
+```
+
+---
+
+## 2. Değerler ve değişkenler
+
+| Tür | Örnek | Açıklama |
+|-----|-------|----------|
+| Sayı | `42`, `3.14` | Tam sayılar tam kalır; ondalıklar float'tır |
+| Metin | `"merhaba"` | Çift tırnak içinde; `\n`, `\t`, `\"`, `\\` kaçışları destekli |
+| Bool | `dogru` / `yanlis` (`true` / `false`) | Mantık değerleri |
+| bos | bir fonksiyon `dondur` etmezse | `bos` olarak yazdırılır |
+
+Değişken adları harf veya `_` ile başlar; harf, rakam ve `_` içerebilir
+(Türkçe harfler de olabilir: `öğrenci_sayısı`).
+
+```
+ad = "Ali"
+not = 85            # dikkat: 'not'/'degil' anahtar kelime olduğundan kullanılamaz
+puan = not          # HATA!  ->  puan_not = 85 gibi bir ad seçin
+```
+
+Atama bir ifade **değildir**: `x = y = 3` yazılamaz.
+
+---
+
+## 3. Operatörler ve öncelik
+
+Yüksekten düşüğe:
+
+| Öncelik | Operatör | Açıklama |
+|---------|----------|----------|
+| 1 | `( ... )` | parantez |
+| 2 | `^` | üs (sağa bağlı: `2^3^2` = `2^(3^2)` = 512) |
+| 3 | `-x`, `+x` (tekli) | işaret (dikkat: `-2^2` = `-(2^2)` = -4) |
+| 4 | `*`, `/`, `%` | çarpma, bölme, mod |
+| 5 | `+`, `-` | toplama, çıkarma |
+| 6 | `==`, `!=`, `<`, `<=`, `>`, `>=` | karşılaştırma (zincirlenemez!) |
+| 7 | `degil` / `not` | mantık değil |
+| 8 | `ve` / `and` | mantık ve (kısa devre) |
+| 9 | `veya` / `or` | mantık veya (kısa devre) |
+
+Kurallar:
+
+- `+` sayı+sayı veya metin+metin olur: `"a" + "b"` → `ab`.
+- `*` metni çoğaltır: `"ha" * 3` → `hahaha`.
+- `/` her zaman ondalıklı sonuç verir: `10 / 4` → `2.5`.
+- `%` kalanı verir: `17 % 5` → `2`.
+- Karşılaştırmalar **zincirlenmez**: `0 < x < 20` hata verir;
+  `(0 < x) ve (x < 20)` yazın.
+- `dogru == 1` → `yanlış`: bool ile sayı eşit değildir.
+
+---
+
+## 4. Durumlar (statements)
+
+Her durum tek satırda başlar; bloklar `son` ile kapatılır.
+
+### 4.1 Ekrana yazma
+
+```
+yaz "merhaba"            # merhaba
+yaz "x =", x             # öğeler boşlukla birleşir: x = 5
+yaz                      # boş satır
+```
+
+### 4.2 Girdi alma
+
+```
+oku sayi                       # sayıysa sayı olarak saklanır
+oku "Adınız? ", isim           # soru metniyle birlikte
+```
+
+### 4.3 Koşul
+
+```
+eger x > 0
+    yaz "pozitif"
+degilse eger x == 0
+    yaz "sıfır"
+degilse
+    yaz "negatif"
+son
+```
+
+### 4.4 Döngüler
+
+```
+# koşullu döngü
+dongu i < 10
+    i = i + 1
+son
+
+# N kez tekrar
+tekrar 5
+    yaz "tekrar!"
+son
+
+# döngüden çıkış / adım atlama
+dongu dogru
+    ...
+    eger bitti
+        cik          # döngüyü kır (break)
+    son
+    eger atlama
+        devam        # sonraki adıma geç (continue)
+    son
+son
+```
+
+### 4.5 Fonksiyonlar
+
+```
+# tek satırık gövde
+fonk kare(x) = x ^ 2
+
+# blok gövde (dondur ile çıkış)
+fonk faktoriyel(n)
+    eger n <= 1
+        dondur 1
+    son
+    dondur n * faktoriyel(n - 1)
+son
+
+yaz kare(5)        # 25
+yaz faktoriyel(5)  # 120
+```
+
+Kurallar:
+
+- Fonksiyonlar özyinelemelidir (kendilerini çağırabilir).
+- `dondur` yoksa fonksiyon `bos` döner.
+- Fonksiyonda **var olan** bir değişkene atama dışarıyı etkiler;
+  **yeni** değişken fonksiyona özgü kalır (lexical scope).
+- Parametre sayısı uyuşmazsa hata verilir.
+
+---
+
+## 5. Yerleşik fonksiyonlar ve sabitler
+
+### Matematik
+
+| Türkçe | İngilizce | Örnek | Sonuç |
+|--------|-----------|-------|-------|
+| `karekok(x)` | `sqrt(x)` | `karekok(9)` | `3` |
+| `mutlak(x)` | `abs(x)` | `mutlak(-4)` | `4` |
+| `us(x, y)` | `pow(x, y)` | `us(2, 10)` | `1024` |
+| `yuvarla(x)` | `round(x)` | `yuvarla(3.14159, 2)` | `3.14` |
+| `taban(x)` | `floor(x)` | `taban(2.7)` | `2` |
+| `tavan(x)` | `ceil(x)` | `tavan(2.1)` | `3` |
+| `tamsayi(x)` | `int(x)` | `tamsayi(2.9)` | `2` |
+| `min(a, b, ...)` | | `min(3, 1, 2)` | `1` |
+| `max(a, b, ...)` | | `max(3, 1, 2)` | `3` |
+| `rastgele(n)` | | `rastgele(6)` | 0..5 arası rastgele |
+
+### Logaritma ve trigonometri
+
+| İşlev | Açıklama |
+|-------|----------|
+| `ln(x)` | doğal logaritma |
+| `log(x)` | 10 tabanında logaritma |
+| `log(x, t)` | t tabanında logaritma |
+| `sin(x)`, `cos(x)`, `tan(x)` | trigonometrik (radyan cinsinden) |
+| `asin(x)`, `acos(x)`, `atan(x)` | ters trigonometrik |
+| `derece(x)` | radyan → derece |
+| `radyan(x)` | derece → radyan |
+
+### Metin ve dönüşüm
+
+| İşlev | Açıklama |
+|-------|----------|
+| `uzunluk(s)` / `len(s)` | metnin uzunluğu |
+| `yazi(x)` / `str(x)` | değeri metne çevirir |
+
+### Sabitler
+
+| Ad | Değer |
+|----|-------|
+| `pi` | 3.141592653589793 |
+| `e` | 2.718281828459045 |
+| `tau` | 6.283185307179586 |
+
+---
+
+## 6. REPL (etkileşimli kabuk) komutları
+
+| Komut | Açıklama |
+|-------|----------|
+| `yardim` | yardımı gösterir |
+| `liste` | tanımlı değişkenleri listeler |
+| `temizle` | bütün değişkenleri siler |
+| `cikis` | kabuktan çıkar (Ctrl+D da olur) |
+
+REPL'de bloklar birden çok satıra yazılabilir; kabuk `son` gelene kadar
+`...` ile devamını bekler. Değişkenler ve fonksiyonlar oturum boyunca kalıcıdır.
+
+---
+
+## 7. Hatalar
+
+MathProg üç aşamalı hata verir ve hepsinde satır numarasını gösterir:
+
+```
+Kaynak Kod Hatası (satır 3): geçersiz karakter '@'
+Çözümleme Hatası (satır 5): eger bloğu 'son' ile kapatılmalı
+Çalışma Zamanı Hatası (satır 2): tanımsız değişken: 'xyz'
+```
+
+- **Kaynak Kod Hatası**: lexer karakterleri okuyamadı.
+- **Çözümleme Hatası**: sözdizimi kuralı bozuk.
+- **Çalışma Zamanı Hatası**: kod çalıştı ama geçersiz işlem yapıldı
+  (sıfıra bölme, tanımsız değişken, tip uyuşmazlığı ...).
+
+Hata programı durdurur; REPL'de ortam bozulmadan devam edilir.
+
+---
+
+## 8. Dilin sınırları (şimdilik)
+
+- Dizi/liste türü yoktur.
+- Dosya giriş/çıkışı yoktur.
+- Modül (kütüphane) sistemi yoktur.
+- Metinler değişmezdir (yeniden birleştirmeyle çalışılır).
+
+Bunlar yol haritasındadır; bkz. [mimari.md](mimari.md) ve README.

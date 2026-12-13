@@ -1,0 +1,94 @@
+"""Uçtan uca testler: örnek dosyalar ve CLI davranışı."""
+
+import io
+import os
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+
+from mathprog.cli import main, run_source
+
+DEPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ORNEKLER = os.path.join(DEPO, "examples")
+
+
+def dosya_calistir(ad, girdiler=None):
+    """Örnek dosyayı çalıştırır, (çıktı, çıkış kodu) döndürür."""
+    with open(os.path.join(ORNEKLER, ad), encoding="utf-8") as f:
+        kaynak = f.read()
+    cikti = io.StringIO()
+    girdiler = iter(girdiler or [])
+    with redirect_stdout(cikti):
+        kod = run_source(kaynak, filename=ad,
+                         input_fn=lambda _p="": next(girdiler),
+                         output_fn=lambda m, end="\n": print(m, end=end))
+    return cikti.getvalue(), kod
+
+
+class TestOrnekDosyalar(unittest.TestCase):
+    def test_merhaba(self):
+        cikti, kod = dosya_calistir("merhaba.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("Merhaba, Dünya!", cikti)
+        self.assertIn("6 x 7 = 42", cikti)
+
+    def test_fonksiyonlar(self):
+        cikti, kod = dosya_calistir("fonksiyonlar.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("5! = 120", cikti)
+        self.assertIn("10! = 3628800", cikti)
+
+    def test_kosullar(self):
+        cikti, kod = dosya_calistir("kosullar.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("-7 negatiftir", cikti)
+
+    def test_donguler(self):
+        cikti, kod = dosya_calistir("donguler.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("1..100 toplamı = 5050", cikti)
+        self.assertIn("10 çift", cikti)
+
+    def test_fibonacci(self):
+        cikti, kod = dosya_calistir("fibonacci.mp")
+        self.assertEqual(kod, 0)
+        # İki yöntem de aynı seriyi üretmeli
+        self.assertEqual(cikti.count("377"), 2)
+
+    def test_etkilesimli(self):
+        cikti, kod = dosya_calistir("etkilesimli.mp", girdiler=["Ali", "9"])
+        self.assertEqual(kod, 0)
+        self.assertIn("Merhaba, Ali!", cikti)
+        self.assertIn("81", cikti)
+
+
+class TestCLI(unittest.TestCase):
+    def test_c_flag(self):
+        cikti = io.StringIO()
+        with redirect_stdout(cikti):
+            kod = main(["-c", "yaz 2+2"])
+        self.assertEqual(kod, 0)
+        self.assertEqual(cikti.getvalue().strip(), "4")
+
+    def test_hatali_kod_cikis_kodu(self):
+        hata = io.StringIO()
+        with redirect_stderr(hata):
+            kod = main(["-c", "yaz 1/0"])
+        self.assertEqual(kod, 1)
+        self.assertIn("Hata", hata.getvalue())
+
+    def test_olmayan_dosya(self):
+        hata = io.StringIO()
+        with redirect_stderr(hata):
+            kod = main(["olmayan_dosya.mp"])
+        self.assertEqual(kod, 2)
+
+    def test_surum(self):
+        cikti = io.StringIO()
+        with redirect_stdout(cikti):
+            kod = main(["--surum"])
+        self.assertEqual(kod, 0)
+        self.assertIn("MathProg", cikti.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
