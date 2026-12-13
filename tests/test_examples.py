@@ -80,6 +80,23 @@ class TestOrnekDosyalar(unittest.TestCase):
         self.assertIn("Sonuç: 14", cikti)
         self.assertIn("pay-payda sadeleşti", cikti)
 
+    def test_matris(self):
+        cikti, kod = dosya_calistir("matris.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("[1  2]", cikti)            # matris gösterimi
+        self.assertIn("det(A) = -2", cikti)
+        self.assertIn("A(2, 1) = 3", cikti)       # 1 tabanlı indeks
+        self.assertIn("3/5", cikti)               # kesin kesirli ters
+        self.assertIn("[1]", cikti)               # sistemCoz sonucu
+
+    def test_cizim(self):
+        cikti, kod = dosya_calistir("cizim.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("y = x^2", cikti)           # başlık
+        self.assertIn("#", cikti)                 # eğri
+        self.assertIn("*", cikti)                 # serpme
+        self.assertIn("grafik.svg", cikti)        # savefig yolu
+
 
 class TestCLI(unittest.TestCase):
     def test_c_flag(self):

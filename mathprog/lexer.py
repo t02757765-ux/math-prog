@@ -36,6 +36,7 @@ _ONE_CHAR_OPS = {
     "(": TokenType.LPAREN,
     ")": TokenType.RPAREN,
     ",": TokenType.COMMA,
+    ";": TokenType.SEMI,
 }
 
 # Metin (string) kaçış dizileri

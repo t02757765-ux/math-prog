@@ -41,6 +41,20 @@ acikla 2x + 3 = 7
 # Sonuç: x = 2
 ```
 
+## Matrisler + çizim (v0.3)
+
+```mathprog
+A = matris(1, 2; 3, 4)          # MATLAB tadı: ';' satır ayırır
+yaz det(A)                       # -2
+yaz A(2, 1)                      # 3  (1 tabanlı indeks)
+yaz ters(matris(2, 1; 1, 3))     # kesin kesir: [3/5  -1/5]
+yaz sistemCoz(matris(2, 1; 1, 3), matris(5; 10))   # Ax = b → [1] [3]
+
+ciz(x^2, -3, 3, "y = x^2")       # ekrana çizgi grafiği (Unicode)
+cizNokta(matris(1, 2, 3), matris(1, 4, 9))          # serpme
+cizKaydet(sin(x), -3, 3, "g.svg")                   # savefig → SVG
+```
+
 ## Özellikler
 
 - **Klasik dil hattı**: el yazımı **lexer** → özyinelemeli iniş **parser** →
@@ -57,13 +71,18 @@ acikla 2x + 3 = 7
   `min`, `max`, `pi`, `e`, `tau` ...
 - Değişkenler, özyinelemeli fonksiyonlar, `eger/degilse/son` koşulları,
   `dongu`/`tekrar` döngüleri, `cik`/`devam` kontrolü
+- **Matrisler (v0.3)**: `matris(1, 2; 3, 4)`, 1 tabanlı `A(i, j)` indeksleme,
+  `det`, `ters`, `transpoze`, `mertebe`, `iz`, `sistemCoz` (Ax = b) —
+  SymPy Matrix gibi **kesin** sonuçlar
+- **Çizim (v0.3)**: `ciz` (ekrana Unicode grafik), `cizNokta` (scatter),
+  `cubuk` (bar), `cizKaydet` (savefig → SVG)
 - **REPL** (etkileşimli kabuk) — bloklar çok satırlı, sembolik sonuçlar 2D
 - **MathProg Studio** — logolu, tarayıcı tabanlı kendi IDE'miz
   (`python -m mathprog --studio`)
 - **VS Code eklentisi** — `vscode-mathprog/`: sözdizimi renklendirme, `#`
   yorumları ve `.mp` dosyaları için logo simgesi
 - **Sıfır bağımlılık**: yalnızca Python standart kütüphanesi (3.8+)
-- **126 birim testi** ve çalışır örnek programlar
+- **216 birim testi** ve çalışır örnek programlar
 
 ## Hızlı başlangıç
 
@@ -164,16 +183,19 @@ math-prog/
 │   ├── ast_nodes.py     #   sözdizimi ağacı düğümleri
 │   ├── interpreter.py   #   ağaç yürüyen yorumlayıcı + matematik kütüphanesi
 │   ├── sembolik.py      #   sembolik motor (mini CAS): türev, integral, coz ...
+│   ├── matrisler.py     #   matrisler (det, ters, sistemCoz) — v0.3
+│   ├── cizim.py         #   grafik: ekrana Unicode + SVG savefig — v0.3
 │   ├── studio.py        #   MathProg Studio — tarayıcı tabanlı IDE
 │   ├── errors.py        #   hata türleri
 │   └── cli.py           #   komut satırı + REPL + --studio
 ├── vscode-mathprog/     # VS Code eklentisi (sözdizimi + dosya simgesi teması)
 ├── assets/              # logo.png, logo.svg ve ikonlar
 ├── examples/            # çalışır örnek programlar (.mp)
-├── tests/               # unittest tabanlı 126 test
+├── tests/               # unittest tabanlı 216 test
 ├── docs/
 │   ├── dil-rehberi.md   # dilin tam sözdizimi ve kuralları
 │   ├── sembolik.md      # sembolik matematik + acikla rehberi
+│   ├── matris-ve-cizim.md  # matrisler + grafik rehberi (v0.3)
 │   └── mimari.md        # lexer→parser→interpreter mimarisi
 └── bin/mp               # çalıştırılabilir başlatıcı
 ```
@@ -194,8 +216,9 @@ python -m unittest discover -s tests -v
 - [x] Sembolik motor: turev, integral, coz, sadelestir (v0.2)
 - [x] `acikla` adım adım Türkçe anlatım (v0.2)
 - [x] Kesin kesirler, latex, 2D güzel gösterim, çarpmasız yazım (v0.2)
-- [ ] Matrisler, `:` aralığı, `.*` eleman bazlı operatörler (v0.3)
-- [ ] `ciz` ile terminalde grafik (v0.4)
+- [x] Matrisler (det, ters, sistemCoz), aralik/linspace, 1 tabanlı indeks (v0.3)
+- [x] `ciz`/`cizNokta`/`cubuk` ekrana grafik + `cizKaydet` SVG (v0.3)
+- [ ] `.*` eleman bazlı operatörler, `:` aralığı (v0.4)
 - [ ] Birim cebri (`120 km / 1.5 sa`), diferansiyel denklem `dcoz` (v0.5)
 - [ ] Dosya giriş/çıkış, modül sistemi
 
@@ -214,3 +237,9 @@ every math step in Turkish ("Her iki taraftan 3 çıkarıldı ..."). Run
 `python -m mathprog` for a REPL (symbolic results render in 2D) or
 `python -m mathprog file.mp` to execute a program. See
 [docs/sembolik.md](docs/sembolik.md) for the symbolic math guide.
+v0.3 adds **matrices** (SymPy-Matrix-like exact linear algebra:
+`matris(1, 2; 3, 4)`, 1-based `A(i, j)`, `det`, `ters`/`inv`,
+`sistemCoz`/`linsolve`) and **plotting** (Matplotlib-style: `ciz`/`plot`
+draws Unicode charts on screen, `cizNokta`/`scatter`, `cubuk`/`bar`,
+`cizKaydet`/`savefig` writes SVG). Guide:
+[docs/matris-ve-cizim.md](docs/matris-ve-cizim.md).

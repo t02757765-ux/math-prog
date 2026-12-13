@@ -13,3 +13,6 @@ htmlcov/
 
 # VS Code eklenti paketi (vsce package çıktısı)
 *.vsix
+
+# Örnek çizim çıktısı (examples/cizim.mp üretir)
+/grafik.svg
