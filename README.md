@@ -144,8 +144,8 @@ Operatörler: `+ - * / % ^` · karşılaştırmalar `== != < <= > >=`
 # Windows (PowerShell) — DİKKAT: önce eklenti klasörüne girin!
 cd vscode-mathprog
 npm install -g @vscode/vsce      # bir kez
-vsce package                     # mathprog-0.2.0.vsix üretir
-code --install-extension .\mathprog-0.2.0.vsix
+vsce package                     # mathprog-0.2.1.vsix üretir
+code --install-extension .\mathprog-0.2.1.vsix
 ```
 
 `vsce package` **depo kökünde** `ERROR Extension manifest not found` verir —

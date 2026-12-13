@@ -24,16 +24,16 @@
 # Windows (PowerShell) — depo kökünden:
 cd vscode-mathprog
 npm install -g @vscode/vsce     # bir kez
-vsce package                    # mathprog-0.2.0.vsix üretir (bu klasörde)
-code --install-extension .\mathprog-0.2.0.vsix
+vsce package                    # mathprog-0.2.1.vsix üretir (bu klasörde)
+code --install-extension .\mathprog-0.2.1.vsix
 ```
 
 ```bash
 # macOS / Linux — depo kökünden:
 cd vscode-mathprog
 npm install -g @vscode/vsce     # bir kez
-vsce package                    # mathprog-0.2.0.vsix üretir (bu klasörde)
-code --install-extension ./mathprog-0.2.0.vsix
+vsce package                    # mathprog-0.2.1.vsix üretir (bu klasörde)
+code --install-extension ./mathprog-0.2.1.vsix
 ```
 
 ## Dosya simgesi (isteğe bağlı)
@@ -45,8 +45,10 @@ code --install-extension ./mathprog-0.2.0.vsix
 "workbench.iconTheme": "mathprog-icons"
 ```
 
-> Not: Bu tema kendi simgelerini tanımladığı için diğer dosya türlerinin
-> simgelerini etkileyebilir; yalnızca MathProg projelerinde açmanız önerilir.
+Tema, `.mp` dosyalarına **logoyu** verir; diğer dosyalar ve klasörler kendi
+yedek ikonlarını kullanır (boş ikon kalmaz). İkon yolları `mathprog-icon-theme.json`
+içinde **tema dosyasına göre** çözümlenir — bu bütünlük `tests/test_vscode_theme.py`
+ile korunur.
 
 ## Sözdizimi kapsamı
 
