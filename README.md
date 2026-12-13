@@ -124,7 +124,7 @@ yaz yuzeyKaydet(x^2 + y^2, -2, 2, -2, 2, "y.svg")   # 3B yüzey SVG
 - **VS Code eklentisi** — `vscode-mathprog/`: sözdizimi renklendirme, `#`
   yorumları ve `.mp` dosyaları için logo simgesi
 - **Sıfır bağımlılık**: yalnızca Python standart kütüphanesi (3.8+)
-- **335 birim testi** ve çalışır örnek programlar
+- **341 birim testi** ve çalışır örnek programlar
 
 ## Hızlı başlangıç
 
@@ -236,7 +236,7 @@ math-prog/
 ├── vscode-mathprog/     # VS Code eklentisi (sözdizimi + dosya simgesi teması)
 ├── assets/              # logo.png, logo.svg ve ikonlar
 ├── examples/            # çalışır örnek programlar (.mp)
-├── tests/               # unittest tabanlı 335 test
+├── tests/               # unittest tabanlı 341 test
 ├── docs/
 │   ├── dil-rehberi.md   # dilin tam sözdizimi ve kuralları
 │   ├── sembolik.md      # sembolik matematik + acikla rehberi
