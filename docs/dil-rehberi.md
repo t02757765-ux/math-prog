@@ -239,7 +239,33 @@ Hata programı durdurur; REPL'de ortam bozulmadan devam edilir.
 
 ---
 
-## 8. Dilin sınırları (şimdilik)
+## 8. Sembolik matematik (v0.2)
+
+MathProg ifadeleri sembolik olarak da işleyebilir. Ayrıntılı rehber:
+[sembolik.md](sembolik.md). Özet:
+
+```
+f = turev(x^3 - 2x)          # 3*x^2 - 2  (x tanımsız olabilir!)
+yaz f(2)                     # 10
+yaz integral(x^2)            # x^3/3
+yaz coz(2x + 3 = 7)          # x = 2
+yaz sadelestir((x^2-1)/(x-1))# x + 1
+yaz kesir(1,3) + kesir(1,6)  # 1/2  (kesin sonuç)
+yaz latex(turev(x^2))        # 2 x  (LaTeX)
+acikla 2x + 3 = 7            # adım adım Türkçe çözüm!
+```
+
+- **Çarpmasız yazım**: `2x`, `(x+1)(x-1)` → `*` koymak gerekmez.
+- **Sembolik formlar** (`turev`, `integral`, `coz`, `sadelestir`, `genislet`,
+  `carpanla`, `limit`, `seri`, `yerineKoy`, `sayisal`, `guzel`, `latex`)
+  argümanlarını değerlendirmez; ham ifadeyi yakalar.
+- **`acikla`** her matematik işlemin adım adım Türkçe çözümünü gösterir.
+- İfadelerdeki `=` eşitliktir; yalnızca `coz`/`acikla` içinde kullanılır.
+- Sembolik sonuçlar çağrılabilir: `f = turev(x^2)` sonra `f(3)`.
+
+---
+
+## 9. Dilin sınırları (şimdilik)
 
 - Dizi/liste türü yoktur.
 - Dosya giriş/çıkışı yoktur.
