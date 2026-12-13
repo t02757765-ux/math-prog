@@ -68,6 +68,19 @@ yaz kismiTurev(x^2 * y, x)       # D[f, x]: 2*x*y
 yaz asalCarpanlar(360)           # FactorInteger: 360 = 2^3 * 3^2 * 5
 ```
 
+## Birim cebri, teoremler, 3B (v0.5)
+
+```mathprog
+yaz 120 km / 1.5 sa              # 80 km/sa — birim cebri!
+yaz teorem("pisagor", "a", 3, "b", 4)     # c = 5 (hazır teorem kütüphanesi)
+yaz limit(karekok(x^2)/x, x, 0, "sol")    # -1 (tek taraflı limit)
+yaz taylor(sin(x), x, 0, 5)               # x^5/120 - x^3/6 + x
+yaz laplace(exp(2*t), t, s)               # 1/(s - 2)
+yaz coz(x^3 - 6*x^2 + 11*x - 6 = 0)       # x = 1, 2, 3 (Cardano)
+yaz dcoz(turev(turev(y)) + y = 0, y)      # C1*cos(x) + C2*sin(x)
+yaz yuzeyKaydet(x^2 + y^2, -2, 2, -2, 2, "y.svg")   # 3B yüzey SVG
+```
+
 ## Özellikler
 
 - **Klasik dil hattı**: el yazımı **lexer** → özyinelemeli iniş **parser** →
@@ -95,13 +108,23 @@ yaz asalCarpanlar(360)           # FactorInteger: 360 = 2^3 * 3^2 * 5
   `gradyan`, `kokBul` (FindRoot), `sayisalIntegral` (NIntegrate),
   `toplam(f, i, a, b)` (Sum), `carpim` (Product), `dcoz` (DSolve),
   `ebob`/`ekok`/`asalMi`/`asalCarpanlar`/`binom`, `ozdeger` (eig)
+- **Birim cebri (v0.5)**: `120 km / 1.5 sa` → `80 km/sa`, `donustur`,
+  boyut duyarlı kıyaslama ve toplama
+- **Teoremler (v0.5)**: `teorem("pisagor", "a", 3, "b", 4)` → `c = 5` —
+  30+ hazır formül (geometri, fizik, finans)
+- **Analiz (v0.5)**: `limit`/`sinir` (tek taraflı + sonsuz), `taylor`/`seri`,
+  `laplace`, `coz` 3. derece (Cardano + açıklama), `dcoz` 2. mertebe,
+  `gamma`, `lambertW`, `fib`, `asallar`, `carpanlar`
+- **3B + istatistik (v0.5)**: `histogram`, `yuzeyKaydet` (3B tel kafes SVG),
+  `nokta3dKaydet` (3B serpme), `enKucukKareler`, `korelasyon`,
+  `interpolasyon`, `ozdeger` 3×3
 - **REPL** (etkileşimli kabuk) — bloklar çok satırlı, sembolik sonuçlar 2D
 - **MathProg Studio** — logolu, tarayıcı tabanlı kendi IDE'miz
   (`python -m mathprog --studio`)
 - **VS Code eklentisi** — `vscode-mathprog/`: sözdizimi renklendirme, `#`
   yorumları ve `.mp` dosyaları için logo simgesi
 - **Sıfır bağımlılık**: yalnızca Python standart kütüphanesi (3.8+)
-- **273 birim testi** ve çalışır örnek programlar
+- **335 birim testi** ve çalışır örnek programlar
 
 ## Hızlı başlangıç
 
@@ -203,19 +226,23 @@ math-prog/
 │   ├── interpreter.py   #   ağaç yürüyen yorumlayıcı + matematik kütüphanesi
 │   ├── sembolik.py      #   sembolik motor (mini CAS): türev, integral, coz ...
 │   ├── matrisler.py     #   matrisler (det, ters, sistemCoz) — v0.3
-│   ├── cizim.py         #   grafik: ekrana Unicode + SVG savefig — v0.3
+│   ├── cizim.py         #   grafik: Unicode + SVG + 3B — v0.3/v0.5
+│   ├── birimler.py      #   birim cebri (Miktar, boyut analizi) — v0.5
+│   ├── teoremler.py     #   hazır teorem/formül kütüphanesi — v0.5
+│   ├── matematik.py     #   gamma, Lambert W, sayı kuramı — v0.5
 │   ├── studio.py        #   MathProg Studio — tarayıcı tabanlı IDE
 │   ├── errors.py        #   hata türleri
 │   └── cli.py           #   komut satırı + REPL + --studio
 ├── vscode-mathprog/     # VS Code eklentisi (sözdizimi + dosya simgesi teması)
 ├── assets/              # logo.png, logo.svg ve ikonlar
 ├── examples/            # çalışır örnek programlar (.mp)
-├── tests/               # unittest tabanlı 273 test
+├── tests/               # unittest tabanlı 335 test
 ├── docs/
 │   ├── dil-rehberi.md   # dilin tam sözdizimi ve kuralları
 │   ├── sembolik.md      # sembolik matematik + acikla rehberi
 │   ├── matris-ve-cizim.md  # matrisler + grafik rehberi (v0.3)
 │   ├── ileri-matematik.md  # MATLAB + Wolfram özellikleri (v0.4)
+│   ├── birimler-ve-teoremler.md  # birimler, teoremler, analiz (v0.5)
 │   └── mimari.md        # lexer→parser→interpreter mimarisi
 └── bin/mp               # çalıştırılabilir başlatıcı
 ```
@@ -240,6 +267,8 @@ python -m unittest discover -s tests -v
 - [x] `ciz`/`cizNokta`/`cubuk` ekrana grafik + `cizKaydet` SVG (v0.3)
 - [x] `.*` eleman bazlı operatörler, `:` kolonu, MATLAB istatistik (v0.4)
 - [x] Wolfram: kismiTurev, gradyan, kokBul, sayisalIntegral, dcoz, sayı kuramı (v0.4)
+- [x] Birim cebri, teorem kütüphanesi, limit/taylor/laplace, 3. derece + 2. mertebe Dİ (v0.5)
+- [x] 3B yüzey/serpme grafikleri, histogram, regresyon, gamma/Lambert W (v0.5)
 - [ ] Birim cebri (`120 km / 1.5 sa`), diferansiyel denklem `dcoz` (v0.5)
 - [ ] Dosya giriş/çıkış, modül sistemi
 
@@ -271,3 +300,11 @@ v0.4 brings **MATLAB favorites** (the colon `1:2:9`, element-wise
 for first-order ODEs, `gcd`/`primeq`/`factorinteger`/`binomial`,
 `ozdeger`/`eig`). Guide:
 [docs/ileri-matematik.md](docs/ileri-matematik.md).
+v0.5 adds **unit algebra** (`120 km / 1.5 sa` → `80 km/sa`, `donustur`),
+a **theorem library** (`teorem("pisagor", "a", 3, "b", 4)` → `c = 5`, 30+
+formulas), **limit/taylor/laplace** (Maxima-style, one-sided limits),
+**cubic equations** (Cardano with step-by-step `acikla`), **2nd-order
+ODEs** (`dcoz(turev(turev(y)) + y = 0, y)`), special functions
+(`gamma`, `lambertW`), **3D plots** (`yuzeyKaydet`, `nokta3dKaydet`),
+`histogram`, regression (`enKucukKareler`, `korelasyon`, `interpolasyon`).
+Guide: [docs/birimler-ve-teoremler.md](docs/birimler-ve-teoremler.md).

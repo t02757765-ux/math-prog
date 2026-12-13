@@ -27,9 +27,14 @@ from fractions import Fraction
 
 from . import ast_nodes as ast
 from . import cizim
+from . import matematik as mt
 from . import sembolik as sm
+from .birimler import (Birim, BirimHatasi, Miktar, BIRIMLER,
+                       birim_listesi, donustur)
 from .errors import EvalError
 from .matrisler import Matris, MatrisHatasi, matris_metni
+from .teoremler import (TeoremHatasi, teorem_bilgi, teorem_bul,
+                        teorem_coz, teorem_listesi)
 
 
 # ---- kontrol akışı sinyalleri ----------------------------------------
@@ -128,9 +133,13 @@ def _cozum_metni(c):
     if c.notlar and not c.degerler:
         return "; ".join(c.notlar)
     if len(c.degerler) == 1:
-        return f"{c.degisken} = {sm.metin(c.degerler[0])}"
-    degerler = ", ".join(sm.metin(d) for d in c.degerler)
-    return f"{c.degisken} = {degerler}"
+        metin_ = f"{c.degisken} = {format_value(c.degerler[0])}"
+    else:
+        degerler = ", ".join(format_value(d) for d in c.degerler)
+        metin_ = f"{c.degisken} = {degerler}"
+    if c.notlar and c.degerler:
+        metin_ += "  (" + ", ".join(c.notlar) + ")"
+    return metin_
 
 
 def _truthy(v):
@@ -157,7 +166,8 @@ _SEMBOLIK_FONK = {
 # Ham AST yakalayan sembolik formlar
 _SEMBOLIK_FORMLAR = {
     "turev", "integral", "coz", "sadelestir", "genislet", "carpanla",
-    "limit", "seri", "yerineKoy", "sayisal", "guzel", "latex",
+    "limit", "sinir", "seri", "taylor", "yerineKoy", "sayisal", "guzel",
+    "latex", "laplace",
     "kismiTurev", "partial",
 }
 
@@ -174,6 +184,11 @@ _ILERI_FORMLAR = {
     "sayisalIntegral", "nintegrate",             # sayısal integral (NIntegrate)
     "gradyan", "gradient",                       # gradyan (Wolfram Gradient)
     "dcoz", "dsolve",                            # diferansiyel denklem (DSolve)
+    # v0.5: grafik eksikleri (Matplotlib histogram / 3B)
+    "histogram", "hist",
+    "histogramKaydet", "histsave",
+    "yuzeyKaydet", "surface", "surfacesave",
+    "nokta3dKaydet", "scatter3d",
 }
 
 
@@ -389,6 +404,10 @@ class Interpreter:
         if isinstance(sol, Matris) or isinstance(sag, Matris):
             return self._matris_operator(op, sol, sag, line)
 
+        # Birim cebri operandları (v0.5): Miktar/Birim aritmetiği
+        if isinstance(sol, (Miktar, Birim)) or isinstance(sag, (Miktar, Birim)):
+            return self._birim_operator(op, sol, sag, line)
+
         # Sembolik operandlar: işlem sembolik motora devredilir
         if isinstance(sol, sm.Ifade) or isinstance(sag, sm.Ifade):
             return self._sembolik_operator(op, sol, sag, line)
@@ -500,6 +519,8 @@ class Interpreter:
                 return hedef.fn(*args)
             except MatrisHatasi as e:
                 self._error(str(e), expr.line)
+            except (BirimHatasi, TeoremHatasi, mt.MatematikHatasi) as e:
+                self._error(str(e), expr.line)
             except (ValueError, OverflowError, ZeroDivisionError, TypeError):
                 self._error(f"'{hedef.name}' için geçersiz argüman", expr.line)
 
@@ -539,6 +560,44 @@ class Interpreter:
             return Matris(satirlar)
         except MatrisHatasi as e:
             self._error(str(e), expr.line)
+
+    def _birim_operator(self, op, sol, sag, line):
+        """Miktar/Birim aritmetiği (v0.5 birim cebri)."""
+        if isinstance(sol, Birim):
+            sol = Miktar(1, ((sol, 1),))
+        if isinstance(sag, Birim):
+            sag = Miktar(1, ((sag, 1),))
+        try:
+            if op == "+":
+                return sol + sag
+            if op == "-":
+                return sol - sag
+            if op == "*":
+                return sol * sag
+            if op == "/":
+                return sol / sag
+            if op == "^":
+                return sol ** sag
+            if op == "%":
+                raise BirimHatasi("birimli değerlerde mod işlemi yok")
+            if op == "==":
+                return sol == sag
+            if op == "!=":
+                return not (sol == sag)
+            if op == "<":
+                return sol < sag
+            if op == ">":
+                return sol > sag
+            if op == "<=":
+                return sol <= sag
+            if op == ">=":
+                return sol >= sag
+        except TypeError:
+            self._error(f"'{op}' birimli ve birimsiz karışımı için "
+                        f"tanımlı değil", line)
+        except BirimHatasi as e:
+            self._error(str(e), line)
+        self._error(f"'{op}' birimli değerlerde tanımlı değil", line)
 
     def _matris_operator(self, op, sol, sag, line):
         """Matris + - * / ^, eleman bazlı .* ./ .^ ve == != işlemleri."""
@@ -774,9 +833,112 @@ class Interpreter:
                 return self._gradyan(expr, env)
             if ad in ("dcoz", "dsolve"):
                 return self._dcoz(expr, env)
+            if ad in ("histogram", "hist"):
+                return self._histogram_form(expr, env)
+            if ad in ("histogramKaydet", "histsave"):
+                return self._histogram_form(expr, env, kaydet=True)
+            if ad in ("yuzeyKaydet", "surface", "surfacesave"):
+                return self._yuzey_form(expr, env)
+            if ad in ("nokta3dKaydet", "scatter3d"):
+                return self._nokta3d_form(expr, env)
         except ValueError as e:
             self._error(str(e), expr.line)
         self._error(f"'{ad}' formu işlenemedi", expr.line)
+
+    def _histogram_form(self, expr, env, kaydet=False):
+        """histogram(veri, bolme?, baslik?) — ASCII; histogramKaydet → SVG."""
+        self._en_az(expr, 1)
+        veri = self.eval_expr(expr.args[0], env)
+        if isinstance(veri, Matris):
+            veri = veri.veriler()
+        if not isinstance(veri, (list, tuple)):
+            self._error("histogram bir vektör (matris) ister", expr.line)
+        bolme = 6
+        if len(expr.args) >= 2:
+            bolme = int(self.eval_expr(expr.args[1], env))
+        if kaydet:
+            yol = "histogram.svg"
+            baslik_indeks = 2
+            if len(expr.args) >= 3:
+                yol = str(self.eval_expr(expr.args[2], env))
+                baslik_indeks = 3
+            baslik = None
+            if len(expr.args) > baslik_indeks:
+                baslik = str(self.eval_expr(expr.args[baslik_indeks], env))
+            try:
+                cizim.histogram_svg(veri, bolme, yol, baslik)
+            except ValueError as e:
+                self._error(str(e), expr.line)
+            return yol
+        baslik = None
+        if len(expr.args) >= 3:
+            baslik = str(self.eval_expr(expr.args[2], env))
+        try:
+            self._emit(cizim.histogram_ekran(veri, bolme, baslik))
+        except ValueError as e:
+            self._error(str(e), expr.line)
+        return None
+
+    def _yuzey_form(self, expr, env):
+        """yuzeyKaydet(f(x, y), xa, xb, ya, yb, yol?, baslik?) → 3B SVG."""
+        self._en_az(expr, 5)
+        f = self._cevir_arg(expr.args[0], env, {"x", "y"})
+        try:
+            xa = float(self.eval_expr(expr.args[1], env))
+            xb = float(self.eval_expr(expr.args[2], env))
+            ya = float(self.eval_expr(expr.args[3], env))
+            yb = float(self.eval_expr(expr.args[4], env))
+        except (TypeError, ValueError):
+            self._error("yuzeyKaydet: aralıklar sayı olmalı", expr.line)
+        yol = "yuzey.svg"
+        if len(expr.args) >= 6:
+            yol = str(self.eval_expr(expr.args[5], env))
+        baslik = None
+        if len(expr.args) >= 7:
+            baslik = str(self.eval_expr(expr.args[6], env))
+        n = 18
+        xs = [xa + (xb - xa) * j / n for j in range(n + 1)]
+        ys = [ya + (yb - ya) * i / n for i in range(n + 1)]
+        z_satirlar = []
+        for yv in ys:
+            satir = []
+            for xv in xs:
+                try:
+                    deger = sm.degerlendir(f, {"x": xv, "y": yv})
+                    satir.append(float(deger))
+                except (ValueError, ZeroDivisionError):
+                    satir.append(float("nan"))
+            z_satirlar.append(satir)
+        try:
+            cizim.yuzey_svg(z_satirlar, xs, ys, yol, baslik)
+        except ValueError as e:
+            self._error(str(e), expr.line)
+        return yol
+
+    def _nokta3d_form(self, expr, env):
+        """nokta3dKaydet(xs, ys, zs, yol?, baslik?) → 3B serpme SVG."""
+        self._en_az(expr, 3)
+        listeler = []
+        for i, ad in enumerate(("x", "y", "z")):
+            v = self.eval_expr(expr.args[i], env)
+            if isinstance(v, Matris):
+                v = v.veriler()
+            if not isinstance(v, (list, tuple)):
+                self._error(f"nokta3d: {ad} bir vektör olmalı", expr.line)
+            listeler.append([float(t) for t in v])
+        if not (len(listeler[0]) == len(listeler[1]) == len(listeler[2])):
+            self._error("nokta3d: x, y, z eşit uzunlukta olmalı", expr.line)
+        yol = "nokta3d.svg"
+        if len(expr.args) >= 4:
+            yol = str(self.eval_expr(expr.args[3], env))
+        baslik = None
+        if len(expr.args) >= 5:
+            baslik = str(self.eval_expr(expr.args[4], env))
+        try:
+            cizim.nokta3d_svg(*listeler, yol=yol, baslik=baslik)
+        except ValueError as e:
+            self._error(str(e), expr.line)
+        return yol
 
     def _toplam_form(self, expr, env):
         """toplam(A) matris toplamı; toplam(f, i, a, b) serisi toplamı."""
@@ -923,51 +1085,253 @@ class Interpreter:
         return sm.CozumListesi("gradyan", parcalar)
 
     def _dcoz(self, expr, env):
-        """dcoz(turev(y) = f, y) — birinci mertebeden Dİ (Wolfram DSolve).
+        """dcoz — diferansiyel denklem çözücü (Wolfram DSolve).
 
-        Desteklenen biçimler:
-          y' = f(x)        →  y = ∫f dx + C
-          y' = g(x) · y    →  y = C · e^(∫g dx)
+        Desteklenen biçimler (v0.5):
+          y' = f(x)                 →  y = ∫f dx + C
+          y' = g(x)·y               →  y = C·e^(∫g dx)
+          y'' = f(x)                →  çift integral + C1·x + C2
+          y'' + p·y' + q·y = f(x)   →  sabit katsayılı; homojen + partiküler
+                                       (varyasyon parametreleri)
+          y' + q·y = f(x)           →  sabit katsayılı 1. mertebe
         """
         if len(expr.args) != 2:
-            self._error("dcoz 2 argüman alır: dcoz(turev(y) = f, y)",
+            self._error("dcoz 2 argüman alır: dcoz(denklem, y)",
                         expr.line)
         y_ad = self._degisken_ad(expr.args[1])
         denklem = expr.args[0]
-        if not (isinstance(denklem, ast.Esitlik)
-                and isinstance(denklem.sol, ast.Call)
+        if not isinstance(denklem, ast.Esitlik):
+            self._error("dcoz beklenen biçim: dcoz(turev(y) = f, y) ya da "
+                        "dcoz(turev(turev(y)) + ... = f, y)", expr.line)
+
+        # --- eski tam kalıp: turev(y) = f ---
+        if (isinstance(denklem.sol, ast.Call)
                 and denklem.sol.name == "turev"
                 and len(denklem.sol.args) == 1
                 and isinstance(denklem.sol.args[0], ast.Variable)
                 and denklem.sol.args[0].name == y_ad):
-            self._error("dcoz beklenen biçim: dcoz(turev(y) = f, y)", expr.line)
-        sag = denklem.sag
-        adaylar = _ast_degiskenler(sag) - {y_ad} - set(self.builtins) \
-            - {"pi", "e", "tau", "C", "sonsuz"}
-        x_ad = sorted(adaylar)[0] if adaylar else "x"
-        if len(adaylar) > 1:
-            self._error("dcoz tek bağımsız değişken destekler; "
-                        f"bulunanlar: {', '.join(sorted(adaylar))}", expr.line)
-        f = self._cevir_arg(sag, env, {y_ad, x_ad} | adaylar)
-        y = sm.Sembol(y_ad)
-        try:
-            serbest = sm.serbest_simgeler(f) - {"pi", "e", "tau", "C"}
-            if y_ad not in serbest:
-                # y' = f(x) → doğrudan integral
-                cozum = sm.topla(sm.integral(f, x_ad), sm.Sembol("C"))
-                return sm.CozumListesi(y_ad, [cozum])
-            # y' = g(x)·y ayrışır mı?  f / y  y'den bağımsız olmalı
-            g = sm.sadelestir(sm.bolme(f, y), None)
-            if y_ad in (sm.serbest_simgeler(g) - {"pi", "e", "tau", "C"}):
-                self._error("bu diferansiyel denklem biçimi desteklenmiyor; "
-                            "şimdilik y' = f(x) ve y' = g(x)*y desteklenir",
+            sag = denklem.sag
+            adaylar = _ast_degiskenler(sag) - {y_ad} - set(self.builtins) \
+                - {"pi", "e", "tau", "C", "sonsuz"}
+            x_ad = sorted(adaylar)[0] if adaylar else "x"
+            if len(adaylar) > 1:
+                self._error("dcoz tek bağımsız değişken destekler; "
+                            f"bulunanlar: {', '.join(sorted(adaylar))}",
                             expr.line)
-            ic = sm.integral(g, x_ad)
-            cozum = sm.carp(sm.Sembol("C"),
-                            sm.us_al(sm.Sembol("e"), ic))
+            f = self._cevir_arg(sag, env, {y_ad, x_ad} | adaylar)
+            y = sm.Sembol(y_ad)
+            try:
+                serbest = sm.serbest_simgeler(f) - {"pi", "e", "tau", "C"}
+                if y_ad not in serbest:
+                    # y' = f(x) → doğrudan integral
+                    cozum = sm.topla(sm.integral(f, x_ad), sm.Sembol("C"))
+                    return sm.CozumListesi(y_ad, [cozum])
+                # y' = g(x)·y ayrışır mı?  f / y  y'den bağımsız olmalı
+                g = sm.sadelestir(sm.bolme(f, y), None)
+                if y_ad in (sm.serbest_simgeler(g) - {"pi", "e", "tau", "C"}):
+                    self._error("bu diferansiyel denklem biçimi "
+                                "desteklenmiyor; şimdilik y' = f(x) ve "
+                                "y' = g(x)*y desteklenir", expr.line)
+                ic = sm.integral(g, x_ad)
+                cozum = sm.carp(sm.Sembol("C"),
+                                sm.us_al(sm.Sembol("e"), ic))
+                return sm.CozumListesi(y_ad, [cozum])
+            except ValueError as e:
+                self._error(str(e), expr.line)
+
+        # --- genel doğrusal analiz (v0.5): k2·y'' + k1·y' + k0·y = f ---
+        return self._dcoz_lineer(denklem, y_ad, env)
+
+    def _dcoz_cevir(self, dugum, env, y_ad):
+        """dcoz için AST → sembolik: y, y', y'' ayrı sembollerdir (_y,_dy,_d2y)."""
+        if isinstance(dugum, ast.Variable):
+            return sm.Sembol("_y" if dugum.name == y_ad else dugum.name)
+        if isinstance(dugum, ast.Number):
+            return sm.Sabit(dugum.value)
+        if isinstance(dugum, ast.Unary):
+            v = self._dcoz_cevir(dugum.operand, env, y_ad)
+            return sm.neg(v) if dugum.op == "-" else v
+        if isinstance(dugum, ast.Binary):
+            if dugum.op not in ("+", "-", "*", "/", "^"):
+                self._error("dcoz yalnızca aritmetik ifade kabul eder",
+                            dugum.line)
+            sol = self._dcoz_cevir(dugum.left, env, y_ad)
+            sag = self._dcoz_cevir(dugum.right, env, y_ad)
+            try:
+                if dugum.op == "+":
+                    return sm.topla(sol, sag)
+                if dugum.op == "-":
+                    return sm.topla(sol, sm.neg(sag))
+                if dugum.op == "*":
+                    return sm.carp(sol, sag)
+                if dugum.op == "/":
+                    return sm.bolme(sol, sag)
+                return sm.us_al(sol, sag)
+            except ValueError as e:
+                self._error(str(e), dugum.line)
+        if isinstance(dugum, ast.Call):
+            if dugum.name == "turev":
+                if len(dugum.args) == 1:
+                    alt = dugum.args[0]
+                    if isinstance(alt, ast.Variable) and alt.name == y_ad:
+                        return sm.Sembol("_dy")
+                    if (isinstance(alt, ast.Call) and alt.name == "turev"
+                            and len(alt.args) == 1
+                            and isinstance(alt.args[0], ast.Variable)
+                            and alt.args[0].name == y_ad):
+                        return sm.Sembol("_d2y")
+                self._error("dcoz içinde yalnızca turev(y) ve "
+                            "turev(turev(y)) kullanılabilir", dugum.line)
+            ad = _SEMBOLIK_FONK.get(dugum.name, dugum.name)
+            if dugum.name not in _SEMBOLIK_FONK:
+                self._error(f"dcoz '{dugum.name}' fonksiyonunu tanımıyor",
+                            dugum.line)
+            args = [self._dcoz_cevir(a, env, y_ad) for a in dugum.args]
+            try:
+                return sm.fonk_kur(ad, args)
+            except ValueError as e:
+                self._error(str(e), dugum.line)
+        self._error("dcoz bu ifadeyi çözemez",
+                    getattr(dugum, "line", None))
+
+    def _dcoz_lineer(self, denklem, y_ad, env):
+        """k2·y'' + k1·y' + k0·y = f — sabit katsayılı doğrusal Dİ'ler."""
+        line = denklem.line
+        try:
+            F = sm.genislet(
+                sm.topla(self._dcoz_cevir(denklem.sol, env, y_ad),
+                         sm.neg(self._dcoz_cevir(denklem.sag, env, y_ad))),
+                None)
+            k2, k1, k0, r = _dcoz_katsayi(F)
+        except ValueError as e:
+            self._error(str(e), line)
+
+        def sayi(f, ad):
+            v = sm._sabit_deger(f)
+            if v is None:
+                self._error(f"dcoz sabit katsayılı denklemleri çözer "
+                            f"({ad} sabit sayı değil)", line)
+            return v
+
+        a2, a1, a0 = sayi(k2, "y'' katsayısı"), sayi(k1, "y' katsayısı"), \
+            sayi(k0, "y katsayısı")
+        serbest = sm.serbest_simgeler(r) - {"pi", "e", "tau", "C",
+                                           "_y", "_dy", "_d2y"}
+        if len(serbest) > 1:
+            self._error("dcoz tek bağımsız değişken destekler", line)
+        x_ad = sorted(serbest)[0] if serbest else "x"
+        x = sm.Sembol(x_ad)
+
+        def e_us(v):
+            # integral motoru Fonk("exp") tanır; Us(e, ...) tanımaz
+            return sm.fonk_kur("exp", [v])
+
+        try:
+            if a2 == 0 and a1 == 0:
+                self._error("dcoz bir diferansiyel denklem bekler — "
+                            "denklemde türev terimi yok", line)
+
+            if a2 == 0:
+                # 1. mertebe: y' + q·y = f
+                q, f = a0 / a1, sm.sadelestir(sm.bolme(r, sm.Sabit(a1)), None)
+                if q == 0:
+                    cozum = sm.topla(sm.integral(f, x_ad), sm.Sembol("C"))
+                    return sm.CozumListesi(y_ad, [sm.sadelestir(cozum, None)])
+                # y = e^(-qx)·(∫f·e^(qx) dx + C)
+                omeg = sm.integral(
+                    sm.carp(f, e_us(sm.carp(sm.Sabit(q), x))), x_ad)
+                cozum = sm.carp(e_us(sm.carp(sm.Sabit(-q), x)),
+                                sm.topla(omeg, sm.Sembol("C")))
+                return sm.CozumListesi(y_ad, [sm.sadelestir(cozum, None)])
+
+            # 2. mertebe: y'' + p·y' + q·y = f
+            p, q = a1 / a2, a0 / a2
+            f = sm.sadelestir(sm.bolme(r, sm.Sabit(a2)), None)
+            d = p * p - 4 * q
+            if d > 0:
+                kok = math.sqrt(float(d))
+                r1 = _guzel_sayi((-p + kok) / 2)
+                r2 = _guzel_sayi((-p - kok) / 2)
+                y1 = e_us(sm.carp(sm.Sabit(r1), x))
+                y2 = e_us(sm.carp(sm.Sabit(r2), x))
+                homo = sm.topla(sm.carp(sm.Sembol("C1"), y1),
+                                sm.carp(sm.Sembol("C2"), y2))
+            elif d == 0:
+                r1 = _guzel_sayi(-p / 2)
+                y1 = e_us(sm.carp(sm.Sabit(r1), x))
+                y2 = sm.carp(x, y1)
+                homo = sm.topla(sm.carp(sm.Sembol("C1"), y1),
+                                sm.carp(sm.Sembol("C2"), y2))
+            else:
+                alfa = _guzel_sayi(-p / 2)
+                beta = _guzel_sayi(math.sqrt(float(-d)) / 2)
+                ek = e_us(sm.carp(sm.Sabit(alfa), x))
+                y1 = sm.carp(ek, sm.fonk_kur("cos", [sm.carp(sm.Sabit(beta), x)]))
+                y2 = sm.carp(ek, sm.fonk_kur("sin", [sm.carp(sm.Sabit(beta), x)]))
+                homo = sm.topla(sm.carp(sm.Sembol("C1"), y1),
+                                sm.carp(sm.Sembol("C2"), y2))
+
+            if isinstance(f, sm.Sabit) and f.deger == 0:
+                return sm.CozumListesi(y_ad, [sm.sadelestir(homo, None)])
+
+            # --- belirsiz katsayılar: sabit/polinom/exp sağ taraflar ---
+            yp = None
+            poli = sm.polinom_katsayilari(f, x_ad)
+            if poli is not None and q != 0:
+                m = max(poli)
+                b = {}
+                for k in range(m, -1, -1):
+                    fk = sm._sabit_deger(poli.get(k, sm.Sabit(0)))
+                    if fk is None:
+                        b = None
+                        break
+                    b[k] = (fk - p * (k + 1) * b.get(k + 1, 0)
+                            - (k + 2) * (k + 1) * b.get(k + 2, 0)) / q
+                if b is not None:
+                    yp = sm.Sabit(0)
+                    for k in sorted(b):
+                        yp = sm.topla(yp, sm.carp(sm.Sabit(_guzel_sayi(b[k])),
+                                                 sm.us_al(x, sm.Sabit(k))))
+            if yp is None and poli is not None and q == 0 and p != 0:
+                # y'' + p·y' = f → u = y' için u' + p·u = f, sonra y = ∫u
+                m = max(poli)
+                b = {}
+                for k in range(m, -1, -1):
+                    fk = sm._sabit_deger(poli.get(k, sm.Sabit(0)))
+                    if fk is None:
+                        b = None
+                        break
+                    b[k] = (fk - (k + 1) * b.get(k + 1, 0)) / p
+                if b is not None:
+                    u = sm.Sabit(0)
+                    for k in sorted(b):
+                        u = sm.topla(u, sm.carp(sm.Sabit(_guzel_sayi(b[k])),
+                                               sm.us_al(x, sm.Sabit(k))))
+                    yp = sm.integral(u, x_ad)
+            if yp is None:
+                # c·e^(kx) → y_p = f / (k² + p·k + q)  (rezonans değilse)
+                fk = _dcoz_exp_katsayisi(f, x_ad)
+                if fk is not None:
+                    k = fk
+                    payda = k * k + p * k + q
+                    if payda != 0:
+                        yp = sm.sadelestir(sm.bolme(f, sm.Sabit(payda)), None)
+            if yp is not None:
+                cozum = sm.sadelestir(sm.topla(homo, yp), None)
+                return sm.CozumListesi(y_ad, [cozum])
+
+            # varyasyon parametreleri: y_p = -y1∫(y2·f/W) + y2∫(y1·f/W)
+            W = sm.sadelestir(
+                sm.topla(sm.carp(y1, sm.turev(y2, x_ad, None)),
+                         sm.neg(sm.carp(sm.turev(y1, x_ad, None), y2))), None)
+            i1 = sm.integral(sm.bolme(sm.carp(y2, f), W), x_ad)
+            i2 = sm.integral(sm.bolme(sm.carp(y1, f), W), x_ad)
+            yp = sm.topla(sm.neg(sm.carp(y1, i1)), sm.carp(y2, i2))
+            cozum = sm.sadelestir(sm.topla(homo, yp), None)
             return sm.CozumListesi(y_ad, [cozum])
         except ValueError as e:
-            self._error(str(e), expr.line)
+            self._error(f"{e} — homojen çözüm bulunabilir: "
+                        f"coz ile karakteristik denklemi deneyin", line)
 
     def _sembolik_cagri(self, ifade, expr, env):
         """Sembolik ifadeyi çağır: tek serbest değişkene değer koyar."""
@@ -1013,19 +1377,46 @@ class Interpreter:
                 return self._tur_int(expr, env, ad)
             if ad == "coz":
                 return self._coz_form(expr, env)
-            if ad == "limit":
+            if ad in ("limit", "sinir"):
                 self._en_az(expr, 3)
                 f = self._cevir_arg(expr.args[0], env, self._degisken_ad(expr.args[1]))
                 x = self._degisken_ad(expr.args[1])
-                a = self._cevir_arg(expr.args[2], env, x)
-                return sm.limit_al(f, x, a)
-            if ad == "seri":
+                # üçüncü argüman: sayı ya da "sonsuz" / sonsuz
+                a_dugum = expr.args[2]
+                if isinstance(a_dugum, ast.String) and \
+                        str(a_dugum.value).lower() in ("sonsuz", "inf",
+                                                       "infinity"):
+                    a = sm.Sembol("sonsuz")
+                elif isinstance(a_dugum, ast.Variable) and \
+                        a_dugum.name in ("sonsuz", "inf"):
+                    a = sm.Sembol("sonsuz")
+                elif isinstance(a_dugum, ast.Unary) and \
+                        a_dugum.op == "-" and \
+                        isinstance(a_dugum.operand, ast.Variable) and \
+                        a_dugum.operand.name in ("sonsuz", "inf"):
+                    a = sm.Sembol("-sonsuz")
+                else:
+                    a = self._cevir_arg(a_dugum, env, x)
+                yon = None
+                if len(expr.args) >= 4:
+                    yon = self.eval_expr(expr.args[3], env)
+                try:
+                    return sm.limit_al(f, x, a, yon)
+                except ValueError as e:
+                    self._error(str(e), expr.line)
+            if ad in ("seri", "taylor"):
                 self._en_az(expr, 4)
                 x = self._degisken_ad(expr.args[1])
                 f = self._cevir_arg(expr.args[0], env, x)
                 a = self._cevir_arg(expr.args[2], env, x)
                 n = self.eval_expr(expr.args[3], env)
                 return sm.seri_ac(f, x, a, sm.cevir(n))
+            if ad == "laplace":
+                self._en_az(expr, 3)
+                t = self._degisken_ad(expr.args[1])
+                s = self._degisken_ad(expr.args[2])
+                f = self._cevir_arg(expr.args[0], env, {t, s})
+                return sm.laplace(f, t, s)
             if ad == "yerineKoy":
                 self._en_az(expr, 3)
                 x = self._degisken_ad(expr.args[1])
@@ -1406,6 +1797,69 @@ def _values_equal(a, b):
 
 # ---- yerleşik fonksiyonlar ve sabitler --------------------------------
 
+_Y_SEMBOLLERI = ("_d2y", "_dy", "_y")
+
+
+def _dcoz_katsayi(F):
+    """F = k2·y'' + k1·y' + k0·y + serbest ayrıştırması.
+
+    Her terim en fazla bir y-türevi sembolü içerebilir (doğrusallık);
+    serbest kısım exp/sin gibi her şey olabilir.
+    """
+    uyeler = list(F.uyeler) if isinstance(F, sm.Toplam) else [F]
+    k = {s: sm.Sabit(0) for s in _Y_SEMBOLLERI}
+    serbest = sm.Sabit(0)
+    for u in uyeler:
+        ilgilenen = [s for s in _Y_SEMBOLLERI
+                     if s in sm.serbest_simgeler(u)]
+        if not ilgilenen:
+            serbest = sm.topla(serbest, u)
+            continue
+        if len(ilgilenen) > 1:
+            raise ValueError("bu diferansiyel denklem biçimi "
+                             "desteklenmiyor (doğrusal olmalı)")
+        s = ilgilenen[0]
+        p = sm.polinom_katsayilari(u, s)
+        if p is None or max(p) != 1:
+            raise ValueError("bu diferansiyel denklem biçimi "
+                             "desteklenmiyor (doğrusal olmalı)")
+        kat = sm.sadelestir(p.get(1, sm.Sabit(0)), None)
+        kalan = sm.sadelestir(p.get(0, sm.Sabit(0)), None)
+        if sm.serbest_simgeler(kat) & set(_Y_SEMBOLLERI) or \
+                sm.serbest_simgeler(kalan) & set(_Y_SEMBOLLERI):
+            raise ValueError("bu diferansiyel denklem biçimi "
+                             "desteklenmiyor (doğrusal olmalı)")
+        k[s] = sm.topla(k[s], kat)
+        serbest = sm.topla(serbest, kalan)
+    return k["_d2y"], k["_dy"], k["_y"], sm.neg(serbest)
+
+
+def _dcoz_exp_katsayisi(f, x_ad):
+    """f = c·e^(k·x) biçimindeyse k'yi döndürür; değilse None."""
+    adaylar = []
+    if isinstance(f, sm.Fonk) and f.ad == "exp":
+        adaylar = f.argumanlar
+    elif isinstance(f, sm.Carpim):
+        for u in f.uyeler:
+            if isinstance(u, sm.Fonk) and u.ad == "exp":
+                adaylar = u.argumanlar
+                break
+    if len(adaylar) == 1:
+        p = sm.polinom_katsayilari(adaylar[0], x_ad)
+        if p is not None and max(p) == 1:
+            k = sm._sabit_deger(p.get(1, sm.Sabit(0)))
+            if k is not None:
+                return k
+    return None
+
+
+def _guzel_sayi(v):
+    """Float'ı gereksiz .0'dan kurtarır (sembolik görüntü için)."""
+    if isinstance(v, float) and v.is_integer():
+        return int(v)
+    return v
+
+
 def _tam_sayi(v, ad):
     """Yerleşik fonksiyonlar için tam sayı doğrulaması (dostça hata)."""
     if isinstance(v, bool) or not isinstance(v, (int, float, Fraction)) \
@@ -1546,7 +2000,37 @@ def _ozdeger(A):
         l1 = (float(iz) + kok) / 2
         l2 = (float(iz) - kok) / 2
         return Matris([[l1, l2]])
-    raise MatrisHatasi("ozdeger şimdilik 1×1 ve 2×2 matrislerde çalışır")
+    if A.satir == 3:
+        # Karakteristik polinom: λ³ - tr λ² + (M11+M22+M33) λ - det = 0
+        tr = A.iz()
+        m11 = A.al(2, 2) * A.al(3, 3) - A.al(2, 3) * A.al(3, 2)
+        m22 = A.al(1, 1) * A.al(3, 3) - A.al(1, 3) * A.al(3, 1)
+        m33 = A.al(1, 1) * A.al(2, 2) - A.al(1, 2) * A.al(2, 1)
+        det = A.det()
+        katsayilar = {
+            3: sm.Sabit(1),
+            2: sm.Sabit(_guzel_sayi(-tr)),
+            1: sm.Sabit(_guzel_sayi(m11 + m22 + m33)),
+            0: sm.Sabit(_guzel_sayi(-det)),
+        }
+        cozum = sm._coz_ucuncu(katsayilar, "lambda", None)
+        notlar = " ".join(str(n) for n in (cozum.notlar or []))
+        if "karmaşık" in notlar or "yok" in notlar:
+            raise MatrisHatasi("karmaşık özdeğerler şimdilik desteklenmiyor")
+        kokler = []
+        for k in cozum.degerler:
+            v = sm._sabit_deger(k)
+            kokler.append(_guzel_sayi(float(v)))
+        if len(kokler) < 3:
+            if "çakışık" in notlar and kokler:
+                # çakışık kökü tekrarla: [1,1] → [1,1,1]; tek değer → ×3
+                kokler = kokler * 3 if len(kokler) == 1 else \
+                    kokler + [kokler[-1]]
+            else:
+                raise MatrisHatasi(
+                    "karmaşık özdeğerler şimdilik desteklenmiyor")
+        return Matris([sorted(kokler[:3])])
+    raise MatrisHatasi("ozdeger şimdilik 1×1, 2×2 ve 3×3 matrislerde çalışır")
 
 
 def _make_builtins():
@@ -1641,12 +2125,153 @@ def _make_builtins():
     # ---- v0.4: özdeğerler (Wolfram Eigenvalues / MATLAB eig) ----
     reg(["ozdeger", "eig", "eigenvalues"], 1, 1, lambda A: _ozdeger(A))
 
+    # ---- v0.5: özel fonksiyonlar, sayı kuramı, birimler, teoremler ----
+
+    reg(["gamma", "Gamma"], 1, 1, lambda x: mt.gamma(x))
+    reg(["beta", "Beta"], 2, 2, lambda a, b_: mt.beta(a, b_))
+    reg(["lambertW", "LambertW", "wFonksiyonu"], 1, 2,
+        lambda x, d=0: mt.lambert_w(x, int(d)))
+    reg(["fib", "fibonacci"], 1, 1, lambda n: mt.fibonacci(n))
+    reg(["asallar", "primes"], 1, 1,
+        lambda n: Matris([mt.asallar(n)]))
+    reg(["carpanlar", "divisors"], 1, 1,
+        lambda n: Matris([mt.carpanlar(n)]))
+    reg(["usMod", "powmod"], 3, 3, lambda a, b_, m: mt.us_mod(a, b_, m))
+
+    reg(["bicim", "format"], 1, 2,
+        lambda x, n=2: _bicim(x, n))
+
+    reg(["teorem", "theorem"], 1, None, _teorem_cagri)
+    reg(["teoremListesi", "theoremList"], 0, 0,
+        lambda: teorem_listesi())
+    reg(["teoremBilgi", "theoremInfo"], 1, 1,
+        lambda ad: teorem_bilgi(ad))
+
+    reg(["donustur", "convert"], 2, 2,
+        lambda m, d: donustur(m, str(d)))
+    reg(["birimListesi", "unitList"], 0, 0,
+        lambda: birim_listesi())
+
+    reg(["interpolasyon", "interpolate"], 2, 2,
+        lambda xs, ys: _interpolasyon(xs, ys))
+    reg(["enKucukKareler", "fitline", "fitLine"], 2, 2,
+        lambda xs, ys: _en_kucuk_kareler(xs, ys))
+    reg(["korelasyon", "corr"], 2, 2,
+        lambda xs, ys: _korelasyon(xs, ys))
+
     # Sabitler
     b["pi"] = math.pi
     b["tau"] = math.tau
     b["e"] = math.e
+    b["sonsuz"] = sm.Sembol("sonsuz")
+
+    # Birim sabitleri: 120 km → 120 × km (örtük çarpım)
+    # DİKKAT: yerleşik adlarla (min, max ...) ve tek harflerle (m, s, g ...)
+    # çakışan kısaltmalar sabit OLARAK KAYDEDİLMEZ — tam adları kullanın
+    # (metre, saniye, gram). donustur("m/s") dizgileri her zaman çalışır.
+    for _ad, _birim in BIRIMLER.items():
+        if _ad not in b and len(_ad) >= 2:
+            b[_ad] = _birim
 
     return b
+
+
+# ---- v0.5 yardımcıları ---------------------------------------------------
+
+def _bicim(x, n):
+    """bicim(3.14159, 2) -> '3.14' — sprintf benzeri sayı biçimi."""
+    if isinstance(x, Miktar):
+        return f"{_bicim(x.deger, n)} {x.metin().split(' ', 1)[1]}"
+    if isinstance(x, bool) or not isinstance(x, (int, float, Fraction)):
+        raise MatrisHatasi("'bicim' sayı ister")
+    return f"{float(x):.{int(n)}f}"
+
+
+def _teorem_cagri(*args):
+    """teorem("ad", "değişken", değer, ...) — bilinmeyeni çöz."""
+    if len(args) < 1:
+        raise TeoremHatasi('teorem("ad") veya teorem("ad", "d", değer, ...)')
+    if len(args) == 1:
+        return teorem_bilgi(args[0])
+    if (len(args) - 1) % 2 != 0:
+        raise TeoremHatasi(
+            "teorem: değişken adları ve değerler çiftler halinde verilir")
+    verilen = {}
+    for i in range(1, len(args), 2):
+        ad, deger = args[i], args[i + 1]
+        if not isinstance(ad, str):
+            raise TeoremHatasi("değişken adı metin olmalı")
+        verilen[ad] = deger
+    return teorem_coz(args[0], verilen)
+
+
+def _vektor_sayilar(v, ad):
+    if isinstance(v, (list, tuple)):
+        return [float(x) for x in v]
+    veri = _vektor(v, ad)
+    return [float(x) for x in veri]
+
+
+def _interpolasyon(xs, ys):
+    """Lagrange interpolasyon polinomu (GeoGebra 'Polynomial' gibi)."""
+    x = _vektor_sayilar(xs, "interpolasyon")
+    y = _vektor_sayilar(ys, "interpolasyon")
+    if len(x) != len(y) or len(x) < 2:
+        raise MatrisHatasi("interpolasyon: eşit uzunlukta en az 2 nokta gerekli")
+    if len(set(x)) != len(x):
+        raise MatrisHatasi("interpolasyon: x değerleri farklı olmalı")
+    if len(x) > 9:
+        raise MatrisHatasi("interpolasyon: en fazla 9 nokta")
+    X = sm.Sembol("x")
+    toplam = sm.Sabit(0)
+    for i in range(len(x)):
+        pay = sm.Sabit(y[i])
+        payda = 1.0
+        for j in range(len(x)):
+            if i != j:
+                pay = sm.carp(pay, sm.topla(X, sm.Sabit(_guzel_sayi(-x[j]))))
+                payda *= (x[i] - x[j])
+        toplam = sm.topla(toplam, sm.bolme(pay, sm.Sabit(_guzel_sayi(payda))))
+    return sm.sadelestir(sm.genislet(toplam, None), None)
+
+
+def _en_kucuk_kareler(xs, ys):
+    """En küçük kareler doğruyu: y = a*x + b (Desmos/GeoGebra FitLine)."""
+    x = _vektor_sayilar(xs, "enKucukKareler")
+    y = _vektor_sayilar(ys, "enKucukKareler")
+    if len(x) != len(y) or len(x) < 2:
+        raise MatrisHatasi("enKucukKareler: eşit uzunlukta en az 2 nokta")
+    n = len(x)
+    sx, sy = sum(x), sum(y)
+    sxx = sum(v * v for v in x)
+    sxy = sum(a * b for a, b in zip(x, y))
+    payda = n * sxx - sx * sx
+    if payda == 0:
+        raise MatrisHatasi("enKucukKareler: x değerleri sabit olamaz")
+    a = (n * sxy - sx * sy) / payda
+    b = (sy - a * sx) / n
+    X = sm.Sembol("x")
+    dogru = sm.topla(sm.carp(sm.Sabit(_guzel_sayi(a)), X),
+                     sm.Sabit(_guzel_sayi(b)))
+    r = _korelasyon(x, y)
+    return sm.CozumListesi("y", [sm.sadelestir(dogru, None)],
+                           [f"r = {r:.6f}", f"r^2 = {r * r:.6f}"])
+
+
+def _korelasyon(xs, ys):
+    """Pearson korelasyon katsayısı r (GeoGebra PMCC)."""
+    x = _vektor_sayilar(xs, "korelasyon")
+    y = _vektor_sayilar(ys, "korelasyon")
+    if len(x) != len(y) or len(x) < 2:
+        raise MatrisHatasi("korelasyon: eşit uzunlukta en az 2 nokta")
+    n = len(x)
+    mx, my = sum(x) / n, sum(y) / n
+    pay = sum((a - mx) * (b - my) for a, b in zip(x, y))
+    dx = math.sqrt(sum((a - mx) ** 2 for a in x))
+    dy = math.sqrt(sum((b - my) ** 2 for b in y))
+    if dx == 0 or dy == 0:
+        raise MatrisHatasi("korelasyon: değişmeyen veri için tanımsız")
+    return pay / (dx * dy)
 
 
 import random  # noqa: E402  (rastgele için; sonda tutuldu)

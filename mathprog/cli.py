@@ -70,7 +70,18 @@ MATLAB + Wolfram (v0.4)
   sayisalIntegral(f,a,b) Simpson integral  toplam(f,i,a,b) seri toplamı
   dcoz(turev(y)=f, y)  diferansiyel denklem   carpim(f,i,a,b)  çarpım
   ebob/ekok/asalMi     sayı kuramı         asalCarpanlar    çarpanlara ayır
-  binom/faktoriyel     kombinasyon         ozdeger    özdeğerler (2×2)
+  binom/faktoriyel     kombinasyon         ozdeger    özdeğerler (3×3'e kadar)
+
+Birim cebri, teoremler, analiz (v0.5)
+------------------------------------
+  120 km / 1.5 sa      -> 80 km/sa    donustur(d, "m/s")   birim dönüşümü
+  teorem("pisagor", "a", 3, "b", 4)  -> c = 5   teoremListesi()   formüller
+  limit(f, x, a, "sag")  tek taraflı  taylor(sin(x), x, 0, 5)  Taylor
+  laplace(t^2, t, s)     Laplace      coz(x^3 + ...) = 0   3. derece (Cardano)
+  dcoz(turev(turev(y)) + y = 0, y)   2. mertebe diferansiyel denklem
+  gamma/lambertW/fib     özel fonksiyonlar   asallar/carpanlar/usMod
+  histogram(v)           ekranda       yuzeyKaydet(f, ...)   3B yüzey SVG
+  enKucukKareler/korelasyon/interpolasyon   regresyon + interpolasyon
 
 Örnek:  acikla coz(2x + 3 = 7)   adım adım çözümü gösterir
 """

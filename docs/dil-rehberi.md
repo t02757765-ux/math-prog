@@ -305,7 +305,24 @@ yaz dcoz(turev(y) = x^2, y)     # DSolve -> y = x^3/3 + C
 yaz asalCarpanlar(360)          # FactorInteger
 ```
 
-## 11. Dilin sınırları (şimdilik)
+## 11. Birimler, teoremler, limit/taylor (v0.5)
+
+Kısa bakış — ayrıntılı rehber: [birimler-ve-teoremler.md](birimler-ve-teoremler.md).
+
+```mathprog
+yaz 120 km / 1.5 sa                 # 80 km/sa  (birim cebri)
+yaz donustur(120 km / 1.5 sa, "m/s")
+yaz teorem("pisagor", "a", 3, "b", 4)     # c = 5
+yaz limit(sin(x)/x, x, 0)                 # 1
+yaz taylor(sin(x), x, 0, 5)               # x^5/120 - x^3/6 + x
+yaz laplace(t^2, t, s)                    # 2/s^3
+yaz coz(x^3 - 6*x^2 + 11*x - 6 = 0)       # x = 1, 2, 3
+yaz dcoz(turev(turev(y)) + y = 0, y)      # C1*cos(x) + C2*sin(x)
+yaz gamma(5), lambertW(1)
+yaz yuzeyKaydet(x^2 + y^2, -2, 2, -2, 2, "y.svg")   # 3B SVG
+```
+
+## 12. Dilin sınırları (şimdilik)
 
 - Dizi/liste türü yoktur (matrisler vektör yerine geçer).
 - Dosya GİRİŞİ yoktur; yalnızca `cizKaydet`/`savefig` SVG yazar.

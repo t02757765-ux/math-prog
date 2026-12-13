@@ -113,6 +113,27 @@ class TestOrnekDosyalar(unittest.TestCase):
         self.assertIn("y = C*e^x^2", cikti)       # ayrışabilir Dİ
         self.assertIn("385", cikti)               # Sum
 
+    def test_birimler(self):
+        cikti, kod = dosya_calistir("birimler.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("80 km/sa", cikti)          # 120 km / 1.5 sa
+        self.assertIn("5.5 kg", cikti)            # 5 kg + 500 gram
+
+    def test_teoremler(self):
+        cikti, kod = dosya_calistir("teoremler.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("c = 5", cikti)             # pisagor
+        self.assertIn("direnc = 6", cikti)        # ohm
+
+    def test_ileri2(self):
+        cikti, kod = dosya_calistir("ileri2.mp")
+        self.assertEqual(kod, 0)
+        self.assertTrue(os.path.exists("yuzey.svg"))
+        os.remove("yuzey.svg")
+        birlesik = cikti if isinstance(cikti, str) else " ".join(cikti)
+        self.assertIn("x = 1, 2, 3", birlesik)    # Cardano/kübik
+        self.assertIn("C1*cos(x) + C2*sin(x)", birlesik)  # 2. mertebe
+
 
 class TestCLI(unittest.TestCase):
     def test_c_flag(self):
