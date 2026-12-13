@@ -191,6 +191,58 @@ class Matris:
         """A ^ n — dildeki ^ operatörü kuvvettir (A ^ 3 = A³)."""
         return self.kuvvet(other)
 
+    def eleman_islem(self, isaret, other, ters=False):
+        """Eleman bazlı işlem (MATLAB .operatör ailesi): A .* B, A .^ 2.
+
+        Skaler other ise her elemanla; matris ise boyutlar eşleşerek işlenir.
+        ters=True: other isaret self (ör. 2 ./ A = 2 bölü her eleman).
+        """
+        if _sayi_mi(other):
+            diger = [[other] * self.sutun for _ in range(self.satir)]
+        elif isinstance(other, Matris):
+            if (self.satir, self.sutun) != (other.satir, other.sutun):
+                raise MatrisHatasi("eleman bazlı işlem için matrisler "
+                                   "aynı boyutta olmalı")
+            diger = other._s
+        else:
+            raise MatrisHatasi("eleman bazlı işlem sayı veya matris ister")
+        sonuc = []
+        for i in range(self.satir):
+            satir = []
+            for j in range(self.sutun):
+                a, b = self._s[i][j], diger[i][j]
+                if ters:
+                    a, b = b, a
+                if isaret == "*":
+                    satir.append(a * b)
+                elif isaret == "/":
+                    if b == 0:
+                        raise MatrisHatasi("eleman bazlı bölmede sıfıra bölme!")
+                    satir.append(a / b)
+                else:   # ^
+                    satir.append(a ** b)
+            sonuc.append(satir)
+        return Matris(sonuc)
+
+    @classmethod
+    def kolon(cls, bas, adim=None, bit=None):
+        """MATLAB kolonu: kolon(1, 5) = 1:5, kolon(1, 2, 9) = 1:2:9."""
+        if bit is None:
+            bas, adim, bit = bas, 1, adim
+        for ad, v in (("başlangıç", bas), ("artış", adim), ("bitiş", bit)):
+            if not _sayi_mi(v):
+                raise MatrisHatasi(f"kolon {ad} değeri sayı olmalı")
+        if adim == 0:
+            raise MatrisHatasi("kolon artışı sıfır olamaz")
+        if (adim > 0 and bas > bit) or (adim < 0 and bas < bit):
+            raise MatrisHatasi("kolon boş aralık üretiyor — "
+                               "başlangıç/bitış yönü artımla çelişiyor")
+        n = int((bit - bas) / adim) + 1
+        if n > 10000:
+            raise MatrisHatasi(f"kolon {n} eleman üretiyor; sınır 10000")
+        degerler = [bas + i * adim for i in range(n)]
+        return cls([degerler])
+
     def __eq__(self, other):
         return isinstance(other, Matris) and self._s == other._s
 

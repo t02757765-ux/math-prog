@@ -988,7 +988,9 @@ def _turev_us(f, x, iz):
     if isinstance(f.kuvvet, Sabit) and not _var_mi(f.kuvvet, x):
         n = f.kuvvet.deger
         ic = _turev(f.taban, x, iz)
-        sonuc = carp(Sabit(n), us_al(f.taban, Sabit(n - 1)), ic)
+        # DİKKAT: carp iki çarpan alır; zincir kuralı iç türevle
+        # ÇARPILARAK birleştirilmeli (üçüncü argüman 'iz' izleyicisidir!)
+        sonuc = carp(carp(Sabit(n), us_al(f.taban, Sabit(n - 1))), ic)
         adim(iz, f"kuvvet kuralı: ({metin(f.taban)})^{metin(f.kuvvet)} -> {metin(sonuc)}")
         return sonuc
     if not _var_mi(f.taban, x):

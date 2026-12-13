@@ -286,7 +286,26 @@ cizKaydet(x^2, -2, 2, "g.svg")                     # SVG kaydet
 `inv`, `transpose`, `rank`, `trace`, `rows`, `cols`, `linsolve`,
 `plot`, `scatter`, `bar`, `savefig`.
 
-## 10. Dilin sınırları (şimdilik)
+## 10. İleri matematik (v0.4)
+
+Kısa bakış — ayrıntılı rehber: [ileri-matematik.md](ileri-matematik.md).
+
+```mathprog
+yaz 1:2:9                       # MATLAB kolonu -> [1 3 5 7 9]
+yaz matris(1, 2) .* matris(3, 4)   # eleman bazlı
+yaz toplam(v), ortalama(v), sirala(v), norm(v)
+
+yaz kismiTurev(x^2 * y, x)      # D[f, x]
+yaz turev(x^5, x, 2)            # 2. türev
+yaz gradyan(x^2 + 2*y)          # gradyan = 2*x, 2
+yaz kokBul(cos(x) - x, 1)       # FindRoot
+yaz sayisalIntegral(x^2, 0, 3)  # NIntegrate -> 9
+yaz toplam(i^2, i, 1, 10)       # Sum -> 385
+yaz dcoz(turev(y) = x^2, y)     # DSolve -> y = x^3/3 + C
+yaz asalCarpanlar(360)          # FactorInteger
+```
+
+## 11. Dilin sınırları (şimdilik)
 
 - Dizi/liste türü yoktur (matrisler vektör yerine geçer).
 - Dosya GİRİŞİ yoktur; yalnızca `cizKaydet`/`savefig` SVG yazar.

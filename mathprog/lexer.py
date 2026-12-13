@@ -22,6 +22,10 @@ _TWO_CHAR_OPS = {
     "!=": TokenType.NEQ,
     "<=": TokenType.LE,
     ">=": TokenType.GE,
+    # Eleman bazlı (MATLAB) — v0.4
+    ".*": TokenType.DOTSTAR,
+    "./": TokenType.DOTSLASH,
+    ".^": TokenType.DOTCARET,
 }
 _ONE_CHAR_OPS = {
     "+": TokenType.PLUS,
@@ -37,6 +41,7 @@ _ONE_CHAR_OPS = {
     ")": TokenType.RPAREN,
     ",": TokenType.COMMA,
     ";": TokenType.SEMI,
+    ":": TokenType.COLON,
 }
 
 # Metin (string) kaçış dizileri

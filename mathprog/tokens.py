@@ -56,6 +56,12 @@ class TokenType(Enum):
     RPAREN = auto()     # )
     COMMA = auto()      # ,
     SEMI = auto()       # ;  (matris satır ayracı: matris(1, 2; 3, 4))
+    COLON = auto()      # :  (MATLAB kolonu: 1:5, 1:2:9)
+
+    # Eleman bazlı operatörler (MATLAB .operatör ailesi, v0.4)
+    DOTSTAR = auto()    # .*  eleman bazlı çarpım
+    DOTSLASH = auto()   # ./  eleman bazlı bölme
+    DOTCARET = auto()   # .^  eleman bazlı üs
 
     # Yapısal
     NEWLINE = auto()

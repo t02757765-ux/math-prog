@@ -60,6 +60,18 @@ Matrisler ve çizim (v0.3)
 
   İngilizce: matrix, eye, zeros, inv, linsolve, plot, scatter, bar, savefig
 
+MATLAB + Wolfram (v0.4)
+-----------------------
+  1:5, 1:2:9           kolon operatörü     .* ./ .^   eleman bazlı
+  toplam/ortalama      toplam, ortalama    sirala     artan sıralama
+  icCarpim/disCarpim   iç/dış çarpım       norm       Öklid normu
+  kismiTurev(f, x)     D[f, x]             turev(f, x, n)  n. türev
+  gradyan(f)           gradyan             kokBul(f, x0)   sayısal kök
+  sayisalIntegral(f,a,b) Simpson integral  toplam(f,i,a,b) seri toplamı
+  dcoz(turev(y)=f, y)  diferansiyel denklem   carpim(f,i,a,b)  çarpım
+  ebob/ekok/asalMi     sayı kuramı         asalCarpanlar    çarpanlara ayır
+  binom/faktoriyel     kombinasyon         ozdeger    özdeğerler (2×2)
+
 Örnek:  acikla coz(2x + 3 = 7)   adım adım çözümü gösterir
 """
 
