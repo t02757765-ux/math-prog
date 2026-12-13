@@ -97,6 +97,22 @@ class TestOrnekDosyalar(unittest.TestCase):
         self.assertIn("*", cikti)                 # serpme
         self.assertIn("grafik.svg", cikti)        # savefig yolu
 
+    def test_ileri(self):
+        cikti, kod = dosya_calistir("ileri.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("[1  2  3  4  5]", cikti)   # kolon
+        self.assertIn("[ 9  16]", cikti)          # eleman bazlı
+        self.assertIn("360 = 2^3 * 3^2 * 5", cikti)
+        self.assertIn("[4  2]", cikti)            # özdeğerler
+
+    def test_dcoz(self):
+        cikti, kod = dosya_calistir("dcoz.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("gradyan = 2*x, 2", cikti)
+        self.assertIn("y = x^3/3 + C", cikti)     # DSolve
+        self.assertIn("y = C*e^x^2", cikti)       # ayrışabilir Dİ
+        self.assertIn("385", cikti)               # Sum
+
 
 class TestCLI(unittest.TestCase):
     def test_c_flag(self):

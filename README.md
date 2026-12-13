@@ -55,6 +55,19 @@ cizNokta(matris(1, 2, 3), matris(1, 4, 9))          # serpme
 cizKaydet(sin(x), -3, 3, "g.svg")                   # savefig → SVG
 ```
 
+## MATLAB + Wolfram ileri matematik (v0.4)
+
+```mathprog
+yaz 1:2:9                        # MATLAB kolonu: [1  3  5  7  9]
+yaz matris(1, 2; 3, 4) .^ 2      # eleman bazlı: her elemanın karesi
+yaz toplam(i^2, i, 1, 10)        # Wolfram Sum: 385
+yaz kokBul(cos(x) - x, 1)        # FindRoot: 0.73908513...
+yaz sayisalIntegral(x^2, 0, 3)   # NIntegrate: 9
+yaz dcoz(turev(y) = x^2, y)      # DSolve: y = x^3/3 + C
+yaz kismiTurev(x^2 * y, x)       # D[f, x]: 2*x*y
+yaz asalCarpanlar(360)           # FactorInteger: 360 = 2^3 * 3^2 * 5
+```
+
 ## Özellikler
 
 - **Klasik dil hattı**: el yazımı **lexer** → özyinelemeli iniş **parser** →
@@ -76,13 +89,19 @@ cizKaydet(sin(x), -3, 3, "g.svg")                   # savefig → SVG
   SymPy Matrix gibi **kesin** sonuçlar
 - **Çizim (v0.3)**: `ciz` (ekrana Unicode grafik), `cizNokta` (scatter),
   `cubuk` (bar), `cizKaydet` (savefig → SVG)
+- **MATLAB (v0.4)**: kolon `1:2:9`, eleman bazlı `.* ./ .^`,
+  `toplam`/`ortalama`/`ortanca`/`sirala`, `icCarpim`/`disCarpim`, `norm`
+- **Wolfram (v0.4)**: `kismiTurev` (D[f,x]), `turev(f, x, n)` (n. türev),
+  `gradyan`, `kokBul` (FindRoot), `sayisalIntegral` (NIntegrate),
+  `toplam(f, i, a, b)` (Sum), `carpim` (Product), `dcoz` (DSolve),
+  `ebob`/`ekok`/`asalMi`/`asalCarpanlar`/`binom`, `ozdeger` (eig)
 - **REPL** (etkileşimli kabuk) — bloklar çok satırlı, sembolik sonuçlar 2D
 - **MathProg Studio** — logolu, tarayıcı tabanlı kendi IDE'miz
   (`python -m mathprog --studio`)
 - **VS Code eklentisi** — `vscode-mathprog/`: sözdizimi renklendirme, `#`
   yorumları ve `.mp` dosyaları için logo simgesi
 - **Sıfır bağımlılık**: yalnızca Python standart kütüphanesi (3.8+)
-- **216 birim testi** ve çalışır örnek programlar
+- **273 birim testi** ve çalışır örnek programlar
 
 ## Hızlı başlangıç
 
@@ -191,11 +210,12 @@ math-prog/
 ├── vscode-mathprog/     # VS Code eklentisi (sözdizimi + dosya simgesi teması)
 ├── assets/              # logo.png, logo.svg ve ikonlar
 ├── examples/            # çalışır örnek programlar (.mp)
-├── tests/               # unittest tabanlı 216 test
+├── tests/               # unittest tabanlı 273 test
 ├── docs/
 │   ├── dil-rehberi.md   # dilin tam sözdizimi ve kuralları
 │   ├── sembolik.md      # sembolik matematik + acikla rehberi
 │   ├── matris-ve-cizim.md  # matrisler + grafik rehberi (v0.3)
+│   ├── ileri-matematik.md  # MATLAB + Wolfram özellikleri (v0.4)
 │   └── mimari.md        # lexer→parser→interpreter mimarisi
 └── bin/mp               # çalıştırılabilir başlatıcı
 ```
@@ -218,7 +238,8 @@ python -m unittest discover -s tests -v
 - [x] Kesin kesirler, latex, 2D güzel gösterim, çarpmasız yazım (v0.2)
 - [x] Matrisler (det, ters, sistemCoz), aralik/linspace, 1 tabanlı indeks (v0.3)
 - [x] `ciz`/`cizNokta`/`cubuk` ekrana grafik + `cizKaydet` SVG (v0.3)
-- [ ] `.*` eleman bazlı operatörler, `:` aralığı (v0.4)
+- [x] `.*` eleman bazlı operatörler, `:` kolonu, MATLAB istatistik (v0.4)
+- [x] Wolfram: kismiTurev, gradyan, kokBul, sayisalIntegral, dcoz, sayı kuramı (v0.4)
 - [ ] Birim cebri (`120 km / 1.5 sa`), diferansiyel denklem `dcoz` (v0.5)
 - [ ] Dosya giriş/çıkış, modül sistemi
 
@@ -243,3 +264,10 @@ v0.3 adds **matrices** (SymPy-Matrix-like exact linear algebra:
 draws Unicode charts on screen, `cizNokta`/`scatter`, `cubuk`/`bar`,
 `cizKaydet`/`savefig` writes SVG). Guide:
 [docs/matris-ve-cizim.md](docs/matris-ve-cizim.md).
+v0.4 brings **MATLAB favorites** (the colon `1:2:9`, element-wise
+`.* ./ .^`, `sum`/`mean`/`sort`/`dot`/`cross`) and **Wolfram favorites**
+(`kismiTurev` = `D[f,x]`, nth derivative, `gradyan`, `kokBul`/`findroot`,
+`sayisalIntegral`/`nintegrate`, `toplam(f,i,a,b)` = `Sum`, `dcoz`/`dsolve`
+for first-order ODEs, `gcd`/`primeq`/`factorinteger`/`binomial`,
+`ozdeger`/`eig`). Guide:
+[docs/ileri-matematik.md](docs/ileri-matematik.md).

@@ -21,7 +21,8 @@ Sözdizimi özeti (EBNF benzeri):
 
     ifade        := mantik
     mantik       := karsilastirma (("ve"|"veya") karsilastirma)*
-    karsilastirma:= toplama (("=="|"!="|"<"|"<="|">"|">=") toplama)?
+    karsilastirma:= kolon (("=="|"!="|"<"|"<="|">"|">=") kolon)?
+    kolon        := toplama (":" toplama (":" toplama)?)?   (1:5, 1:2:9)
     toplama      := carpma (("+"|"-") carpma)*
     carpma       := isaret (("*"|"/"|"%") isaret)*
     isaret       := ("-"|"+") isaret | us
@@ -320,15 +321,31 @@ class Parser:
 
     def parse_comparison(self):
         """Karşılaştırmalar zincirlenemez: 1 < 2 < 3 geçersizdir."""
-        sol = self.parse_additive()
+        sol = self.parse_colon()
         if self.check(TokenType.EQEQ, TokenType.NEQ, TokenType.LT,
                       TokenType.LE, TokenType.GT, TokenType.GE):
             op = self.advance()
-            sag = self.parse_additive()
+            sag = self.parse_colon()
             if self.check(TokenType.EQEQ, TokenType.NEQ, TokenType.LT,
                           TokenType.LE, TokenType.GT, TokenType.GE):
                 self._hata("karşılaştırmalar zincirlenemez; 've' kullanın")
             return ast.Binary(op.value, sol, sag, op.line)
+        return sol
+
+    def parse_colon(self):
+        """MATLAB kolonu (v0.4): 1:5 veya 1:2:9 → kolon(1, 5) çağrısı.
+
+        Öncelik: aritmetikten zayıf, karşılaştırmadan güçlü (MATLAB ile aynı).
+        """
+        sol = self.parse_additive()
+        if self.check(TokenType.COLON):
+            parcalar = [sol]
+            while self.match(TokenType.COLON):
+                parcalar.append(self.parse_additive())
+            if len(parcalar) > 3:
+                self._hata("kolon en fazla iki nokta alır: "
+                           "bas:bit veya bas:adim:bit")
+            return ast.Call("kolon", parcalar, sol.line)
         return sol
 
     def parse_additive(self):
@@ -342,7 +359,8 @@ class Parser:
     def parse_multiplicative(self):
         sol = self.parse_unary()
         while True:
-            if self.check(TokenType.STAR, TokenType.SLASH, TokenType.PERCENT):
+            if self.check(TokenType.STAR, TokenType.SLASH, TokenType.PERCENT,
+                          TokenType.DOTSTAR, TokenType.DOTSLASH):
                 op = self.advance()
                 sag = self.parse_unary()
                 sol = ast.Binary(op.value, sol, sag, op.line)
@@ -362,11 +380,17 @@ class Parser:
         return self.parse_power()
 
     def parse_power(self):
-        """^ sağa bağlıdır: 2^3^2 = 2^(3^2). Üs tarafı tekli eksi alabilir: 2^-1"""
+        """^ sağa bağlıdır: 2^3^2 = 2^(3^2). Üs tarafı tekli eksi alabilir: 2^-1
+
+        .^ eleman bazlı üs (v0.4) aynı öncelikte: A .^ 2
+        """
         sol = self.parse_primary()
         if self.match(TokenType.CARET):
             sag = self.parse_unary()
             return ast.Binary("^", sol, sag, sol.line)
+        if self.match(TokenType.DOTCARET):
+            sag = self.parse_unary()
+            return ast.Binary(".^", sol, sag, sol.line)
         return sol
 
     def parse_primary(self):
