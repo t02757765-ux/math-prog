@@ -2,7 +2,7 @@
   "name": "mathprog",
   "displayName": "MathProg",
   "description": "MathProg matematik programlama dili — söz dizimi renklendirme, .mp dosya desteği ve logo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "math-prog",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -44,7 +44,7 @@
       {
         "id": "mathprog-icons",
         "label": "MathProg Dosya Simgeleri",
-        "path": "./themes/mathprog-icon-theme.json"
+        "path": "./mathprog-icon-theme.json"
       }
     ]
   }

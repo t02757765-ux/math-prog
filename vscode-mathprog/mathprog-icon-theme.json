@@ -1,0 +1,28 @@
+{
+  "iconDefinitions": {
+    "_mp": {
+      "iconPath": "./images/icon.png"
+    },
+    "_file": {
+      "iconPath": "./images/file.png"
+    },
+    "_folder": {
+      "iconPath": "./images/folder.png"
+    },
+    "_folderOpen": {
+      "iconPath": "./images/folder-open.png"
+    }
+  },
+  "file": "_file",
+  "fileExtensions": {
+    "mp": "_mp"
+  },
+  "languageIds": {
+    "mathprog": "_mp"
+  },
+  "folder": "_folder",
+  "folderExpanded": "_folderOpen",
+  "rootFolder": "_folder",
+  "rootFolderExpanded": "_folderOpen",
+  "hidesExplorerArrows": true
+}
