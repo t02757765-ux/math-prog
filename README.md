@@ -1,5 +1,9 @@
 # math-prog
 
+<p align="center">
+  <img src="assets/logo.png" alt="MathProg logosu" width="180">
+</p>
+
 **MathProg** — Python ile yazılmış, matematik odaklı, Türkçe **ve** İngilizce
 anahtar kelimeli küçük bir programlama dili.
 
@@ -54,8 +58,12 @@ acikla 2x + 3 = 7
 - Değişkenler, özyinelemeli fonksiyonlar, `eger/degilse/son` koşulları,
   `dongu`/`tekrar` döngüleri, `cik`/`devam` kontrolü
 - **REPL** (etkileşimli kabuk) — bloklar çok satırlı, sembolik sonuçlar 2D
+- **MathProg Studio** — logolu, tarayıcı tabanlı kendi IDE'miz
+  (`python -m mathprog --studio`)
+- **VS Code eklentisi** — `vscode-mathprog/`: sözdizimi renklendirme, `#`
+  yorumları ve `.mp` dosyaları için logo simgesi
 - **Sıfır bağımlılık**: yalnızca Python standart kütüphanesi (3.8+)
-- **115 birim testi** ve çalışır örnek programlar
+- **126 birim testi** ve çalışır örnek programlar
 
 ## Hızlı başlangıç
 
@@ -65,6 +73,7 @@ acikla 2x + 3 = 7
 python -m mathprog examples/merhaba.mp     # bir dosya çalıştır
 python -m mathprog -c "yaz 2 ^ 10"         # doğrudan kod çalıştır  -> 1024
 python -m mathprog                         # etkileşimli kabuk (REPL)
+python -m mathprog --studio                # tarayıcı IDE (http://localhost:8787)
 ./bin/mp examples/fibonacci.mp             # başlatıcı betikle
 ```
 
@@ -140,10 +149,13 @@ math-prog/
 │   ├── ast_nodes.py     #   sözdizimi ağacı düğümleri
 │   ├── interpreter.py   #   ağaç yürüyen yorumlayıcı + matematik kütüphanesi
 │   ├── sembolik.py      #   sembolik motor (mini CAS): türev, integral, coz ...
+│   ├── studio.py        #   MathProg Studio — tarayıcı tabanlı IDE
 │   ├── errors.py        #   hata türleri
-│   └── cli.py           #   komut satırı + REPL
+│   └── cli.py           #   komut satırı + REPL + --studio
+├── vscode-mathprog/     # VS Code eklentisi (sözdizimi + dosya simgesi teması)
+├── assets/              # logo.png, logo.svg ve ikonlar
 ├── examples/            # çalışır örnek programlar (.mp)
-├── tests/               # unittest tabanlı 115 test
+├── tests/               # unittest tabanlı 126 test
 ├── docs/
 │   ├── dil-rehberi.md   # dilin tam sözdizimi ve kuralları
 │   ├── sembolik.md      # sembolik matematik + acikla rehberi

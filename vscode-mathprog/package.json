@@ -1,0 +1,51 @@
+{
+  "name": "mathprog",
+  "displayName": "MathProg",
+  "description": "MathProg matematik programlama dili — söz dizimi renklendirme, .mp dosya desteği ve logo",
+  "version": "0.2.0",
+  "publisher": "math-prog",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "mathprog",
+    "mathematics",
+    "turkish",
+    "symbolic",
+    "language"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "mathprog",
+        "aliases": [
+          "MathProg",
+          "mathprog"
+        ],
+        "extensions": [
+          ".mp"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mathprog",
+        "scopeName": "source.mathprog",
+        "path": "./syntaxes/mathprog.tmLanguage.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "mathprog-icons",
+        "label": "MathProg Dosya Simgeleri",
+        "path": "./themes/mathprog-icon-theme.json"
+      }
+    ]
+  }
+}

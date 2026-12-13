@@ -141,6 +141,8 @@ def main(argv=None):
     )
     ap.add_argument("dosya", nargs="?", help="çalıştırılacak .mp dosyası")
     ap.add_argument("-c", "--kod", help="doğrudan çalıştırılacak MathProg kodu")
+    ap.add_argument("--studio", nargs="?", const="8787", default=None, metavar="PORT",
+                    help="MathProg Studio'yu başlat (varsayılan port: 8787)")
     ap.add_argument("--surum", action="store_true", help="sürümü yazdır")
     args = ap.parse_args(argv)
 
@@ -148,6 +150,10 @@ def main(argv=None):
         import mathprog
         print(f"MathProg {mathprog.__version__}")
         return 0
+
+    if args.studio is not None:
+        from .studio import serve
+        return serve(int(args.studio))
 
     if args.kod is not None and args.dosya:
         print("Hata: hem dosya hem -c verilemez", file=sys.stderr)
