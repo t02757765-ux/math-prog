@@ -363,5 +363,51 @@ class TestTemizlik(unittest.TestCase):
         self.assertTrue(True)
 
 
+class TestTrigTamDegerVeLimit(unittest.TestCase):
+    """Trigonometrik tam değerler (k·π) + π civarı limitler (v0.5.1).
+
+    Kullanıcı raporu: limit(x/cos(x), x, pi/2, "sag") ifadesinin aynısını
+    (pi/(2*cos(pi/2))) söylüyordu — cos(pi/2) tam değere inmeli, kutup
+    taraflara göre (+-sonsuz) sınıflanmalı."""
+
+    def test_trig_tam_deger(self):
+        self.assertEqual(calistir("yaz sadelestir(cos(pi/2))"), ["0"])
+        self.assertEqual(calistir("yaz sadelestir(sin(pi))"), ["0"])
+        self.assertEqual(calistir("yaz sadelestir(cos(pi))"), ["-1"])
+        self.assertEqual(calistir("yaz sadelestir(sin(pi/2))"), ["1"])
+        self.assertEqual(calistir("yaz sadelestir(cos(3*pi/2))"), ["0"])
+        self.assertEqual(calistir("yaz sadelestir(tan(pi/4))"), ["1"])
+        self.assertEqual(calistir("yaz sadelestir(sin(pi/6))"), ["0.5"])
+        self.assertEqual(calistir("yaz sadelestir(cos(pi/3))"), ["0.5"])
+
+    def test_trig_tam_deger_koklu(self):
+        self.assertEqual(calistir("yaz sadelestir(sin(pi/3))"), ["3^(1/2)/2"])
+        self.assertEqual(calistir("yaz sadelestir(sin(pi/2 + pi/6))"),
+                         ["3^(1/2)/2"])
+        self.assertEqual(calistir("yaz sadelestir(sin(5*pi/6))"), ["0.5"])
+
+    def test_tan_tanimiz_sembolik_kalir(self):
+        # tan(π/2) tanımsız — sembolik kalır ki limitlerde kutup
+        # tespiti (sayısal yoklama) devreye girsin.
+        self.assertEqual(calistir("yaz sadelestir(tan(pi/2))"), ["tan(pi/2)"])
+
+    def test_kutup_tek_tarafli(self):
+        self.assertEqual(
+            calistir('yaz limit(x/cos(x), x, pi/2, "sag")'), ["-sonsuz"])
+        self.assertEqual(
+            calistir('yaz limit(x/cos(x), x, pi/2, "sol")'), ["sonsuz"])
+
+    def test_kutup_cift_tarafli_uyari(self):
+        with self.assertRaises(EvalError):
+            calistir("yaz limit(x/cos(x), x, pi/2)")
+
+    def test_limit_piyari(self):
+        self.assertEqual(calistir("yaz limit(cos(x), x, pi/2)"), ["0"])
+        self.assertEqual(calistir("yaz limit(sin(x)/(x - pi), x, pi)"), ["-1"])
+        self.assertEqual(
+            calistir("yaz limit((x - pi/2)/cos(x), x, pi/2)"), ["-1"])
+        self.assertEqual(calistir("yaz limit(sin(x)/x, x, pi)"), ["0"])
+
+
 if __name__ == "__main__":
     unittest.main()

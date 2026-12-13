@@ -67,6 +67,19 @@ yaz taylor(cos(x), x, 0, 4)            # x^4/24 - x^2/2 + 1
 `sinir` = `limit`, `seri` = `taylor` (Türkçe takma adlar).
 Çift taraflı limit yoksa ("taraflar farklı") açıklayıcı hata verilir.
 
+Sembolik motor, `k·π` (k rasyonel) argümanlarında trigonometrik fonksiyonları
+**tam değere** indirger — `cos(pi/2)` = 0, `sin(pi)` = 0, `cos(pi)` = -1,
+`tan(pi/4)` = 1, `sin(pi/6)` = 1/2. Böylece π civarındaki limitler de
+doğru çalışır:
+
+```mathprog
+yaz limit(x/cos(x), x, pi/2, "sag")    # -sonsuz  (kutup!)
+yaz limit(x/cos(x), x, pi/2, "sol")    # sonsuz
+yaz limit((x - pi/2)/cos(x), x, pi/2)  # -1       (0/0, L'Hôpital)
+yaz limit(sin(x)/(x - pi), x, pi)      # -1
+yaz sadelestir(sin(pi/3))              # 3^(1/2)/2  (tam değer)
+```
+
 ## 4. Laplace dönüşümü (Maxima/Sage `laplace`)
 
 ```mathprog

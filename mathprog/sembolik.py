@@ -175,6 +175,18 @@ def _esit(a, b):
     return metin(a) == metin(b)
 
 
+def _yakin_esit(a, b):
+    """Limit yoklamaları için gürültüye dayanıklı eşitlik.
+
+    Sayısal örnekler kayan nokta gürültüsü taşır (ör. -1.000000122 ile
+    -0.999999878 aynı limitin iki tarafıdır) — yapısal _esit bunları
+    haksız yere "farklı" sayar."""
+    if isinstance(a, Sabit) and isinstance(b, Sabit):
+        fa, fb = float(a.deger), float(b.deger)
+        return abs(fa - fb) <= 1e-6 * max(1.0, abs(fa), abs(fb))
+    return _esit(a, b)
+
+
 def _rasyonel(x):
     return isinstance(x, (int, Fraction))
 
@@ -525,6 +537,145 @@ def _kok_basitlestir(n, iz=None):
 # Fonksiyon sadeleştirmeleri ve sayısal değerlendirme
 # =========================================================================
 
+# ---------------------------------------------------------------------------
+# Trigonometrik tam değerler (birim daire) — v0.5.1
+#
+# Sembolik modda pi = Sembol("pi") olduğundan cos(pi/2) gibi ifadeler
+# sadeleşmezse limit sonucu "pi/(2*cos(pi/2))" gibi ham ifadeler dönerdi.
+# Burada argüman k·π (k rasyonel) ise sin/cos/tan TAM değere iner:
+#   cos(pi/2) = 0, sin(pi) = 0, cos(pi) = -1, tan(pi/4) = 1 ...
+# tan(π/2 + nπ) tanımsızdır; sembolik bırakılır (limitler sayısal yoklanır).
+# ---------------------------------------------------------------------------
+
+def _yakin_rasyonel(v):
+    """v'ye çok yakın, basit paydalı rasyonel (yoksa None)."""
+    if v != v or v in (float("inf"), float("-inf")):
+        return None
+    try:
+        fr = Fraction(v).limit_denominator(64)
+    except (ValueError, OverflowError, ZeroDivisionError):
+        return None
+    return fr if abs(float(fr) - v) < 1e-9 else None
+
+
+def _sayisal_carpan(f):
+    """İfade hiç sembol içermiyorsa sayısal değeri (float), yoksa None.
+
+    Fonk düğümleri (sin(1) gibi) bilinçli olarak sayısal KABUL EDİLMEZ —
+    yalnızca dört işlem ve rasyonel üslü sabitler."""
+    if isinstance(f, Sabit):
+        return float(f.deger)
+    if isinstance(f, Us):
+        t = _sayisal_carpan(f.taban)
+        k = _sayisal_carpan(f.kuvvet)
+        if t is None or k is None:
+            return None
+        try:
+            return t ** k
+        except (ZeroDivisionError, ValueError, OverflowError):
+            return None
+    if isinstance(f, Carpim):
+        v = 1.0
+        for u in f.uyeler:
+            a = _sayisal_carpan(u)
+            if a is None:
+                return None
+            v *= a
+        return v
+    if isinstance(f, Toplam):
+        v = 0.0
+        for u in f.uyeler:
+            a = _sayisal_carpan(u)
+            if a is None:
+                return None
+            v += a
+        return v
+    return None
+
+
+def _rasyonel_pi_carpani(f):
+    """f = k·π (k rasyonel) ise k'yi döndürür; değilse None.
+
+    Örnek: pi -> 1, pi/2 -> 1/2, -3*pi/4 -> -3/4, pi/2 + pi/6 -> 2/3,
+    0 -> 0.  pi², x·π, sin(1)·π gibi durumlar None döner."""
+    if isinstance(f, Sembol):
+        return Fraction(1) if f.ad == "pi" else None
+    if isinstance(f, Sabit):
+        return Fraction(0) if float(f.deger) == 0.0 else None
+    if isinstance(f, Carpim):
+        k = 1.0
+        pi_var = False
+        for u in f.uyeler:
+            if isinstance(u, Sembol) and u.ad == "pi":
+                if pi_var:
+                    return None
+                pi_var = True
+                continue
+            if isinstance(u, Us) and isinstance(u.taban, Sembol) \
+                    and u.taban.ad == "pi" and isinstance(u.kuvvet, Sabit) \
+                    and float(u.kuvvet.deger) == 1.0:
+                if pi_var:
+                    return None
+                pi_var = True
+                continue
+            d = _sayisal_carpan(u)
+            if d is None:
+                return None
+            k *= d
+        return _yakin_rasyonel(k) if pi_var else None
+    if isinstance(f, Toplam):
+        toplam = Fraction(0)
+        for u in f.uyeler:
+            alt = _rasyonel_pi_carpani(u)
+            if alt is None:
+                return None
+            toplam += alt
+        return toplam
+    return None
+
+
+def _sin_rasyonel_pi(k):
+    """sin(k·π) tam değeri (k rasyonel, 0 ≤ k < 2); bilinmeyen açıda None."""
+    if k in (Fraction(0), Fraction(1)):
+        return Sabit(0)
+    if k == Fraction(1, 2):
+        return Sabit(1)
+    if k == Fraction(3, 2):
+        return Sabit(-1)
+    # Simetri: sin((2-k)π) = -sin(kπ) — önce [0,1] aralığına indir
+    yarim = k if k < 1 else 2 - k
+    isaret = 1 if k <= 1 else -1
+    if yarim in (Fraction(1, 6), Fraction(5, 6)):
+        v = Sabit(0.5)
+    elif yarim in (Fraction(1, 4), Fraction(3, 4)):
+        v = bolme(fonk_kur("sqrt", [Sabit(2)]), Sabit(2))
+    elif yarim in (Fraction(1, 3), Fraction(2, 3)):
+        v = bolme(fonk_kur("sqrt", [Sabit(3)]), Sabit(2))
+    else:
+        return None
+    return v if isaret > 0 else neg(v)
+
+
+def _trig_birim_daire(ad, arg):
+    """sin/cos/tan için k·π argümanında tam değer; değilse None."""
+    k = _rasyonel_pi_carpani(arg)
+    if k is None:
+        return None
+    k = k % 2                       # 2π periyodu
+    if ad == "cos":
+        # cos(t) = sin(t + π/2)
+        return _sin_rasyonel_pi((k + Fraction(1, 2)) % 2)
+    if ad == "sin":
+        return _sin_rasyonel_pi(k)
+    # tan = sin/cos — tan(π/2 + nπ) tanımsız: sembolik kalsın ki
+    # limitlerde sayısal yoklama (kutup tespiti) devreye girsin.
+    s = _sin_rasyonel_pi(k)
+    c = _sin_rasyonel_pi((k + Fraction(1, 2)) % 2)
+    if s is None or c is None or (isinstance(c, Sabit) and c.deger == 0):
+        return None
+    return bolme(s, c)
+
+
 _BILINEN = {
     # (fonk, argüman metni) -> sonuç
     ("sin", "0"): Sabit(0),
@@ -545,6 +696,10 @@ def fonk_kur(ad, argumanlar, iz=None):
     anahtar = (ad, metin(argumanlar[0])) if len(argumanlar) == 1 else None
     if anahtar in _BILINEN:
         return _BILINEN[anahtar]
+    if len(argumanlar) == 1 and ad in ("sin", "cos", "tan"):
+        tam = _trig_birim_daire(ad, argumanlar[0])
+        if tam is not None:
+            return tam
     if ad == "sqrt" and len(argumanlar) == 1:
         a = argumanlar[0]
         if isinstance(a, Sabit) and _rasyonel(a.deger) and a.deger >= 0:
@@ -803,10 +958,24 @@ def _bul_carpan(g, taban):
 # Sadeleştirme
 # =========================================================================
 
+def _fonk_basitlestir(f):
+    """Fonk düğümlerini akıllı kurucudan geçirir (trigonometrik tam
+    değerler vb. için). Böylece sadelestir(sin(pi)) → 0 olur."""
+    if isinstance(f, Fonk):
+        return fonk_kur(f.ad, [_fonk_basitlestir(a) for a in f.argumanlar])
+    if isinstance(f, Toplam):
+        return _toplam_kur([_fonk_basitlestir(u) for u in f.uyeler])
+    if isinstance(f, Carpim):
+        return _carp_kur([_fonk_basitlestir(u) for u in f.uyeler])
+    if isinstance(f, Us):
+        return us_al(_fonk_basitlestir(f.taban), _fonk_basitlestir(f.kuvvet))
+    return f
+
+
 def sadelestir(f, iz=None):
     """Önce kesir sadeleştirme (pay/payda görünürken), sonra genislet +
     benzer terimleri topla + kök sadeleştir."""
-    f = cevir(f)
+    f = _fonk_basitlestir(cevir(f))
     # 1) Kesir sadeleştirme — genişletmeden ÖNCE denenmeli ki pay/payda
     #    yapısı kaybolmasın: (x^2-1)/(x-1) -> x+1
     sonuc = _kesir_sadelestir(f, iz)
@@ -1584,7 +1753,7 @@ def _limit_dogrula(f, x, a, yon, sonuc, iz):
         raise ValueError(
             "belirsizlik: taraflardan biri +sonsuz diğeri -sonsuz — "
             'limit(f, x, a, "sag") veya "sol" ile tek taraflı bakın')
-    if not _esit(sag, sol):
+    if not _yakin_esit(sag, sol):
         raise ValueError(
             f"belirsizlik: taraflar farklı (sol: {metin(sol)}, "
             f"sağ: {metin(sag)}) — "
@@ -1615,9 +1784,14 @@ def _limit_ornek(f, x, a, yon):
     sonsuz olarak sınıflandırılır (1/x, x → 0+ gibi).
     """
     if not isinstance(a, Sabit):
-        raise ValueError("bu limit biçimi desteklenmiyor")
+        # Sembolik ama sayısal değeri bilinen noktalar (pi/2 gibi)
+        try:
+            merkez = float(degerlendir(a, {}))
+        except (ValueError, ZeroDivisionError, TypeError, OverflowError):
+            raise ValueError("bu limit biçimi desteklenmiyor")
+    else:
+        merkez = float(a.deger)
     taraf = 1.0 if yon == "sag" else -1.0
-    merkez = float(a.deger)
 
     def dene(olcek):
         return float(degerlendir(f, {x: merkez + taraf * 1e-9 * olcek}))
@@ -1656,7 +1830,7 @@ def _limit_taraflar(pay, payda, x, a, yon, iz):
         raise ValueError(
             "belirsizlik: taraflardan biri +sonsuz diğeri -sonsuz — "
             'limit(f, x, a, "sag") veya "sol" ile tek taraflı bakın')
-    if _esit(sag, sol):
+    if _yakin_esit(sag, sol):
         adim(iz, f"Taraflar eşit: limit = {metin(sag)}")
         return sag
     raise ValueError(
