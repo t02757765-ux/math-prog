@@ -357,19 +357,28 @@ class Parser:
         return sol
 
     def parse_multiplicative(self):
-        sol = self.parse_unary()
+        sol = self.parse_carpan()
         while True:
             if self.check(TokenType.STAR, TokenType.SLASH, TokenType.PERCENT,
                           TokenType.DOTSTAR, TokenType.DOTSLASH):
                 op = self.advance()
-                sag = self.parse_unary()
+                sag = self.parse_carpan()
                 sol = ast.Binary(op.value, sol, sag, op.line)
-            elif self.check(TokenType.IDENT, TokenType.NUMBER, TokenType.LPAREN):
-                # Çarpımsız yazım: 2x, 2(x+1), (x+1)(x-1) -> 2*x gibi
-                sag = self.parse_unary()
-                sol = ast.Binary("*", sol, sag, sol.line)
             else:
                 break
+        return sol
+
+    def parse_carpan(self):
+        """Örtük çarpım (juxtaposition): 2x, 2(x+1), (x+1)(x-1), 120 km.
+
+        * ve / 'den SIKI bağlanır — birim cebri için kritik:
+        120 km / 1.5 sa = (120*km) / (1.5*sa),  sol-birleşik (120*km/1.5)*sa DEĞİL.
+        Üs (^) her çarpanın içinde daha sıkı kalır: 2x^2 = 2*(x^2).
+        """
+        sol = self.parse_unary()
+        while self.check(TokenType.IDENT, TokenType.NUMBER, TokenType.LPAREN):
+            sag = self.parse_unary()
+            sol = ast.Binary("*", sol, sag, sol.line)
         return sol
 
     def parse_unary(self):

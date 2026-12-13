@@ -226,6 +226,28 @@ def _toplam_kur(uyeler, iz=None):
         else:
             parcalar.append(u)
 
+    # cos²(u) + sin²(u) = 1 özdeşliği (Wronskian ve türev/integraller için)
+    if any(isinstance(p, Us) for p in parcalar):
+        sin_i, cos_i = {}, {}
+        for i, p in enumerate(parcalar):
+            if isinstance(p, Us) and isinstance(p.kuvvet, Sabit) \
+                    and p.kuvvet.deger == 2 and isinstance(p.taban, Fonk) \
+                    and len(p.taban.argumanlar) == 1:
+                a = metin(p.taban.argumanlar[0])
+                if p.taban.ad == "sin":
+                    sin_i.setdefault(a, []).append(i)
+                elif p.taban.ad == "cos":
+                    cos_i.setdefault(a, []).append(i)
+        atilan = set()
+        for a in sin_i:
+            if a in cos_i:
+                atilan.add(sin_i[a][0])
+                atilan.add(cos_i[a][0])
+        if atilan:
+            adim(iz, "cos²(u) + sin²(u) = 1 özdeşliği uygulandı")
+            parcalar = [p for i, p in enumerate(parcalar) if i not in atilan]
+            parcalar.append(Sabit(1))
+
     # Terimleri benzerliğe göre grupla: benzer gövdelerin katsayıları toplanır
     gruplar = {}   # anahtar -> (katsayı: sayı, gövde: Ifade)
     sabitler = 0
@@ -351,6 +373,25 @@ def _carp_kur(uyeler, iz=None):
         else:
             parcalar.append(u)
 
+    # exp sadeleştirmeleri: exp(u)^n → exp(n·u),  e^a · e^b → e^(a+b)
+    duz = []
+    for p in parcalar:
+        if isinstance(p, Us) and isinstance(p.taban, Fonk) \
+                and p.taban.ad == "exp" and len(p.taban.argumanlar) == 1 \
+                and isinstance(p.kuvvet, Sabit):
+            duz.append(fonk_kur("exp", [carp(p.kuvvet, p.taban.argumanlar[0])]))
+        else:
+            duz.append(p)
+    parcalar = duz
+    exp_arg = [p.argumanlar[0] for p in parcalar
+               if isinstance(p, Fonk) and p.ad == "exp"
+               and len(p.argumanlar) == 1]
+    if len(exp_arg) > 1:
+        parcalar = [p for p in parcalar
+                    if not (isinstance(p, Fonk) and p.ad == "exp"
+                            and len(p.argumanlar) == 1)]
+        parcalar.append(fonk_kur("exp", [_toplam_kur(exp_arg)]))
+
     katsayi = 1
     tabanlar = {}   # metin(taban) -> [taban, toplam kuvvet]
 
@@ -436,9 +477,12 @@ def us_al(taban, kuvvet, iz=None):
             if kv == 0.5 and _rasyonel(tv) and tv >= 0:
                 return _kok_basitlestir(tv, iz)
 
-    # 2) (x^a)^b -> x^(a*b) (sayısal kuvvetlerde)
+    # 2) (x^a)^b -> x^(a*b) — YALNIZCA b tam sayıyken güvenli.
+    # (x^2)^(1/2) = |x| olduğu için yarı tam üslerde birleştirme YAPILMAZ.
     if isinstance(taban, Us) and isinstance(kuvvet, Sabit) and isinstance(taban.kuvvet, Sabit):
-        return us_al(taban.taban, _sayi_carp(taban.kuvvet.deger, kuvvet.deger), iz)
+        if tam_mi(kuvvet.deger):
+            return us_al(taban.taban, _sayi_carp(taban.kuvvet.deger, kuvvet.deger), iz)
+        return Us(taban, kuvvet)
 
     # 3) (a*b)^n -> a^n * b^n (tam sayı kuvvetlerde)
     if isinstance(taban, Carpim) and isinstance(kuvvet, Sabit) and tam_mi(kuvvet.deger):
@@ -506,8 +550,10 @@ def fonk_kur(ad, argumanlar, iz=None):
         if isinstance(a, Sabit) and _rasyonel(a.deger) and a.deger >= 0:
             return _kok_basitlestir(a.deger, iz)
         if isinstance(a, Us) and isinstance(a.kuvvet, Sabit) and tam_mi(a.kuvvet.deger):
-            kv = a.kuvvet.deger
-            if kv % 2 == 0:
+            kv = int(a.kuvvet.deger)
+            # √(x^4) = x² ✓ ama √(x²) = |x| ≠ x — yalnızca sonuç üssü
+            # ÇİFT ise (yani kv 4'ün katı) birleştir.
+            if kv > 0 and kv % 4 == 0:
                 return us_al(a.taban, Sabit(kv // 2))
     if ad == "exp" and len(argumanlar) == 1 and isinstance(argumanlar[0], Sabit):
         pass
@@ -1198,7 +1244,11 @@ def coz(denklem, x=None, iz=None):
         return _coz_lineer(katsayilar, x, iz, orijinal)
     if derece == 2:
         return _coz_ikinci(katsayilar, x, iz)
-    raise ValueError(f"{derece}. derece denklemler henüz desteklenmiyor")
+    if derece == 3:
+        return _coz_ucuncu(katsayilar, x, iz)
+    raise ValueError(
+        f"{derece}. derece denklemler için kapalı çözüm yok — "
+        f"kokBul(f, başlangıç) ile sayısal kök bulunabilir")
 
 
 def _poly_yaz(p, x):
@@ -1284,17 +1334,163 @@ def _coz_ikinci(p, x, iz):
     return CozumListesi(x, [x1, x2])
 
 
+def _katsayi_sayi(k, ad):
+    """Polinom katsayısını sayıya indirger (sembole rastlanırsa hata)."""
+    k = sadelestir(k, None)
+    if isinstance(k, Sabit) and _rasyonel(k.deger):
+        return Fraction(k.deger) if not isinstance(k.deger, float) \
+            else Fraction(k.deger).limit_denominator(10 ** 12)
+    if isinstance(k, Sabit):
+        return float(k.deger)
+    raise ValueError(f"katsayılar sayı olmalı ({ad} sembolik kalmış)")
+
+
+def _tam_koklar(a, b, c, d):
+    """ax³+bx²+cx+d için rasyonel kökler (rasyonel kökler teoremi).
+
+    Tam sayı katsayılara genişletip olası ±p/q köklerini dener.
+    """
+    # Kesirleri tam sayıya genişlet
+    paydalar = [k.denominator for k in (a, b, c, d)]
+    ortak = 1
+    for p in paydalar:
+        ortak = ortak * p // math.gcd(ortak, p)
+    A, B, C, D = (int(k * ortak) for k in (a, b, c, d))
+    if A < 0:
+        A, B, C, D = -A, -B, -C, -D
+    adaylar = set()
+    for p in _bolenler(abs(D)) if D else [0]:
+        for q in _bolenler(abs(A)):
+            adaylar.add(Fraction(p, q))
+            adaylar.add(Fraction(-p, q))
+    kokler = []
+    for k in sorted(adaylar, key=lambda z: (abs(z), z)):
+        if A * k ** 3 + B * k ** 2 + C * k + D == 0:
+            kokler.append(k)
+    return kokler
+
+
+def _bolenler(n):
+    n = abs(int(n))
+    if n == 0:
+        return [1]
+    sonuc = []
+    k = 1
+    while k * k <= n:
+        if n % k == 0:
+            sonuc.append(k)
+            sonuc.append(n // k)
+        k += 1
+    return sorted(sonuc)
+
+
+def _coz_ucuncu(p, x, iz):
+    """3. derece: rasyonel kökler teoremi + Cardano + üçgenometrik biçim.
+
+    Adımlar (acikla ile) Türkçe olarak izlenir — 'açıklamasını yapsın'.
+    """
+    a = _katsayi_sayi(p.get(3, Sabit(0)), "a")
+    b = _katsayi_sayi(p.get(2, Sabit(0)), "b")
+    c = _katsayi_sayi(p.get(1, Sabit(0)), "c")
+    d = _katsayi_sayi(p.get(0, Sabit(0)), "d")
+    if a == 0:
+        raise ValueError("3. derece için baş katsayı sıfır olamaz")
+    adim(iz, f"Katsayılar: a = {a}, b = {b}, c = {c}, d = {d}")
+    adim(iz, "Yöntem 1 — Rasyonel kökler teoremi: olası kökler ±(d'nin bölenleri)/(a'nın bölenleri)")
+
+    # --- 1) rasyonel kökler (tam sayı çözümler, açıklamalı) ---
+    rasyonel = _tam_koklar(a, b, c, d)
+    if len(rasyonel) == 3:
+        adim(iz, f"Üç rasyonel kök bulundu: {', '.join(str(k) for k in rasyonel)}")
+        return CozumListesi(x, [Sabit(k) for k in rasyonel])
+    if len(rasyonel) == 2:
+        # iki kök biliniyor: üçüncüsü kökler toplamı = -b/a
+        ucuncu = Fraction(-b, 1) / a - rasyonel[0] - rasyonel[1]
+        adim(iz, f"İki rasyonel kök: {rasyonel[0]}, {rasyonel[1]} — "
+                 f"üçüncüsü kökler toplamından: {ucuncu}")
+        return CozumListesi(x, [Sabit(k) for k in sorted(rasyonel + [ucuncu])])
+    if len(rasyonel) == 1:
+        k = rasyonel[0]
+        adim(iz, f"Rasyonel kök: {x} = {k} — bölüm tam sayılırsa kalan 2. dereceye iner")
+        # sentetik bölme: (x - k) * (A x² + B x + C)
+        A = a
+        B = b + a * k
+        C = c + b * k + a * k * k
+        # doğrulama: d = C * (-k)? — kalan sıfır olmalı
+        ikinci = {2: Sabit(A), 1: Sabit(B), 0: Sabit(C)}
+        adim(iz, f"Bölme sonucu: ({x} - {k})·({A}x² + {B}x + {C}) = 0")
+        cozumler = _coz_ikinci(ikinci, x, iz)
+        notlar = list(cozumler.notlar)
+        if len(cozumler.degerler) == 1:
+            notlar.append("çakışık kök")
+        return CozumListesi(x, [Sabit(k)] + cozumler.degerler, notlar)
+    adim(iz, "Rasyonel kök yok — Cardano formülüne geçiliyor")
+
+    # --- 2) Cardano: x = t - b/(3a) → indirgenmiş t³ + P t + Q = 0 ---
+    pp = (3 * a * c - b * b) / (3 * a * a)
+    qq = (2 * b ** 3 - 9 * a * b * c + 27 * a * a * d) / (27 * a ** 3)
+    adim(iz, f"İndirgenmiş biçim  x = t - b/(3a):  t³ + P·t + Q = 0")
+    adim(iz, f"P = (3ac - b²)/(3a²) = {pp},  Q = (2b³ - 9abc + 27a²d)/(27a³) = {qq}")
+    delta = (qq / 2) ** 2 + (pp / 3) ** 3
+    adim(iz, f"Diskriminant: Δ = (Q/2)² + (P/3)³ = {delta}")
+
+    def _geri(t):
+        return t - b / (3 * a)
+
+    if delta > 0:
+        adim(iz, "Δ > 0 → bir gerçek + iki karmaşık kök (Cardano)")
+        u = math.copysign(abs(-qq / 2 + math.sqrt(delta)) ** (1 / 3),
+                          -qq / 2 + math.sqrt(delta))
+        v = math.copysign(abs(-qq / 2 - math.sqrt(delta)) ** (1 / 3),
+                          -qq / 2 - math.sqrt(delta))
+        t1 = u + v
+        x1 = _geri(t1)
+        adim(iz, f"t = ∛(-Q/2 + √Δ) + ∛(-Q/2 - √Δ) = {t1}")
+        adim(iz, f"Gerçek kök: {x} = {x1}  (diğer iki kök karmaşık)")
+        return CozumListesi(x, [Sabit(x1)], ["2 karmaşık kök"])
+    if delta == 0:
+        adim(iz, "Δ = 0 → kökler gerçek ve en az ikisi çakışık")
+        if pp == 0 and qq == 0:
+            adim(iz, "P = Q = 0 → üçlü kök t = 0")
+            x1 = _geri(0)
+            return CozumListesi(x, [Sabit(x1)], ["çakışık kök ×3"])
+        t1 = 3 * qq / pp
+        t2 = -3 * qq / (2 * pp)
+        adim(iz, f"t₁ = 3Q/P = {t1},  t₂ = t₃ = -3Q/(2P) = {t2}")
+        return CozumListesi(x, [Sabit(_geri(t1)), Sabit(_geri(t2))],
+                            ["çakışık kök ×2"])
+    # delta < 0: üç gerçek kök — trigonometrik çözüm (Casus irreducibilis)
+    adim(iz, "Δ < 0 → üç farklı gerçek kök (trigonometrik Cardano)")
+    r = 2 * math.sqrt(-pp / 3)
+    kos = (3 * qq / (2 * pp)) * math.sqrt(-3 / pp)
+    kos = max(-1.0, min(1.0, kos))
+    aci = math.acos(kos)
+    adim(iz, f"t_k = 2√(-P/3)·cos((θ + 2πk)/3),  θ = arccos({kos}) = {aci}")
+    kokler = []
+    for k in range(3):
+        tk = r * math.cos((aci + 2 * math.pi * k) / 3)
+        kokler.append(_geri(tk))
+    adim(iz, f"Çözümler: {x} = {kokler[0]},  {x} = {kokler[1]},  {x} = {kokler[2]}")
+    return CozumListesi(x, [Sabit(k) for k in kokler])
+
+
 # =========================================================================
 # Limit ve seriler
 # =========================================================================
 
-def limit_al(f, x, a, iz=None):
-    """x -> a için limit. Yerine koyma, 0/0'da L'Hôpital, sonsuzda lider katsayı."""
+def limit_al(f, x, a, yon=None, iz=None):
+    """x -> a için limit. Yerine koyma, 0/0'da L'Hôpital, sonsuzda lider katsayı.
+
+    yon: None (çift taraflı), "sag"/"plus" ya da "sol"/"minus" (tek taraflı).
+    Sonuç: sayısal Ifade, ya da Sembol("sonsuz") / Sembol("-sonsuz") /
+    Sembol("belirsiz").
+    """
     f = cevir(f)
     x = _ad(x)
     a = cevir(a)
-    if isinstance(a, Sembol) and a.ad == "sonsuz":
-        return _limit_sonsuz(f, x, iz)
+    yon = _yon_duzelt(yon)
+    if isinstance(a, Sembol) and a.ad in ("sonsuz", "-sonsuz"):
+        return _limit_sonsuz(f, x, a.ad == "sonsuz", iz)
 
     pay, payda = _pay_payda_ayir(f)
     if payda is not None:
@@ -1319,22 +1515,153 @@ def limit_al(f, x, a, iz=None):
                     p, q = None, None
                 if isinstance(q, Sabit) and q.deger != 0 and p is not None:
                     sonuc = sadelestir(bolme(p, q), None)
+                    # Güvenlik ağı: yerine_koy sıfır çarpanlarını yutabildiği
+                    # için L'Hôpital sonucu sayısal örneklemle doğrulanır.
+                    dogrulama = _limit_dogrula(f, x, a, yon, sonuc, iz)
+                    if dogrulama is not None:
+                        return dogrulama
                     adim(iz, f"Sonuç: {metin(sonuc)}")
                     return sonuc
                 if not (isinstance(p, Sabit) and p.deger == 0 and
                         isinstance(q, Sabit) and q.deger == 0):
                     break
+            # L'Hôpital yetmediyse tek taraflı sayısal yaklaşım
+            if yon is not None:
+                sonuc = _limit_ornek(f, x, a, yon)
+                adim(iz, f"Sayısal yaklaşım ({yon} taraf): {metin(sonuc)}")
+                return sonuc
             raise ValueError("bu limit biçimi desteklenmiyor")
 
         if sifir_q:
-            raise ValueError("limit sonsuz (payda 0'a gidiyor)")
+            # payda 0'a gidiyor, pay sabit: işaret taraflara göre belirlenir
+            return _limit_taraflar(pay, payda, x, a, yon, iz)
         sonuc = sadelestir(bolme(p, q), None)
         adim(iz, f"x = {metin(a)} için fonksiyon süreklidir; yerine koymak yeterli")
         return sonuc
 
-    alt = yerine_koy(f, x, a, None)
-    adim(iz, f"x = {metin(a)} için fonksiyon süreklidir; yerine koymak yeterli")
-    return alt
+    try:
+        alt = yerine_koy(f, x, a, None)
+        if isinstance(alt, Sabit):
+            adim(iz, f"x = {metin(a)} için fonksiyon süreklidir; yerine koymak yeterli")
+            return alt
+    except (ValueError, ZeroDivisionError):
+        pass
+    if yon is not None:
+        sonuc = _limit_ornek(f, x, a, yon)
+        adim(iz, f"Sayısal yaklaşım ({yon} taraf): {metin(sonuc)}")
+        return sonuc
+    raise ValueError("bu limit biçimi desteklenmiyor")
+
+
+def _limit_dogrula(f, x, a, yon, sonuc, iz):
+    """L'Hôpital sonucunu sayısal örneklemle doğrular.
+
+    Yerine koyma sıfır çarpanlarını yutabildiği için (x·(1/x) → 0 sanılır)
+    türev oranının değeri tutarsız olabilir; tarafların gerçek davranışı
+    örnek noktalardan yoklanır. Uyuşuyorsa sonucu, uyuşmuyorsa doğru değeri
+    döndürür; sayısal yoklama yapılamazsa None (L'Hôpital sonucu kalır).
+    """
+    try:
+        if yon is not None:
+            ornek = _limit_ornek(f, x, a, yon)
+        else:
+            ornek = None
+            sag = _limit_ornek(f, x, a, "sag")
+            sol = _limit_ornek(f, x, a, "sol")
+    except ValueError:
+        return None
+    # NOT: buradaki yükselmeler (taraflar farklı vb.) KASITLIDIR — yutulmaz.
+    if yon is not None:
+        if isinstance(ornek, Sabit) and isinstance(sonuc, Sabit) \
+                and abs(float(ornek.deger) - float(sonuc.deger)) > 1e-6:
+            adim(iz, f"L'Hôpital sonucu tutarsız — {yon} taraftan "
+                     f"sayısal değer kullanıldı: {metin(ornek)}")
+            return ornek
+        return sonuc
+    if isinstance(sag, Sembol) or isinstance(sol, Sembol):
+        if metin(sag) == metin(sol):
+            return sag
+        raise ValueError(
+            "belirsizlik: taraflardan biri +sonsuz diğeri -sonsuz — "
+            'limit(f, x, a, "sag") veya "sol" ile tek taraflı bakın')
+    if not _esit(sag, sol):
+        raise ValueError(
+            f"belirsizlik: taraflar farklı (sol: {metin(sol)}, "
+            f"sağ: {metin(sag)}) — "
+            'limit(f, x, a, "sag") veya "sol" ile tek taraflı bakın')
+    if isinstance(sonuc, Sabit) and abs(float(sag.deger) - float(sonuc.deger)) <= 1e-6:
+        return sonuc
+    adim(iz, f"L'Hôpital sonucu tutarsız — sayısal değer kullanıldı: {metin(sag)}")
+    return sag
+
+
+def _yon_duzelt(yon):
+    if yon is None:
+        return None
+    if isinstance(yon, Sabit):
+        yon = str(yon.deger)
+    yon = str(yon).strip().lower()
+    if yon in ("sag", "sağ", "+", "plus", "sagdan"):
+        return "sag"
+    if yon in ("sol", "-", "minus", "soldan"):
+        return "sol"
+    raise ValueError("yon yalnızca 'sag' (+) veya 'sol' (-) olabilir")
+
+
+def _limit_ornek(f, x, a, yon):
+    """a'nın ilgili tarafındaki küçük örnek noktadan sayısal yaklaşım.
+
+    İki farklı ölçekte örneklenir; ε → 0'da patlayan değerler (kutuplar)
+    sonsuz olarak sınıflandırılır (1/x, x → 0+ gibi).
+    """
+    if not isinstance(a, Sabit):
+        raise ValueError("bu limit biçimi desteklenmiyor")
+    taraf = 1.0 if yon == "sag" else -1.0
+    merkez = float(a.deger)
+
+    def dene(olcek):
+        return float(degerlendir(f, {x: merkez + taraf * 1e-9 * olcek}))
+
+    v1 = v2 = None
+    for temel in (1.0, 1e3, 1e6):
+        try:
+            v1 = dene(temel)
+            v2 = dene(temel * 1000.0)
+            break
+        except (ValueError, ZeroDivisionError, TypeError, OverflowError):
+            continue
+    if v1 is None or v1 != v1:          # NaN
+        raise ValueError("bu limit biçimi desteklenmiyor")
+    # Kutup mu? ε küçülürken değer büyüyor (|v1| >> |v2|, |v1| büyük)
+    if abs(v1) > 1e6 and abs(v1) > 100.0 * max(abs(v2), 1e-30):
+        return Sembol("sonsuz") if v1 > 0 else Sembol("-sonsuz")
+    deger = round(v1, 9)
+    if deger == int(deger):
+        deger = int(deger)          # 1.0 → 1 (görüntü dostu)
+    return Sabit(deger)
+
+
+def _limit_taraflar(pay, payda, x, a, yon, iz):
+    """Payda 0'a giderken sonuç sonsuz olabilir; taraflar belirleyici."""
+    if yon is not None:
+        s = _limit_ornek(bolme(pay, payda), x, a, yon)
+        adim(iz, f"Payda 0'a gidiyor → tek taraflı limit: {metin(s)}")
+        return s
+    # iki tarafı da yokla
+    sag = _limit_ornek(bolme(pay, payda), x, a, "sag")
+    sol = _limit_ornek(bolme(pay, payda), x, a, "sol")
+    if isinstance(sag, Sembol) or isinstance(sol, Sembol):
+        if metin(sag) == metin(sol):
+            return sag
+        raise ValueError(
+            "belirsizlik: taraflardan biri +sonsuz diğeri -sonsuz — "
+            'limit(f, x, a, "sag") veya "sol" ile tek taraflı bakın')
+    if _esit(sag, sol):
+        adim(iz, f"Taraflar eşit: limit = {metin(sag)}")
+        return sag
+    raise ValueError(
+        f"belirsizlik: taraflar farklı (sol: {metin(sol)}, sağ: {metin(sag)}) — "
+        'limit(f, x, a, "sag") veya "sol" ile tek taraflı bakın')
 
 
 def _belirsiz_mi(v):
@@ -1343,29 +1670,82 @@ def _belirsiz_mi(v):
     return False
 
 
-def _limit_sonsuz(f, x, iz):
+def _limit_sonsuz(f, x, pozitif, iz):
+    """x -> +sonsuz (pozitif=True) ya da -sonsuz için limit."""
+    if not pozitif:
+        # x -> -sonsuz için g(-x) = f(-x) ile +sonsuz problemine indirge
+        g = yerine_koy(f, x, carp(Sabit(-1), Sembol(x)), None)
+        return _limit_sonsuz(g, x, True, iz)
+
     pay, payda = _pay_payda_ayir(f)
     if payda is None:
         p = polinom_katsayilari(f, x)
-        if p is None:
-            raise ValueError("bu sonsuz limiti desteklenmiyor")
-        if max(p) == 0:
-            adim(iz, "x → ∞: sabit ifade, limit kendisidir")
-            return p.get(0, Sabit(0))
-        raise ValueError("x → ∞'da limit sonsuz (yakınsamıyor)")
+        if p is not None:
+            if max(p) == 0:
+                adim(iz, "x → ∞: sabit ifade, limit kendisidir")
+                return p.get(0, Sabit(0))
+            lider = p[max(p)]
+            adim(iz, f"x → ∞: polinom derecesi {max(p)} > 0 → limit sonsuz")
+            return Sembol("sonsuz") if _isaret(lider) >= 0 else Sembol("-sonsuz")
+        # polinom değil: bilinen tablo davranışları
+        t = _limit_tablo(f, x)
+        if t is not None:
+            adim(iz, f"x → ∞: bilinen davranış → {metin(t)}")
+            return t
+        raise ValueError("bu sonsuz limiti desteklenmiyor")
+
     a = polinom_katsayilari(pay, x)
     b = polinom_katsayilari(payda, x)
     if a is None or b is None:
+        t = _limit_tablo(f, x)
+        if t is not None:
+            adim(iz, f"x → ∞: bilinen davranış → {metin(t)}")
+            return t
         raise ValueError("bu sonsuz limiti desteklenmiyor")
     da, db = max(a), max(b)
     if da < db:
         adim(iz, f"derece(pay) = {da} < derece(payda) = {db} → limit 0'dır")
         return Sabit(0)
     if da == db:
-        adim(iz, f"dereceler eşit → limit, lider katsayıların oranıdır")
+        adim(iz, "dereceler eşit → limit, lider katsayıların oranıdır")
         return sadelestir(bolme(a[da], b[db]), None)
-    adim(iz, "derefce(pay) > derece(payda) → limit sonsuz")
-    raise ValueError("limit sonsuz")
+    adim(iz, f"derece(pay) = {da} > derece(payda) = {db} → limit sonsuz")
+    oran = sadelestir(bolme(a[da], b[db]), None)
+    return Sembol("sonsuz") if _isaret(oran) >= 0 else Sembol("-sonsuz")
+
+
+def _isaret(f):
+    """Ifade'nin işaretini sayısal olarak bulur (bilinemiyorsa +1)."""
+    try:
+        v = float(degerlendir(f, None))
+        return (v > 0) - (v < 0)
+    except (ValueError, ZeroDivisionError, TypeError):
+        return 1
+
+
+def _limit_tablo(f, x):
+    """x → ∞ için bilinen tablo davranışları (exp, ln, sin/cos, 1/x^k)."""
+    if isinstance(f, Sabit):
+        return f
+    if isinstance(f, Us):
+        n = _sabit_deger(f.kuvvet)
+        if n is not None and n < 0:
+            return Sabit(0)          # 1/x^k → 0
+        if n is not None and n > 0 and isinstance(f.taban, Sembol) \
+                and f.taban.ad == x:
+            return Sembol("sonsuz")
+    if isinstance(f, Fonk) and len(f.argumanlar) == 1:
+        u = f.argumanlar[0]
+        p = polinom_katsayilari(u, x)
+        if p is not None and max(p) >= 1:
+            lider = _isaret(p[max(p)])
+            if f.ad == "exp":
+                return Sembol("sonsuz") if lider > 0 else Sabit(0)
+            if f.ad == "ln":
+                return Sembol("sonsuz") if lider > 0 else Sembol("-sonsuz")
+            if f.ad in ("sin", "cos"):
+                return Sembol("belirsiz")
+    return None
 
 
 def seri_ac(f, x, a, n, iz=None):
@@ -1393,6 +1773,118 @@ def seri_ac(f, x, a, n, iz=None):
     if not terimler:
         return Sabit(0)
     return sadelestir(_toplam_kur(terimler), None)
+
+
+# ---------------------------------------------------------------------------
+# Laplace dönüşümü (Maxima/Sage 'laplace' geleneği)
+# ---------------------------------------------------------------------------
+
+def laplace(f, t, s, iz=None):
+    """L{f}(s) = ∫₀^∞ e^{-st} f(t) dt — tablo + çizgisellik + kaydırma.
+
+    Desteklenen: sabitler, t^n, e^(at+b), sin(at+b), cos(at+b), sinh, cosh,
+    bunların sabit çarpları, toplamları ve e^(at) ile çarpımları.
+    """
+    f = sadelestir(cevir(f), None)
+    t = _ad(t)
+    s = _ad(s)
+    return sadelestir(_laplace(f, t, Sembol(s), iz), None)
+
+
+def _dogrusal_mi(u, t):
+    """u = a*t + b ise (a, b) döndürür; değilse None."""
+    p = polinom_katsayilari(u, t)
+    if p is None or max(p) > 1:
+        return None
+    a = p.get(1, Sabit(0))
+    b = p.get(0, Sabit(0))
+    if not isinstance(a, Sabit) or not isinstance(b, Sabit):
+        return None
+    return (a.deger, b.deger)
+
+
+def _laplace(f, t, s, iz):
+    if t not in serbest_simgeler(f):
+        return bolme(f, s)
+    if isinstance(f, Toplam):
+        return _toplam_kur([_laplace(u, t, s, iz) for u in f.uyeler])
+    # Carpim ya da tek terim: e^(a·t+b) çarpanlarını kaydırma için ayır
+    uyeler = list(f.uyeler) if isinstance(f, Carpim) else [f]
+    sabitler = [u for u in uyeler if t not in serbest_simgeler(u)]
+    t_parcalari = [u for u in uyeler if t in serbest_simgeler(u)]
+    topla_a, topla_b = 0, 0
+    rest = []
+    for u in t_parcalari:
+        if isinstance(u, Fonk) and u.ad == "exp" and len(u.argumanlar) == 1:
+            d = _dogrusal_mi(u.argumanlar[0], t)
+            if d is not None:
+                topla_a += d[0]
+                topla_b += d[1]
+                continue
+        rest.append(u)
+    if len(rest) > 1:
+        raise ValueError("bu çarpımın Laplace dönüşümü desteklenmiyor")
+    carpan = _carp_kur(sabitler) if sabitler else Sabit(1)
+    g = rest[0] if rest else Sabit(1)
+    G = _laplace_basit(g, t, s)
+    if topla_a:
+        adim(iz, f"Kaydırma kuralı: L{{e^(a·t)·g(t)}} = G(s-a),  a = {topla_a}")
+        G = yerine_koy(G, s.ad, topla(s, neg(Sabit(topla_a))), None)
+    if _sifir_mi(_sabit_deger(topla_b) if isinstance(topla_b, (int, float, Fraction)) else 1) is False:
+        pass
+    if topla_b != 0:
+        carpan = carp(carpan, fonk_kur("exp", [Sabit(topla_b)]))
+    return carp(carpan, G)
+
+
+def _laplace_basit(g, t, s):
+    """Tek terimin çekirdek Laplace dönüşümü (kaydırma öncesi)."""
+    if isinstance(g, Sabit):
+        return bolme(g, s)
+    if isinstance(g, Sembol) and g.ad == t:
+        return bolme(Sabit(1), us_al(s, Sabit(2)))
+    if isinstance(g, Us):
+        n = _sabit_deger(g.kuvvet)
+        if isinstance(g.taban, Sembol) and g.taban.ad == t and n is not None \
+                and tam_mi(n) and n >= 0:
+            n = int(n)
+            return bolme(Sabit(math.factorial(n)), us_al(s, Sabit(n + 1)))
+        raise ValueError("bu üslü terimin Laplace dönüşümü desteklenmiyor")
+    if isinstance(g, Fonk) and len(g.argumanlar) == 1:
+        d = _dogrusal_mi(g.argumanlar[0], t)
+        if d is None:
+            raise ValueError(
+                "Laplace için argüman a*t+b biçiminde olmalı")
+        a, b = d
+        a2 = Sabit(a * a)
+        fb = float(b)
+        if g.ad == "sin":
+            if fb == 0:
+                return bolme(Sabit(a),
+                             topla(us_al(s, Sabit(2)), a2))       # ω/(s²+ω²)
+            return bolme(topla(carp(s, Sabit(math.sin(fb))),
+                               Sabit(float(a) * math.cos(fb))),
+                         topla(us_al(s, Sabit(2)), a2))
+        if g.ad == "cos":
+            if fb == 0:
+                return bolme(s, topla(us_al(s, Sabit(2)), a2))    # s/(s²+ω²)
+            return bolme(topla(carp(s, Sabit(math.cos(fb))),
+                               neg(Sabit(float(a) * math.sin(fb)))),
+                         topla(us_al(s, Sabit(2)), a2))
+        if g.ad == "sinh":
+            if fb == 0:
+                return bolme(Sabit(a), topla(us_al(s, Sabit(2)), neg(a2)))
+            return bolme(topla(carp(s, Sabit(math.sinh(fb))),
+                               Sabit(float(a) * math.cosh(fb))),
+                         topla(us_al(s, Sabit(2)), neg(a2)))
+        if g.ad == "cosh":
+            if fb == 0:
+                return bolme(s, topla(us_al(s, Sabit(2)), neg(a2)))
+            return bolme(topla(carp(s, Sabit(math.cosh(fb))),
+                               Sabit(float(a) * math.sinh(fb))),
+                         topla(us_al(s, Sabit(2)), neg(a2)))
+        raise ValueError(f"'{g.ad}' için Laplace dönüşümü desteklenmiyor")
+    raise ValueError("bu fonksiyonun Laplace dönüşümü desteklenmiyor")
 
 
 # =========================================================================

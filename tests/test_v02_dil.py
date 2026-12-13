@@ -109,8 +109,9 @@ class TestHatalar(unittest.TestCase):
             calistir("acikla")
 
     def test_yuksek_derece_denklem(self):
-        e = self._hata("yaz coz(x^3 + x = 0)")
-        self.assertIn("desteklenmiyor", e.message)
+        # v0.5: 3. derece artık çözülüyor (Cardano); sınır 4. derece
+        e = self._hata("yaz coz(x^4 + x = 0)")
+        self.assertIn("kokBul", e.message)
 
 
 if __name__ == "__main__":

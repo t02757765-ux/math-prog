@@ -242,7 +242,7 @@ class TestV04Hatalar(unittest.TestCase):
 
     def test_ozdeger_buyuk(self):
         with self.assertRaises(EvalError):
-            calistir("yaz ozdeger(birimMatris(3))")
+            calistir("yaz ozdeger(sifirMatris(4, 4))")   # 4×4 henüz yok
 
     def test_ozdeger_karmaşık(self):
         with self.assertRaises(EvalError):

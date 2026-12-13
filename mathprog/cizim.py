@@ -234,3 +234,200 @@ def svg_yaz(noktalar, yol, baslik=None):
     with open(yol, "w", encoding="utf-8") as f:
         f.write("\n".join(parcalar) + "\n")
     return yol
+
+
+# =========================================================================
+# v0.5 — Histogram + 3B tel kafes yüzey + 3B serpme (SVG)
+# =========================================================================
+
+def histogram_ekran(veri, bolme=6, baslik=None):
+    """Veriye ait ASCII histogram — ekrana çubuklar."""
+    veri = sorted(float(v) for v in veri)
+    if len(veri) < 2:
+        raise ValueError("histogram için en az 2 veri noktası gerekli")
+    bolme = max(1, min(int(bolme), 20))
+    a, b = veri[0], veri[-1]
+    if a == b:
+        a, b = a - 0.5, b + 0.5
+    aralik = (b - a) / bolme
+    sayim = [0] * bolme
+    for v in veri:
+        i = min(int((v - a) / aralik), bolme - 1)
+        sayim[i] += 1
+    en_cok = max(sayim) or 1
+    satirlar = []
+    if baslik:
+        satirlar.append(baslik)
+    for i in range(bolme - 1, -1, -1):
+        uzunluk = int(sayim[i] / en_cok * 40)
+        alt = a + i * aralik
+        ust = alt + aralik
+        satirlar.append(f"{_sayi_etiketi(alt):>10} | {'#' * uzunluk}")
+    satirlar.append(" " * 11 + "+" + "-" * 42)
+    satirlar.append(f"{'':>10} 0{'':>8}{_sayi_etiketi(en_cok):>10}  (frekans)")
+    return "\n".join(satirlar)
+
+
+def histogram_svg(veri, bolme=6, yol="histogram.svg", baslik=None):
+    """Histogram SVG — matplotlib hist() benzeri."""
+    veri = sorted(float(v) for v in veri)
+    if len(veri) < 2:
+        raise ValueError("histogram için en az 2 veri noktası gerekli")
+    bolme = max(1, min(int(bolme), 60))
+    a, b = veri[0], veri[-1]
+    if a == b:
+        a, b = a - 0.5, b + 0.5
+    aralik = (b - a) / bolme
+    sayim = [0] * bolme
+    for v in veri:
+        i = min(int((v - a) / aralik), bolme - 1)
+        sayim[i] += 1
+    en_cok = max(sayim) or 1
+    G, Y = 640, 400
+    sol, sag, ust, alt = 70, 30, 50, 50
+    parcalar = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{G}" height="{Y}" '
+        f'viewBox="0 0 {G} {Y}">',
+        f'<rect width="{G}" height="{Y}" fill="#f7f8ff"/>',
+    ]
+    if baslik:
+        parcalar.append(f'<text x="{G / 2:.0f}" y="30" text-anchor="middle" '
+                        f'font-family="Segoe UI, sans-serif" font-size="18" '
+                        f'fill="#232664">{baslik}</text>')
+    genislik = (G - sol - sag) / bolme
+    for i, s in enumerate(sayim):
+        h = (s / en_cok) * (Y - ust - alt)
+        x = sol + i * genislik
+        y = Y - alt - h
+        parcalar.append(
+            f'<rect x="{x + 1:.1f}" y="{y:.1f}" width="{genislik - 2:.1f}" '
+            f'height="{h:.1f}" fill="#4a5fd4" stroke="#232664"/>')
+    parcalar.append(f'<line x1="{sol}" y1="{Y - alt}" x2="{G - sag}" '
+                    f'y2="{Y - alt}" stroke="#9aa0c3" stroke-width="2"/>')
+    parcalar.append(f'<line x1="{sol}" y1="{ust}" x2="{sol}" y2="{Y - alt}" '
+                    f'stroke="#9aa0c3" stroke-width="2"/>')
+    parcalar.append("</svg>")
+    with open(yol, "w", encoding="utf-8") as f:
+        f.write("\n".join(parcalar) + "\n")
+    return yol
+
+
+def _izdusum(x, y, z, aci=32.0, egim=26.0):
+    """İzometrik projeksiyon: (x, y, z) → (ekran x, ekran y, derinlik)."""
+    ca, sa = math.cos(math.radians(aci)), math.sin(math.radians(aci))
+    xr = x * ca - y * sa
+    yr = x * sa + y * ca
+    ce, se = math.cos(math.radians(egim)), math.sin(math.radians(egim))
+    return xr, yr * se - z * ce, yr * ce + z * se
+
+
+def _olcek_hazirla(noktalar, G, Y, sol, sag, ust, alt):
+    xs = [p[0] for p in noktalar]
+    ys = [p[1] for p in noktalar]
+    x_min, x_max = min(xs), max(xs)
+    y_min, y_max = min(ys), max(ys)
+    if x_min == x_max:
+        x_min, x_max = x_min - 1, x_max + 1
+    if y_min == y_max:
+        y_min, y_max = y_min - 1, y_max + 1
+    olcek = min((G - sol - sag) / (x_max - x_min),
+                (Y - ust - alt) / (y_max - y_min))
+
+    def sx(x):
+        return sol + (x - x_min) * olcek + (G - sol - sag
+                                            - (x_max - x_min) * olcek) / 2
+
+    def sy(y):
+        return Y - alt - ((y - y_min) * olcek) - (Y - ust - alt
+                                                  - (y_max - y_min) * olcek) / 2
+
+    return sx, sy
+
+
+def yuzey_svg(z_satirlar, xs, ys, yol="yuzey.svg", baslik=None):
+    """3B tel kafes yüzey (plot_surface benzeri) → SVG.
+
+    z_satirlar[i][j] = f(xs[j], ys[i]) — satırlar y'ye, sütunlar x'e göre.
+    """
+    if len(ys) != len(z_satirlar) or not z_satirlar:
+        raise ValueError("yuzey: z satırları y listesiyle eşleşmeli")
+    G, Y = 720, 520
+    sol, sag, ust, alt = 40, 40, 55, 40
+    noktalar = []
+    for i, yv in enumerate(ys):
+        for j, xv in enumerate(xs):
+            z = float(z_satirlar[i][j])
+            if z == z and abs(z) != float("inf"):
+                noktalar.append(_izdusum(float(xv), float(yv), z))
+    if not noktalar:
+        raise ValueError("yuzey: çizilecek geçerli nokta yok")
+    sx, sy = _olcek_hazirla(noktalar, G, Y, sol, sag, ust, alt)
+
+    cizgiler = []   # (derinlik, [(x, y), ...])
+    for i, yv in enumerate(ys):
+        satir = []
+        for j, xv in enumerate(xs):
+            z = float(z_satirlar[i][j])
+            if z == z and abs(z) != float("inf"):
+                px, py, dz = _izdusum(float(xv), float(yv), z)
+                satir.append((sx(px), sy(py), dz))
+        if len(satir) > 1:
+            cizgiler.append((sum(p[2] for p in satir) / len(satir), satir))
+    for j, xv in enumerate(xs):
+        sutun = []
+        for i, yv in enumerate(ys):
+            z = float(z_satirlar[i][j])
+            if z == z and abs(z) != float("inf"):
+                px, py, dz = _izdusum(float(xv), float(yv), z)
+                sutun.append((sx(px), sy(py), dz))
+        if len(sutun) > 1:
+            cizgiler.append((sum(p[2] for p in sutun) / len(sutun), sutun))
+    cizgiler.sort(key=lambda c: -c[0])      # uzaktan yakına (boya sırası)
+
+    parcalar = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{G}" height="{Y}" '
+        f'viewBox="0 0 {G} {Y}">',
+        f'<rect width="{G}" height="{Y}" fill="#f7f8ff"/>',
+    ]
+    if baslik:
+        parcalar.append(f'<text x="{G / 2:.0f}" y="34" text-anchor="middle" '
+                        f'font-family="Segoe UI, sans-serif" font-size="18" '
+                        f'fill="#232664">{baslik}</text>')
+    for _, satir in cizgiler:
+        nokta_str = " ".join(f"{px:.1f},{py:.1f}" for px, py, _ in satir)
+        parcalar.append(f'<polyline points="{nokta_str}" fill="none" '
+                        f'stroke="#4a5fd4" stroke-width="1.4" '
+                        f'stroke-opacity="0.75"/>')
+    parcalar.append("</svg>")
+    with open(yol, "w", encoding="utf-8") as f:
+        f.write("\n".join(parcalar) + "\n")
+    return yol
+
+
+def nokta3d_svg(xs, ys, zs, yol="nokta3d.svg", baslik=None):
+    """3B serpme grafiği (scatter3D benzeri) → SVG; derinlik sıralı."""
+    if not (len(xs) == len(ys) == len(zs)) or not xs:
+        raise ValueError("nokta3d: x, y, z listeleri eşit uzunlukta olmalı")
+    G, Y = 720, 520
+    sol, sag, ust, alt = 40, 40, 55, 40
+    noktalar = [_izdusum(float(a), float(b), float(c))
+                for a, b, c in zip(xs, ys, zs)]
+    sx, sy = _olcek_hazirla(noktalar, G, Y, sol, sag, ust, alt)
+    parcalar = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{G}" height="{Y}" '
+        f'viewBox="0 0 {G} {Y}">',
+        f'<rect width="{G}" height="{Y}" fill="#f7f8ff"/>',
+    ]
+    if baslik:
+        parcalar.append(f'<text x="{G / 2:.0f}" y="34" text-anchor="middle" '
+                        f'font-family="Segoe UI, sans-serif" font-size="18" '
+                        f'fill="#232664">{baslik}</text>')
+    sirali = sorted(noktalar, key=lambda p: -p[2])   # uzaktan yakına
+    for px, py, _ in sirali:
+        parcalar.append(f'<circle cx="{sx(px):.1f}" cy="{sy(py):.1f}" r="5" '
+                        f'fill="#4a5fd4" fill-opacity="0.8" '
+                        f'stroke="#232664"/>')
+    parcalar.append("</svg>")
+    with open(yol, "w", encoding="utf-8") as f:
+        f.write("\n".join(parcalar) + "\n")
+    return yol
