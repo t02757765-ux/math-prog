@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "MathProg",
+  "scopeName": "source.mathprog",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#symbolic" },
+    { "include": "#numbers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.mathprog",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.mathprog",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.mathprog",
+              "match": "\\\\(n|t|r|\"|\\\\)"
+            }
+          ]
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.mathprog",
+          "match": "\\b(yaz|print|oku|input|fonk|fn|eger|if|degilse|else|dongu|while|tekrar|repeat|dondur|return|cik|break|devam|continue|son|end|acikla|explain)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.mathprog",
+          "match": "\\b(ve|and|veya|or|degil|not)\\b"
+        },
+        {
+          "name": "constant.language.mathprog",
+          "match": "\\b(dogru|true|yanlis|false)\\b"
+        }
+      ]
+    },
+    "symbolic": {
+      "patterns": [
+        {
+          "name": "support.function.symbolic.mathprog",
+          "match": "\\b(turev|integral|coz|sadelestir|genislet|carpanla|limit|seri|yerineKoy|sayisal|guzel|latex|kesir|sembol)\\b"
+        },
+        {
+          "name": "support.function.math.mathprog",
+          "match": "\\b(karekok|sqrt|mutlak|abs|us|pow|yuvarla|round|taban|floor|tavan|ceil|tamsayi|int|yazi|str|ln|exp|log|sin|cos|tan|asin|acos|atan|derece|radyan|min|max|uzunluk|len|rastgele)\\b"
+        },
+        {
+          "name": "constant.language.math.pi",
+          "match": "\\b(pi|tau|e)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.mathprog",
+          "match": "\\b\\d+(\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.mathprog",
+          "match": "(\\^|==|!=|<=|>=|[+\\-*/%=<>])"
+        }
+      ]
+    }
+  }
+}

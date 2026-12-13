@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MathProg logosu — vektör sürüm (buna benzer temiz geometri) -->
+<!-- Integral + { } kaide + altın nokta : "matematiğin üzerine kurulduğu kod" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Arka plan rozeti -->
+  <rect x="0" y="0" width="512" height="512" rx="110" fill="#232664"/>
+
+  <!-- Integral: nazik S kıvrımı (kalın, yuvarlatılmış uçlu) -->
+  <path d="M 196 402
+           C 236 414 252 392 250 356
+           C 247 300 233 246 252 196
+           C 268 154 310 122 336 140"
+        fill="none" stroke="#40e0d3" stroke-width="38"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Altın nokta: integralin ucundaki hassasiyet aksanı -->
+  <circle cx="356" cy="152" r="25" fill="#f6b93b"/>
+
+  <!-- Sol kaide parantezi { -->
+  <path d="M 246 348
+           C 212 348 214 380 182 388
+           C 214 396 212 428 246 428"
+        fill="none" stroke="#40e0d3" stroke-width="32"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sağ kaide parantezi } (solun aynadaki yansıması) -->
+  <path d="M 266 348
+           C 300 348 298 380 330 388
+           C 298 396 300 428 266 428"
+        fill="none" stroke="#40e0d3" stroke-width="32"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
