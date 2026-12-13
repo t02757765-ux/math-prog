@@ -265,10 +265,31 @@ acikla 2x + 3 = 7            # adım adım Türkçe çözüm!
 
 ---
 
-## 9. Dilin sınırları (şimdilik)
+## 9. Matrisler ve çizim (v0.3)
 
-- Dizi/liste türü yoktur.
-- Dosya giriş/çıkışı yoktur.
+Kısa bakış — ayrıntılı rehber: [matris-ve-cizim.md](matris-ve-cizim.md).
+
+```mathprog
+A = matris(1, 2; 3, 4)         # ';' satır ayırır — MATLAB tadı
+yaz A(2, 1)                    # 1 tabanlı indeks -> 3
+yaz det(A), ters(A), transpoze(A), mertebe(A), iz(A)
+yaz sistemCoz(matris(2, 1; 1, 3), matris(5; 10))   # Ax = b
+yaz birimMatris(2), aralik(0, 1, 3)
+
+ciz(x^2, -3, 3, "y = x^2")     # ekrana çizgi grafiği
+cizNokta(matris(1, 2), matris(1, 4))               # serpme
+cubuk(matris(3, 7, 5))                             # sütun
+cizKaydet(x^2, -2, 2, "g.svg")                     # SVG kaydet
+```
+
+İngilizce eşanlamlılar: `matrix`, `eye`, `zeros`, `ones`, `linspace`,
+`inv`, `transpose`, `rank`, `trace`, `rows`, `cols`, `linsolve`,
+`plot`, `scatter`, `bar`, `savefig`.
+
+## 10. Dilin sınırları (şimdilik)
+
+- Dizi/liste türü yoktur (matrisler vektör yerine geçer).
+- Dosya GİRİŞİ yoktur; yalnızca `cizKaydet`/`savefig` SVG yazar.
 - Modül (kütüphane) sistemi yoktur.
 - Metinler değişmezdir (yeniden birleştirmeyle çalışılır).
 

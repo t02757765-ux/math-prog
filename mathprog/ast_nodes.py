@@ -61,6 +61,16 @@ class Call:
     line: int
 
 
+@dataclass
+class MatrisLit:
+    """Matris ifadesi: matris(1, 2; 3, 4) — ';' satırları ayırır.
+
+    satirlar: ifade listelerinin listesi (her iç liste bir satır).
+    """
+    satirlar: list
+    line: int
+
+
 # ---- Durumlar (eylem yapan düğümler) --------------------------------
 
 @dataclass
@@ -68,6 +78,14 @@ class Assign:
     """Atama: x = 5"""
     name: str
     value: object
+    line: int
+
+
+@dataclass
+class AtIndex:
+    """Eleman ataması: A(1, 2) = 5  (hedef Call/CallExpr düğümüdür)"""
+    hedef: object
+    deger: object
     line: int
 
 

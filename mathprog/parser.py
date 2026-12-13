@@ -28,6 +28,12 @@ Sözdizimi özeti (EBNF benzeri):
     us           := birincil ("^" isaret)?          (sağa bağlı)
     birincil     := SAYI | METIN | dogru | yanlis | AD "(" [ifade ("," ifade)*] ")"
                   | AD | "(" ifade ")"
+                  | matris_ifadesi
+    matris_ifadesi := ("matris"|"matrix") "(" satir (";" satir)* ")"
+                  satır := ifade ("," ifade)*     örn. matris(1, 2; 3, 4)
+
+Ek kurallar:
+  * A(i, j) matris elemanı okur (1 tabanlı); A(i, j) = değer yazar.
 """
 
 from . import ast_nodes as ast
@@ -149,6 +155,15 @@ class Parser:
             # Atama mı, yoksa ifade mi?  (IDENT '=' ise atama; '==' değil!)
             if self.tokens[self.pos + 1].type == TokenType.EQ:
                 return self.parse_assign()
+            if self.tokens[self.pos + 1].type == TokenType.LPAREN:
+                # Çağrı olabilir; sonunda '=' varsa eleman atamasıdır:
+                #   A(1, 2) = 5
+                hedef = self.parse_or()
+                if self.check(TokenType.EQ):
+                    op = self.advance()
+                    deger = self.parse_expr()
+                    return ast.AtIndex(hedef, deger, op.line)
+                return ast.ExprStatement(hedef, hedef.line)
             return self.parse_expr_statement()
         if tok.type in (TokenType.NUMBER, TokenType.STRING, TokenType.LPAREN,
                         TokenType.TRUE, TokenType.FALSE, TokenType.NOT,
@@ -373,6 +388,20 @@ class Parser:
 
         if self.match(TokenType.IDENT):
             if self.match(TokenType.LPAREN):
+                # Matris ifadesi: matris(1, 2; 3, 4) — ';' satırları ayırır
+                if tok.value in ("matris", "matrix"):
+                    dugum = self._parse_matris(tok)
+                    # Zincirleme çağrı: matris(1, 2)(1, 2) → eleman okuma
+                    while self.check(TokenType.LPAREN):
+                        self.advance()
+                        args2 = []
+                        if not self.check(TokenType.RPAREN):
+                            args2.append(self.parse_expr())
+                            while self.match(TokenType.COMMA):
+                                args2.append(self.parse_expr())
+                        self.expect(TokenType.RPAREN, "')' bekleniyor")
+                        dugum = ast.CallExpr(dugum, args2, tok.line)
+                    return dugum
                 # Fonksiyon çağrısı
                 args = []
                 if not self.check(TokenType.RPAREN):
@@ -395,3 +424,24 @@ class Parser:
             return ast.Variable(tok.value, tok.line)
 
         self._hata(f"ifade bekleniyor, ancak {tok.value!r} bulundu")
+
+    def _parse_matris(self, tok):
+        """matris(a, b; c, d) — ';' satırları ayırır, ',' elemanları.
+
+        Tek satır: matris(1, 2, 3) → 1×3
+        Tek sütun: matris(1; 2; 3) → 3×1
+        """
+        satirlar = []
+        satir = [self.parse_expr()]
+        while True:
+            if self.match(TokenType.COMMA):
+                satir.append(self.parse_expr())
+            elif self.match(TokenType.SEMI):
+                satirlar.append(satir)
+                satir = []
+                satir.append(self.parse_expr())
+            else:
+                break
+        satirlar.append(satir)
+        self.expect(TokenType.RPAREN, "matris ')' ile kapatılmalı")
+        return ast.MatrisLit(satirlar, tok.line)

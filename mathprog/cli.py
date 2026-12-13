@@ -49,6 +49,17 @@ Sembolik matematik (v0.2)
 
   Çarpmasız yazım: 2x + 3 = 7    İfade çağrısı: f = turev(x^2) sonra f(3)
 
+Matrisler ve çizim (v0.3)
+--------------------------
+  matris(1, 2; 3, 4)   matris (; satır)  det/ters/transpoze  determinant, ters
+  A(1, 2)              1 tabanlı indeks  mertebe/iz          mertebe, iz
+  sistemCoz(A, b)      Ax = b çöz        aralik(a, b, n)     linspace
+  birimMatris(n)       birim matris      sifir/birlerMatris  sıfır/birler
+  ciz(f, bas, bit)     ekrana çizgi      cizNokta(X, Y)      serpme
+  cubuk(d)             sütun grafiği     cizKaydet(...)      SVG kaydet
+
+  İngilizce: matrix, eye, zeros, inv, linsolve, plot, scatter, bar, savefig
+
 Örnek:  acikla coz(2x + 3 = 7)   adım adım çözümü gösterir
 """
 

@@ -55,6 +55,7 @@ class TokenType(Enum):
     LPAREN = auto()     # (
     RPAREN = auto()     # )
     COMMA = auto()      # ,
+    SEMI = auto()       # ;  (matris satır ayracı: matris(1, 2; 3, 4))
 
     # Yapısal
     NEWLINE = auto()
