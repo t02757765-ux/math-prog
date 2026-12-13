@@ -15,10 +15,25 @@
 
 ## Kalıcı kurulum
 
+> ⚠️ **Önemli:** `vsce package` komutunu **bu klasörün içinde** (`vscode-mathprog/`)
+> çalıştırın. Depo kökünde (`math-prog/`) çalıştırırsanız
+> `ERROR Extension manifest not found` hatası alırsınız — çünkü eklentinin
+> `package.json`'ı bu klasörün içindedir.
+
+```powershell
+# Windows (PowerShell) — depo kökünden:
+cd vscode-mathprog
+npm install -g @vscode/vsce     # bir kez
+vsce package                    # mathprog-0.2.0.vsix üretir (bu klasörde)
+code --install-extension .\mathprog-0.2.0.vsix
+```
+
 ```bash
-npm install -g @vscode/vsce
-vsce package        # mathprog-0.2.0.vsix üretir
-code --install-extension mathprog-0.2.0.vsix
+# macOS / Linux — depo kökünden:
+cd vscode-mathprog
+npm install -g @vscode/vsce     # bir kez
+vsce package                    # mathprog-0.2.0.vsix üretir (bu klasörde)
+code --install-extension ./mathprog-0.2.0.vsix
 ```
 
 ## Dosya simgesi (isteğe bağlı)

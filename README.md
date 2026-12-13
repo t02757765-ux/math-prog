@@ -138,6 +138,21 @@ Operatörler: `+ - * / % ^` · karşılaştırmalar `== != < <= > >=`
 (üs `^` sağa bağlıdır: `2^3^2` = 512). Ayrıntılar için
 [docs/dil-rehberi.md](docs/dil-rehberi.md).
 
+## VS Code eklentisi
+
+```powershell
+# Windows (PowerShell) — DİKKAT: önce eklenti klasörüne girin!
+cd vscode-mathprog
+npm install -g @vscode/vsce      # bir kez
+vsce package                     # mathprog-0.2.0.vsix üretir
+code --install-extension .\mathprog-0.2.0.vsix
+```
+
+`vsce package` **depo kökünde** `ERROR Extension manifest not found` verir —
+çalıştırmanız gereken klasör `vscode-mathprog/` (eklentinin `package.json`'ı
+oradadır). Geliştirme modu için: VS Code'da `vscode-mathprog/` klasörünü açıp
+`F5`'e basın. Ayrıntılar: [vscode-mathprog/README.md](vscode-mathprog/README.md).
+
 ## Repo yapısı
 
 ```

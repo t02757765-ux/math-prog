@@ -10,3 +10,6 @@ venv/
 htmlcov/
 .pytest_cache/
 .mypy_cache/
+
+# VS Code eklenti paketi (vsce package çıktısı)
+*.vsix
