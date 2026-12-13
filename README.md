@@ -22,19 +22,40 @@ dongu i < 10
 son
 ```
 
+## Sembolik matematik + `acikla` (v0.2)
+
+```mathprog
+f = turev(x^3 - 2x)            # sembolik türev: 3*x^2 - 2
+yaz f(2)                       # 10  (sonuç çağrılabilir)
+yaz coz(2x + 3 = 7)            # x = 2
+yaz kesir(1,3) + kesir(1,6)    # 1/2  (kesin sonuç)
+
+acikla 2x + 3 = 7
+# 1) Denklem x'e göre düzenlendi: 2*x - 4 = 0
+# 2) Her iki taraftan 3 çıkarıldı: 2*x = 4
+# 3) Her iki taraf 2 sayısına bölündü: x = 2
+# Sonuç: x = 2
+```
+
 ## Özellikler
 
 - **Klasik dil hattı**: el yazımı **lexer** → özyinelemeli iniş **parser** →
-  AST → ağaç yürüyen **interpreter**
+  AST → ağaç yürüyen **interpreter** + bağımsız **sembolik motor** (mini CAS)
+- **Sembolik matematik**: `turev`, `integral`, `coz`, `sadelestir`, `genislet`,
+  `carpanla`, `limit`, `seri`, `yerineKoy`, `sayisal`, `latex`, `guzel`
+- **`acikla`** — işini anlatan dil: her matematik işlemin **adım adım Türkçe
+  çözümünü** gösterir (diğer hiçbir dilde yok!)
+- **Kesin sonuçlar**: `kesir(1,3) + kesir(1,6)` = `1/2`, `√8` = `2√2`
+- **Çarpmasız yazım**: `2x + 3`, `(x+1)(x-1)` — matematiği yazdığınız gibi
 - **Çift dilli anahtar kelimeler**: `yaz`/`print`, `eger`/`if`,
-  `dongu`/`while`, `fonk`/`fn`, `dondur`/`return` ...
+  `dongu`/`while`, `fonk`/`fn`, `dondur`/`return`, `acikla`/`explain` ...
 - **Matematik kütüphanesi**: `karekok`, `sin`, `cos`, `ln`, `log`, `yuvarla`,
   `min`, `max`, `pi`, `e`, `tau` ...
 - Değişkenler, özyinelemeli fonksiyonlar, `eger/degilse/son` koşulları,
   `dongu`/`tekrar` döngüleri, `cik`/`devam` kontrolü
-- **REPL** (etkileşimli kabuk) — bloklar çok satırlı yazılabilir
+- **REPL** (etkileşimli kabuk) — bloklar çok satırlı, sembolik sonuçlar 2D
 - **Sıfır bağımlılık**: yalnızca Python standart kütüphanesi (3.8+)
-- **64 birim testi** ve çalışır örnek programlar
+- **115 birim testi** ve çalışır örnek programlar
 
 ## Hızlı başlangıç
 
@@ -118,12 +139,14 @@ math-prog/
 │   ├── parser.py        #   özyinelemeli iniş çözümleyici
 │   ├── ast_nodes.py     #   sözdizimi ağacı düğümleri
 │   ├── interpreter.py   #   ağaç yürüyen yorumlayıcı + matematik kütüphanesi
+│   ├── sembolik.py      #   sembolik motor (mini CAS): türev, integral, coz ...
 │   ├── errors.py        #   hata türleri
 │   └── cli.py           #   komut satırı + REPL
 ├── examples/            # çalışır örnek programlar (.mp)
-├── tests/               # unittest tabanlı 64 test
+├── tests/               # unittest tabanlı 115 test
 ├── docs/
 │   ├── dil-rehberi.md   # dilin tam sözdizimi ve kuralları
+│   ├── sembolik.md      # sembolik matematik + acikla rehberi
 │   └── mimari.md        # lexer→parser→interpreter mimarisi
 └── bin/mp               # çalıştırılabilir başlatıcı
 ```
@@ -138,25 +161,29 @@ python -m unittest discover -s tests -v
 
 ## Yol haritası
 
-- [x] Lexer, parser, yorumlayıcı, REPL
-- [x] Fonksiyonlar, özyineleme, döngüler, koşullar
-- [x] Matematik kütüphanesi ve sabitler
-- [ ] Dizi/liste türü (`[1, 2, 3]`) ve dilimleme
-- [ ] `tekrar i, 1, 10` biçiminde değişkenli sayaç
-- [ ] Dosya giriş/çıkış komutları
-- [ ] Modül sistemi (`kullan matematik`)
-- [ ] Bytecode derleyici ve sanal makine
+- [x] Lexer, parser, yorumlayıcı, REPL (v0.1)
+- [x] Fonksiyonlar, özyineleme, döngüler, koşullar (v0.1)
+- [x] Matematik kütüphanesi ve sabitler (v0.1)
+- [x] Sembolik motor: turev, integral, coz, sadelestir (v0.2)
+- [x] `acikla` adım adım Türkçe anlatım (v0.2)
+- [x] Kesin kesirler, latex, 2D güzel gösterim, çarpmasız yazım (v0.2)
+- [ ] Matrisler, `:` aralığı, `.*` eleman bazlı operatörler (v0.3)
+- [ ] `ciz` ile terminalde grafik (v0.4)
+- [ ] Birim cebri (`120 km / 1.5 sa`), diferansiyel denklem `dcoz` (v0.5)
+- [ ] Dosya giriş/çıkış, modül sistemi
 
 ## English summary
 
 **MathProg** is a tiny math-oriented programming language implemented in pure
 Python (no dependencies) as a classic language pipeline: hand-written **lexer**
 → recursive-descent **parser** → AST → tree-walking **interpreter**, plus a
-REPL and file runner. Keywords are bilingual (Turkish/English):
-`yaz`/`print`, `eger`/`if`, `dongu`/`while`, `fonk`/`fn`, `dondur`/`return`.
-It supports variables, recursive functions, conditionals, loops,
-break/continue, string operations and a math library (`sqrt`, `sin`, `log`,
-`pi`, ...). Run `python -m mathprog` for a REPL or
+standalone **symbolic engine** (mini CAS). Keywords are bilingual
+(Turkish/English): `yaz`/`print`, `eger`/`if`, `dongu`/`while`, `fonk`/`fn`.
+v0.2 adds **symbolic math** — `turev` (derivative), `integral`, `coz` (equation
+solver), `sadelestir`, `genislet`, `carpanla`, `limit`, `seri`, `latex` —
+**exact fractions** (`kesir(1,3) + kesir(1,6)` = `1/2`), **implicit
+multiplication** (`2x + 3`), and the unique **`acikla`** command that narrates
+every math step in Turkish ("Her iki taraftan 3 çıkarıldı ..."). Run
+`python -m mathprog` for a REPL (symbolic results render in 2D) or
 `python -m mathprog file.mp` to execute a program. See
-[docs/dil-rehberi.md](docs/dil-rehberi.md) (language guide, Turkish) and
-[docs/mimari.md](docs/mimari.md) (architecture, Turkish) for details.
+[docs/sembolik.md](docs/sembolik.md) for the symbolic math guide.

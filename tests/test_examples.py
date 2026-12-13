@@ -60,6 +60,26 @@ class TestOrnekDosyalar(unittest.TestCase):
         self.assertIn("Merhaba, Ali!", cikti)
         self.assertIn("81", cikti)
 
+    def test_sembolik(self):
+        cikti, kod = dosya_calistir("sembolik.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("f'(x) = 3*x^2 - 2", cikti)
+        self.assertIn("kare'(5) = 13", cikti)
+        self.assertIn("kesir: 1/2", cikti)
+
+    def test_coz(self):
+        cikti, kod = dosya_calistir("coz.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("2x + 3 = 7  -> x = 2", cikti)
+        self.assertIn("Her iki taraftan 3 çıkarıldı", cikti)
+
+    def test_acikla(self):
+        cikti, kod = dosya_calistir("acikla.mp")
+        self.assertEqual(kod, 0)
+        self.assertIn("3 * 4 = 12", cikti)
+        self.assertIn("Sonuç: 14", cikti)
+        self.assertIn("pay-payda sadeleşti", cikti)
+
 
 class TestCLI(unittest.TestCase):
     def test_c_flag(self):

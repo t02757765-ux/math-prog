@@ -141,6 +141,8 @@ class Parser:
             return ast.Continue(tok.line)
         if tok.type == TokenType.PRINT:
             return self.parse_print()
+        if tok.type == TokenType.ACIKLA:
+            return self.parse_acikla()
         if tok.type == TokenType.INPUT:
             return self.parse_input()
         if tok.type == TokenType.IDENT:
@@ -175,6 +177,14 @@ class Parser:
             while self.match(TokenType.COMMA):
                 items.append(self.parse_expr())
         return ast.Print(items, tok.line)
+
+    def parse_acikla(self):
+        """acikla ifade — ifade DEĞERLENDİRİLMEZ, adım adım anlatılır."""
+        tok = self.advance()         # acikla / explain
+        if self.check(TokenType.NEWLINE, TokenType.EOF,
+                      TokenType.END, TokenType.ELSE):
+            self._hata("acikla sonrası bir ifade bekleniyor")
+        return ast.Acikla(self.parse_expr(), tok.line)
 
     def parse_input(self):
         tok = self.advance()         # oku / input
@@ -260,7 +270,13 @@ class Parser:
     # ---- ifadeler (öncelik merdiveni) ---------------------------------
 
     def parse_expr(self):
-        return self.parse_or()
+        """En düşük öncelik: eşitlik (`=`). Yalnızca coz/acikla içinde anlamlıdır."""
+        sol = self.parse_or()
+        if self.check(TokenType.EQ):
+            op = self.advance()
+            sag = self.parse_or()
+            return ast.Esitlik(sol, sag, op.line)
+        return sol
 
     def parse_or(self):
         """veya / or — en düşük öncelikli mantık operatörü"""
@@ -310,10 +326,17 @@ class Parser:
 
     def parse_multiplicative(self):
         sol = self.parse_unary()
-        while self.check(TokenType.STAR, TokenType.SLASH, TokenType.PERCENT):
-            op = self.advance()
-            sag = self.parse_unary()
-            sol = ast.Binary(op.value, sol, sag, op.line)
+        while True:
+            if self.check(TokenType.STAR, TokenType.SLASH, TokenType.PERCENT):
+                op = self.advance()
+                sag = self.parse_unary()
+                sol = ast.Binary(op.value, sol, sag, op.line)
+            elif self.check(TokenType.IDENT, TokenType.NUMBER, TokenType.LPAREN):
+                # Çarpımsız yazım: 2x, 2(x+1), (x+1)(x-1) -> 2*x gibi
+                sag = self.parse_unary()
+                sol = ast.Binary("*", sol, sag, sol.line)
+            else:
+                break
         return sol
 
     def parse_unary(self):
@@ -357,7 +380,18 @@ class Parser:
                     while self.match(TokenType.COMMA):
                         args.append(self.parse_expr())
                 self.expect(TokenType.RPAREN, "fonksiyon çağrısı ')' ile kapatılmalı")
-                return ast.Call(tok.value, args, tok.line)
+                dugum = ast.Call(tok.value, args, tok.line)
+                # Zincirleme çağrı: turev(f)(2) — sonuç yine çağrılabilir
+                while self.check(TokenType.LPAREN):
+                    self.advance()
+                    args2 = []
+                    if not self.check(TokenType.RPAREN):
+                        args2.append(self.parse_expr())
+                        while self.match(TokenType.COMMA):
+                            args2.append(self.parse_expr())
+                    self.expect(TokenType.RPAREN, "')' bekleniyor")
+                    dugum = ast.CallExpr(dugum, args2, tok.line)
+                return dugum
             return ast.Variable(tok.value, tok.line)
 
         self._hata(f"ifade bekleniyor, ancak {tok.value!r} bulundu")

@@ -35,9 +35,21 @@ Dil anahtar kelimeleri (Türkçe / İngilizce)
   dondur / return      dön               tekrar / repeat   tekrarlı döngü
   cik / break          döngüyü kır       devam / continue  sonraki adım
   son / end            bloğu kapat       ve, veya, degil   mantık
-  dogru / yanlis       boole değerler
+  dogru / yanlis       boole değerler    acikla / explain  adım adım anlatım
 
-Örnek:  fonk kare(x) = x ^ 2   sonra   yaz kare(5)
+Sembolik matematik (v0.2)
+-------------------------
+  turev(f)             türev             coz(denklem)      denklem çöz
+  integral(f)          integral          sadelestir(f)     sadeleştir
+  genislet(f)          genişlet          carpanla(f)       çarpanlara ayır
+  limit(f, x, a)       limit             seri(f, x, a, n)  Taylor serisi
+  yerineKoy(f, x, d)   değer koy         sayisal(f)        sayısal değer
+  guzel(f)             2D gösterim       latex(f)          LaTeX çıktısı
+  kesir(a, b)          kesin kesir       sembol(ad)        sembol oluştur
+
+  Çarpmasız yazım: 2x + 3 = 7    İfade çağrısı: f = turev(x^2) sonra f(3)
+
+Örnek:  acikla coz(2x + 3 = 7)   adım adım çözümü gösterir
 """
 
 
@@ -69,7 +81,7 @@ def repl():
     print(f"MathProg {__import__('mathprog').__version__} — matematik programlama dili")
     print("Yardım için 'yardim', çıkmak için 'cikis' yazın.\n")
 
-    interp = Interpreter()
+    interp = Interpreter(etkilesimli=True)
     buffer = []
 
     while True:

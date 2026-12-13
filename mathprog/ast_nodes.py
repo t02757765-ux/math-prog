@@ -140,6 +140,29 @@ class Continue:
 
 
 @dataclass
+class CallExpr:
+    """İfade sonucu üzerine çağrı: turev(f)(2)"""
+    hedef: object
+    args: list
+    line: int
+
+
+@dataclass
+class Acikla:
+    """Adım adım anlatım durumu: acikla ifade"""
+    expr: object
+    line: int
+
+
+@dataclass
+class Esitlik:
+    """Eşitlik ifadesi: sol = sag (coz/acikla içinde kullanılır)."""
+    sol: object
+    sag: object
+    line: int
+
+
+@dataclass
 class ExprStatement:
     """İfadeyi değerlendirip sonucu atma (yalnızca yan etki için)."""
     expr: object

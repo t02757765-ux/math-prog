@@ -8,7 +8,7 @@ Modüller:
     cli.py          komut satırı arayüzü ve REPL
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .errors import EvalError, LexError, MathProgError, ParseError  # noqa: F401
 from .interpreter import Interpreter  # noqa: F401

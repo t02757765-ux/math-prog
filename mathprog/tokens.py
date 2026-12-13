@@ -21,6 +21,7 @@ class TokenType(Enum):
 
     # Anahtar kelimeler
     PRINT = auto()      # yaz / print
+    ACIKLA = auto()     # acikla / explain (adım adım anlatım)
     INPUT = auto()      # oku / input
     FUNC = auto()       # fonk / fn
     IF = auto()         # eger / if
@@ -78,6 +79,7 @@ class Token:
 KEYWORDS = {
     # Türkçe
     "yaz": TokenType.PRINT,
+    "acikla": TokenType.ACIKLA,
     "oku": TokenType.INPUT,
     "fonk": TokenType.FUNC,
     "eger": TokenType.IF,
@@ -95,6 +97,7 @@ KEYWORDS = {
     "yanlis": TokenType.FALSE,
     # İngilizce eşanlamlılar
     "print": TokenType.PRINT,
+    "explain": TokenType.ACIKLA,
     "input": TokenType.INPUT,
     "fn": TokenType.FUNC,
     "if": TokenType.IF,

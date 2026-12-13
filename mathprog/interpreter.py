@@ -8,20 +8,25 @@ Temel bileşenler:
   - Environment  : değişken tabloları (iç içe kapsamlar, lexical scope)
   - Builtin      : yerleşik fonksiyonlar (sqrt, sin, log ...)
   - Function     : kullanıcının 'fonk' ile tanımladığı fonksiyonlar
+  - Sembolik ifadeler: sembolik.py'den Ifade düğümleri — turev, integral,
+    coz gibi formlar ham AST'yi yakalayıp sembolik motora iletir
   - BreakSignal / ContinueSignal / ReturnSignal :
         döngü ve fonksiyon kontrol akışı için özel istisnalar
 
 Dilin çalışma kuralları:
-  - Sayılar Python int/float'ıdır; 'dogru'/'yanlis' bool'dur.
+  - Sayılar Python int/float/Fraction'dır; 'dogru'/'yanlis' bool'dur.
   - '+' metinleri birleştirir; '*' metni çoğaltır ("a"*3 = "aaa").
   - 've'/'veya' kısa devre çalışır ve bool döndürür.
   - 'dondur' yalnızca fonksiyon gövdesinde kullanılabilir.
+  - Sembolik formlar (turev, coz, acikla ...) argümanlarını DEĞERLENDİRMEZ;
+    ham AST'yi sembolik ifadeye çevirir: turev(x^3 - 2x) çalışır.
 """
 
 import math
-import random
+from fractions import Fraction
 
 from . import ast_nodes as ast
+from . import sembolik as sm
 from .errors import EvalError
 
 
@@ -51,8 +56,7 @@ class Environment:
         self.vars = {}
         self.parent = parent
 
-    def get(self, name):
-        """Değişkeni bu kapsamlar zincirinde arar; yoksa None döndürür."""
+    def _bul(self, name):
         env = self
         while env is not None:
             if name in env.vars:
@@ -60,16 +64,9 @@ class Environment:
             env = env.parent
         return None
 
-    def has(self, name):
-        return self.get(name) is not None or self._exists(name)
-
-    def _exists(self, name):
-        env = self
-        while env is not None:
-            if name in env.vars:
-                return True
-            env = env.parent
-        return False
+    def get(self, name):
+        """Değişkeni bu kapsamlar zincirinde arar; yoksa None döndürür."""
+        return self._bul(name)
 
     def set(self, name, value):
         """Değişken varsa bulunduğu kapsama yazar, yoksa bu kapsama ekler."""
@@ -112,9 +109,24 @@ def format_value(v):
         return "bos"
     if isinstance(v, bool):
         return "doğru" if v else "yanlış"
+    if isinstance(v, sm.Ifade):
+        return sm.metin(v)
+    if isinstance(v, sm.CozumListesi):
+        return _cozum_metni(v)
+    if isinstance(v, Fraction):
+        return f"{v.numerator}/{v.denominator}" if v.denominator != 1 else str(v.numerator)
     if isinstance(v, float) and v.is_integer():
         return str(int(v))   # 5.0 -> 5  (matematik dostu çıktı)
     return str(v)
+
+
+def _cozum_metni(c):
+    if c.notlar and not c.degerler:
+        return "; ".join(c.notlar)
+    if len(c.degerler) == 1:
+        return f"{c.degisken} = {sm.metin(c.degerler[0])}"
+    degerler = ", ".join(sm.metin(d) for d in c.degerler)
+    return f"{c.degisken} = {degerler}"
 
 
 def _truthy(v):
@@ -123,24 +135,41 @@ def _truthy(v):
         return False
     if isinstance(v, bool):
         return v
-    if isinstance(v, (int, float)):
+    if isinstance(v, (int, float, Fraction)):
         return v != 0
     if isinstance(v, str):
         return len(v) > 0
     return True
 
 
+# Sembolik motorla eşleşen yerleşik fonksiyon adları (ham AST dönüşümü için)
+_SEMBOLIK_FONK = {
+    "sin": "sin", "cos": "cos", "tan": "tan",
+    "asin": "asin", "acos": "acos", "atan": "atan",
+    "ln": "ln", "log": "log", "exp": "exp",
+    "karekok": "sqrt", "sqrt": "sqrt",
+}
+
+# Ham AST yakalayan sembolik formlar
+_SEMBOLIK_FORMLAR = {
+    "turev", "integral", "coz", "sadelestir", "genislet", "carpanla",
+    "limit", "seri", "yerineKoy", "sayisal", "guzel", "latex",
+}
+
+
 class Interpreter:
     """AST'yi yürüten ana sınıf.
 
-    input_fn  : kullanıcıdan satır okuma fonksiyonu (testlerde sahtelenebilir)
-    output_fn : çıktı yazma fonksiyonu (testlerde sahtelenebilir)
+    input_fn      : kullanıcıdan satır okuma fonksiyonu (testlerde sahtelenebilir)
+    output_fn     : çıktı yazma fonksiyonu (testlerde sahtelenebilir)
+    etkilesimli   : REPL modu — ifade ifadeleri güzel (2D) gösterilir
     """
 
-    def __init__(self, input_fn=None, output_fn=None):
+    def __init__(self, input_fn=None, output_fn=None, etkilesimli=False):
         self.globals = Environment()
         self.input_fn = input_fn or input
         self.output_fn = output_fn or print
+        self.etkilesimli = etkilesimli
         self.builtins = _make_builtins()
 
     # ---- yardımcılar -------------------------------------------------
@@ -153,7 +182,7 @@ class Interpreter:
 
     def _check_num(self, v, line, op):
         """Sayısal operatörler için bool olmayan sayı bekler."""
-        if isinstance(v, bool) or not isinstance(v, (int, float)):
+        if isinstance(v, bool) or not isinstance(v, (int, float, Fraction)):
             self._error(f"'{op}' operatörü sayı bekler, ancak "
                         f"{format_value(v)} bulundu", line)
         return v
@@ -165,8 +194,7 @@ class Interpreter:
             for stmt in program.statements:
                 self.exec_stmt(stmt, self.globals)
         except ReturnSignal:
-            raise EvalError("'dondur' yalnızca fonksiyon gövdesinde kullanılabilir",
-                            getattr(program, "line", None))
+            raise EvalError("'dondur' yalnızca fonksiyon gövdesinde kullanılabilir")
         except BreakSignal:
             raise EvalError("'cik' yalnızca dongu/tekrar içinde kullanılabilir")
         except ContinueSignal:
@@ -191,7 +219,6 @@ class Interpreter:
                 deger = self.input_fn("")
             except EOFError:
                 self._error("girdi bekleniyordu ancak giriş sona erdi", stmt.line)
-            # Sayı girildiyse sayı olarak sakla; metin olarak kalabilir
             try:
                 if "." in deger.strip():
                     deger = float(deger.strip())
@@ -203,7 +230,11 @@ class Interpreter:
         elif isinstance(stmt, ast.FuncDef):
             env.set(stmt.name, Function(stmt.name, stmt.params, stmt.body, env))
         elif isinstance(stmt, ast.If):
-            if _truthy(self.eval_expr(stmt.condition, env)):
+            kosul = self.eval_expr(stmt.condition, env)
+            if isinstance(kosul, (sm.Ifade, sm.CozumListesi)):
+                self._error("koşullar sembolik olamaz; sayisal(...) ile değerlendirin",
+                            stmt.line)
+            if _truthy(kosul):
                 self.exec_block(stmt.body, env)
             else:
                 self.exec_block(stmt.else_body, env)
@@ -218,13 +249,29 @@ class Interpreter:
             raise BreakSignal()
         elif isinstance(stmt, ast.Continue):
             raise ContinueSignal()
+        elif isinstance(stmt, ast.Acikla):
+            try:
+                self._acikla(stmt.expr, env)
+            except ValueError as e:
+                self._error(str(e), stmt.line)
         elif isinstance(stmt, ast.ExprStatement):
-            self.eval_expr(stmt.expr, env)
+            deger = self.eval_expr(stmt.expr, env)
+            # REPL'de sembolik sonuçlar güzel (2D) gösterilir — CAS hissi
+            if self.etkilesimli and isinstance(deger, (sm.Ifade, sm.CozumListesi)):
+                if isinstance(deger, sm.Ifade):
+                    self._emit(sm.guzel_metin(deger))
+                else:
+                    self._emit(_cozum_metni(deger))
         else:
             self._error(f"bilinmeyen durum: {type(stmt).__name__}", 0)
 
     def _exec_while(self, stmt, env):
-        while _truthy(self.eval_expr(stmt.condition, env)):
+        while True:
+            kosul = self.eval_expr(stmt.condition, env)
+            if isinstance(kosul, (sm.Ifade, sm.CozumListesi)):
+                self._error("koşullar sembolik olamaz", stmt.line)
+            if not _truthy(kosul):
+                break
             try:
                 self.exec_block(stmt.body, env)
             except BreakSignal:
@@ -259,12 +306,17 @@ class Interpreter:
             return expr.value
         if isinstance(expr, ast.Variable):
             return self._get_variable(expr.name, env, expr.line)
+        if isinstance(expr, ast.Esitlik):
+            self._error("denklemler yalnızca coz() veya acikla() içinde kullanılabilir",
+                        expr.line)
         if isinstance(expr, ast.Unary):
             return self._eval_unary(expr, env)
         if isinstance(expr, ast.Binary):
             return self._eval_binary(expr, env)
         if isinstance(expr, ast.Call):
             return self._eval_call(expr, env)
+        if isinstance(expr, ast.CallExpr):
+            return self._eval_call_expr(expr, env)
         self._error(f"bilinmeyen ifade: {type(expr).__name__}", getattr(expr, "line", 0))
 
     def _get_variable(self, name, env, line):
@@ -278,6 +330,8 @@ class Interpreter:
     def _eval_unary(self, expr, env):
         v = self.eval_expr(expr.operand, env)
         if expr.op == "-":
+            if isinstance(v, sm.Ifade):
+                return sm.neg(v)
             return -self._check_num(v, expr.line, "-")
         if expr.op == "+":
             return self._check_num(v, expr.line, "+")
@@ -300,10 +354,14 @@ class Interpreter:
         sag = self.eval_expr(expr.right, env)
         line = expr.line
 
+        # Sembolik operandlar: işlem sembolik motora devredilir
+        if isinstance(sol, sm.Ifade) or isinstance(sag, sm.Ifade):
+            return self._sembolik_operator(op, sol, sag, line)
+
         if op == "+":
             if isinstance(sol, bool) or isinstance(sag, bool):
                 self._error("'+' operatöründe bool kullanılamaz", line)
-            if isinstance(sol, (int, float)) and isinstance(sag, (int, float)):
+            if isinstance(sol, (int, float, Fraction)) and isinstance(sag, (int, float, Fraction)):
                 return sol + sag
             if isinstance(sol, str) and isinstance(sag, str):
                 return sol + sag
@@ -312,10 +370,9 @@ class Interpreter:
         if op == "-":
             return self._check_num(sol, line, op) - self._check_num(sag, line, op)
         if op == "*":
-            # Metin çoğaltma: "a" * 3
-            if isinstance(sol, str) and isinstance(sag, (int, float)) and not isinstance(sag, bool):
+            if isinstance(sol, str) and isinstance(sag, (int, float, Fraction)) and not isinstance(sag, bool):
                 return sol * int(sag)
-            if isinstance(sag, str) and isinstance(sol, (int, float)) and not isinstance(sol, bool):
+            if isinstance(sag, str) and isinstance(sol, (int, float, Fraction)) and not isinstance(sol, bool):
                 return sag * int(sol)
             return self._check_num(sol, line, op) * self._check_num(sag, line, op)
         if op == "/":
@@ -338,8 +395,8 @@ class Interpreter:
             return esit if op == "==" else not esit
 
         if op in ("<", "<=", ">", ">="):
-            # Karşılaştırma: iki sayı ya da iki metin
-            ikisi_sayi = isinstance(sol, (int, float)) and isinstance(sag, (int, float))
+            ikisi_sayi = isinstance(sol, (int, float, Fraction)) and \
+                isinstance(sag, (int, float, Fraction))
             ikisi_metin = isinstance(sol, str) and isinstance(sag, str)
             if isinstance(sol, bool) or isinstance(sag, bool):
                 self._error("bool değerler karşılaştırılamaz", line)
@@ -355,8 +412,38 @@ class Interpreter:
 
         self._error(f"bilinmeyen operatör: {op}", line)
 
+    def _sembolik_operator(self, op, sol, sag, line):
+        """Sembolik değerler üzerinde + - * / ^ ve == işlemleri."""
+        if op in ("+", "-", "*", "/", "^"):
+            try:
+                a, b = sm.cevir(sol), sm.cevir(sag)
+                if op == "+":
+                    return sm.topla(a, b)
+                if op == "-":
+                    return sm.topla(a, sm.neg(b))
+                if op == "*":
+                    return sm.carp(a, b)
+                if op == "/":
+                    return sm.bolme(a, b)
+                return sm.us_al(a, b)
+            except ValueError as e:
+                self._error(str(e), line)
+        if op in ("==", "!="):
+            esit = sm.metin(sm.cevir(sol)) == sm.metin(sm.cevir(sag))
+            return esit if op == "==" else not esit
+        self._error(f"'{op}' sembolik ifadelerle karşılaştırılamaz; sayisal(...) kullanın", line)
+
     def _eval_call(self, expr, env):
+        # 1) Sembolik formlar: argümanlar ham AST olarak yakalanır
+        if expr.name in _SEMBOLIK_FORMLAR:
+            return self._sembolik_form(expr, env)
+
         hedef = self._get_variable(expr.name, env, expr.line)
+
+        # 2) Sembolik ifade çağrısı: f(2) -> yerine koyma
+        if isinstance(hedef, sm.Ifade):
+            return self._sembolik_cagri(hedef, expr, env)
+
         args = [self.eval_expr(a, env) for a in expr.args]
 
         if isinstance(hedef, Builtin):
@@ -368,7 +455,7 @@ class Interpreter:
                             f"{len(args)} verildi", expr.line)
             try:
                 return hedef.fn(*args)
-            except (ValueError, OverflowError, ZeroDivisionError):
+            except (ValueError, OverflowError, ZeroDivisionError, TypeError):
                 self._error(f"'{hedef.name}' için geçersiz argüman", expr.line)
 
         if isinstance(hedef, Function):
@@ -376,11 +463,38 @@ class Interpreter:
 
         self._error(f"'{expr.name}' bir fonksiyon değil", expr.line)
 
+    def _eval_call_expr(self, expr, env):
+        """İfade sonucunun çağrılması: turev(f)(2)"""
+        hedef = self.eval_expr(expr.hedef, env)
+        if isinstance(hedef, sm.Ifade):
+            return self._sembolik_cagri(hedef, expr, env)
+        self._error("bu ifade çağrılamaz", expr.line)
+
+    def _sembolik_cagri(self, ifade, expr, env):
+        """Sembolik ifadeyi çağır: tek serbest değişkene değer koyar."""
+        simgeler = sm.serbest_simgeler(ifade) - {"pi", "e", "tau", "C"}
+        args = [self.eval_expr(a, env) for a in expr.args]
+        if len(args) == 1 and len(simgeler) == 1:
+            ad = next(iter(simgeler))
+            try:
+                return sm.sadelestir(sm.yerine_koy(ifade, ad, sm.cevir(args[0])), None)
+            except ValueError as e:
+                self._error(str(e), expr.line)
+        if len(args) == len(simgeler) and len(simgeler) > 0:
+            sonuc = ifade
+            try:
+                for ad, d in zip(sorted(simgeler), args):
+                    sonuc = sm.yerine_koy(sonuc, ad, sm.cevir(d), None)
+                return sm.sadelestir(sonuc, None)
+            except ValueError as e:
+                self._error(str(e), expr.line)
+        self._error(f"çağrı için {len(simgeler)} argüman gerekli "
+                    f"(veya yerineKoy kullanın)", expr.line)
+
     def _call_user_function(self, fn, args, line):
         if len(args) != len(fn.params):
             self._error(f"'{fn.name}' fonksiyonu {len(fn.params)} parametre alır, "
                         f"{len(args)} verildi", line)
-        # Yeni kapsam: tanım ortamının çocuğu (lexical scope)
         lokal = Environment(parent=fn.closure)
         for ad, deger in zip(fn.params, args):
             lokal.set(ad, deger)
@@ -389,6 +503,377 @@ class Interpreter:
         except ReturnSignal as sinyal:
             return sinyal.value
         return None   # 'dondur' yoksa bos döner
+
+    # ---- sembolik form işleme ------------------------------------------
+
+    def _sembolik_form(self, expr, env):
+        """turev, coz, acikla ... — ham AST'yi sembolik motora çevirir."""
+        ad = expr.name
+        try:
+            if ad in ("turev", "integral"):
+                return self._tur_int(expr, env, ad)
+            if ad == "coz":
+                return self._coz_form(expr, env)
+            if ad == "limit":
+                self._en_az(expr, 3)
+                f = self._cevir_arg(expr.args[0], env, self._degisken_ad(expr.args[1]))
+                x = self._degisken_ad(expr.args[1])
+                a = self._cevir_arg(expr.args[2], env, x)
+                return sm.limit_al(f, x, a)
+            if ad == "seri":
+                self._en_az(expr, 4)
+                x = self._degisken_ad(expr.args[1])
+                f = self._cevir_arg(expr.args[0], env, x)
+                a = self._cevir_arg(expr.args[2], env, x)
+                n = self.eval_expr(expr.args[3], env)
+                return sm.seri_ac(f, x, a, sm.cevir(n))
+            if ad == "yerineKoy":
+                self._en_az(expr, 3)
+                x = self._degisken_ad(expr.args[1])
+                f = self._cevir_arg(expr.args[0], env, x)
+                deger = self.eval_expr(expr.args[2], env)
+                return sm.yerine_koy(f, x, sm.cevir(deger))
+            if ad in ("sadelestir", "genislet", "carpanla"):
+                self._en_az(expr, 1)
+                f = self._cevir_arg(expr.args[0], env)
+                return {"sadelestir": sm.sadelestir, "genislet": sm.genislet,
+                        "carpanla": sm.carpanla}[ad](f)
+            if ad == "sayisal":
+                self._en_az(expr, 1)
+                f = self._cevir_arg(expr.args[0], env)
+                sonuc = sm.degerlendir(f)
+                return float(sonuc)
+            if ad == "latex":
+                self._en_az(expr, 1)
+                f = self._cevir_arg(expr.args[0], env)
+                return sm.latex_metni(f)
+            if ad == "guzel":
+                self._en_az(expr, 1)
+                f = self._cevir_arg(expr.args[0], env)
+                self._emit(sm.guzel_metin(f))
+                return None
+        except ValueError as e:
+            self._error(str(e), expr.line)
+        self._error(f"'{ad}' formu işlenemedi", expr.line)
+
+    def _tur_int(self, expr, env, ad, iz=None):
+        self._en_az(expr, 1)
+        if len(expr.args) >= 2:
+            x = self._degisken_ad(expr.args[1])
+            f = self._cevir_arg(expr.args[0], env, x)
+        else:
+            x, f = self._degisken_bul(expr.args[0], env, ad)
+        if ad == "turev":
+            return sm.turev(f, x, iz)
+        return sm.integral(f, x, iz)
+
+    def _degisken_bul(self, node, env, ad):
+        """Türev/integral değişkenini ham AST'deki adaylardan seçer.
+
+        Kural: önce ortamda TANIMSIZ adlara bak; yoksa sayısal olarak
+        tanımlı tek ada; o da yoksa ifadenin tek serbest sembolüne.
+        """
+        ozel = {"pi", "e", "tau", "C", "sonsuz"}
+        adaylar = _ast_degiskenler(node) - ozel
+        tanimsiz = [a for a in sorted(adaylar)
+                    if env.get(a) is None and a not in self.builtins]
+        x = None
+        if len(tanimsiz) == 1:
+            x = tanimsiz[0]
+        elif len(tanimsiz) == 0:
+            sayisal_aday = [a for a in sorted(adaylar)
+                            if isinstance(env.get(a), (int, float, Fraction))
+                            and not isinstance(env.get(a), bool)]
+            if len(sayisal_aday) == 1:
+                x = sayisal_aday[0]
+        if x is None:
+            # İfadenin tek serbest sembolü varsa o kullanılır
+            f0 = self._cevir_arg(node, env)
+            serbest = sm.serbest_simgeler(f0) - ozel
+            if len(serbest) == 1:
+                x = next(iter(serbest))
+        if x is None:
+            if not adaylar:
+                x = "x"
+            else:
+                raise ValueError(
+                    f"değişken belirsiz: {ad}(f, x) ile değişkeni belirtin")
+        return x, self._cevir_arg(node, env, x)
+
+    def _coz_form(self, expr, env):
+        self._en_az(expr, 1)
+        x = self._degisken_ad(expr.args[1]) if len(expr.args) >= 2 else None
+        ilk = expr.args[0]
+        if isinstance(ilk, ast.Esitlik):
+            denk = sm.Denklem(self._cevir_arg(ilk.sol, env, x),
+                              self._cevir_arg(ilk.sag, env, x))
+        else:
+            denk = self._cevir_arg(ilk, env, x)
+        return sm.coz(denk, x)
+
+    def _acikla(self, hedef, env):
+        """Adım adım anlatım — MathProg'e özgü özellik."""
+        adimlar = []
+        sonuc = None
+
+        if isinstance(hedef, ast.Esitlik):
+            sonuc = self._acikla_coz(hedef, env, adimlar)
+        elif isinstance(hedef, ast.Call) and hedef.name in _SEMBOLIK_FORMLAR:
+            if hedef.name in ("sadelestir", "genislet", "carpanla"):
+                f = self._cevir_arg(hedef.args[0], env)
+                sonuc = {"sadelestir": lambda: sm.sadelestir(f, adimlar),
+                         "genislet": lambda: sm.genislet(f, adimlar),
+                         "carpanla": lambda: sm.carpanla(f, adimlar)}[hedef.name]()
+            elif hedef.name in ("turev", "integral"):
+                sonuc = self._acikla_tur_int(hedef, env, adimlar)
+            elif hedef.name == "coz":
+                sonuc = self._acikla_coz_form(hedef, env, adimlar)
+            else:
+                # limit, seri, sayisal ... adım desteklemeyen formlar
+                deger = self._sembolik_form(hedef, env)
+                adimlar.append(f"'{hedef.name}' uygulandı")
+                sonuc = deger
+        else:
+            # Serbest değişken varsa sembolik sadeleştirme anlatılır;
+            # tamamen sayısal ise aritmetik adımlar gösterilir.
+            ifade = None
+            try:
+                ifade = self._cevir_arg(hedef, env)
+                serbest = sm.serbest_simgeler(ifade) - {"pi", "e", "tau", "C", "sonsuz"}
+            except ValueError:
+                serbest = set()
+            if ifade is not None and serbest:
+                sonuc = sm.sadelestir(ifade, adimlar)
+            else:
+                sonuc = self._izli_degerlendir(hedef, env, adimlar)
+
+        for i, a in enumerate(adimlar, 1):
+            self._emit(f"{i}) {a}")
+        self._emit(f"Sonuç: {format_value(sonuc)}")
+        return sonuc
+
+    def _acikla_tur_int(self, hedef, env, adimlar):
+        """turev/integral için adım adım çalıştırma."""
+        return self._tur_int(hedef, env, hedef.name, adimlar)
+
+    def _acikla_coz_form(self, hedef, env, adimlar):
+        x = self._degisken_ad(hedef.args[1]) if len(hedef.args) >= 2 else None
+        ilk = hedef.args[0]
+        if isinstance(ilk, ast.Esitlik):
+            denk = sm.Denklem(self._cevir_arg(ilk.sol, env, x),
+                              self._cevir_arg(ilk.sag, env, x))
+        else:
+            denk = self._cevir_arg(ilk, env, x)
+        return sm.coz(denk, x, adimlar)
+
+    def _acikla_coz(self, esitlik, env, adimlar):
+        x = None
+        denk = sm.Denklem(self._cevir_arg(esitlik.sol, env, x),
+                          self._cevir_arg(esitlik.sag, env, x))
+        return sm.coz(denk, x, adimlar)
+
+    def _acikla_ifade(self, hedef, env, adimlar):
+        """Sayısal ifadeyi adım adım değerlendirir: '2 + 3*4' -> önce 3*4=12 ..."""
+        return self._izli_degerlendir(hedef, env, adimlar)
+
+    def _izli_degerlendir(self, expr, env, adimlar):
+        if isinstance(expr, (ast.Number, ast.String, ast.Bool)):
+            return self.eval_expr(expr, env)
+        if isinstance(expr, ast.Variable):
+            return self.eval_expr(expr, env)
+        if isinstance(expr, ast.Unary):
+            v = self._izli_degerlendir(expr.operand, env, adimlar)
+            sonuc = self._eval_unary(ast.Unary(expr.op, _sabit_ast(v), expr.line), env)
+            adimlar.append(f"{expr.op}{format_value(v)} = {format_value(sonuc)}")
+            return sonuc
+        if isinstance(expr, ast.Binary):
+            sol = self._izli_degerlendir(expr.left, env, adimlar)
+            sag = self._izli_degerlendir(expr.right, env, adimlar)
+            islem = ast.Binary(expr.op, _sabit_ast(sol), _sabit_ast(sag), expr.line)
+            sonuc = self._eval_binary(islem, env)
+            adimlar.append(f"{format_value(sol)} {expr.op} {format_value(sag)} = "
+                           f"{format_value(sonuc)}")
+            return sonuc
+        if isinstance(expr, ast.Call):
+            args = [self._izli_degerlendir(a, env, adimlar) for a in expr.args]
+            gecici = ast.Call(expr.name, [_sabit_ast(a) for a in args], expr.line)
+            sonuc = self._eval_call(gecici, env)
+            arg_metin = ", ".join(format_value(a) for a in args)
+            adimlar.append(f"{expr.name}({arg_metin}) = {format_value(sonuc)}")
+            return sonuc
+        return self.eval_expr(expr, env)
+
+    # ---- sembolik yardımcılar -------------------------------------------
+
+    def _en_az(self, expr, n):
+        if len(expr.args) < n:
+            self._error(f"'{expr.name}' en az {n} argüman alır", expr.line)
+
+    def _degisken_ad(self, node):
+        """Değişken adı argümanını okur: x ya da 'x'."""
+        if isinstance(node, ast.Variable):
+            return node.name
+        if isinstance(node, ast.String):
+            return node.value
+        self._error("değişken adı bekleniyor", getattr(node, "line", 0))
+
+    def _cevir_arg(self, node, env, zorunlu=None):
+        """Ham AST'yi sembolik ifadeye çevirir.
+
+        zorunlu: bu addaki değişken ortamda tanımlı OLSA BİLE sembol kalır
+        (turev(x^2) -> x, x=5 iken bile d/dx anlamına gelir).
+        """
+        deger = lambda n: self.eval_expr(n, env)  # noqa: E731
+        return _cevir_ast(node, env, zorunlu, deger)
+
+
+def _ast_degiskenler(node):
+    """Ham AST'de geçen değişken adlarını toplar (fonksiyon çağrıları hariç)."""
+    adlar = set()
+    if isinstance(node, ast.Variable):
+        adlar.add(node.name)
+    elif isinstance(node, ast.Binary):
+        adlar |= _ast_degiskenler(node.left)
+        adlar |= _ast_degiskenler(node.right)
+    elif isinstance(node, ast.Unary):
+        adlar |= _ast_degiskenler(node.operand)
+    elif isinstance(node, ast.Esitlik):
+        adlar |= _ast_degiskenler(node.sol)
+        adlar |= _ast_degiskenler(node.sag)
+    elif isinstance(node, ast.Call):
+        for a in node.args:
+            adlar |= _ast_degiskenler(a)
+    elif isinstance(node, ast.CallExpr):
+        adlar |= _ast_degiskenler(node.hedef)
+        for a in node.args:
+            adlar |= _ast_degiskenler(a)
+    return adlar
+
+
+def _sabit_ast(v):
+    """Değeri sabit AST düğümüne çevirir (izli değerlendirme için)."""
+    if isinstance(v, str):
+        return ast.String(v, 0)
+    if isinstance(v, bool):
+        return ast.Bool(v, 0)
+    return ast.Number(v, 0)
+
+
+def _cevir_ast(node, env, zorunlu=None, deger=None):
+    """Parser AST'sini sembolik Ifade'ye çevirir.
+
+    - Tanımlı sayılar Sabit olur; tanımsız adlar Sembol.
+    - zorunlu ad her koşulda Sembol kalır.
+    - Fonksiyon çağrıları gövdeyle yer değiştirir (satır içi).
+    - deger: iç içe sembolik formları (turev, coz ...) çağıran geri çağırma.
+    """
+    if isinstance(node, ast.Number):
+        return sm.Sabit(node.value)
+    if isinstance(node, ast.String):
+        raise ValueError("sembolik ifadeler metin içeremez")
+    if isinstance(node, ast.Bool):
+        raise ValueError("sembolik ifadeler bool içeremez")
+    if isinstance(node, ast.Variable):
+        return _cevir_degisken(node.name, env, zorunlu, deger)
+    if isinstance(node, ast.Unary):
+        alt = _cevir_ast(node.operand, env, zorunlu, deger)
+        if node.op == "-":
+            return sm.neg(alt)
+        if node.op == "+":
+            return alt
+        raise ValueError("sembolik ifadelerde 'degil' kullanılamaz")
+    if isinstance(node, ast.Binary):
+        sol = _cevir_ast(node.left, env, zorunlu, deger)
+        sag = _cevir_ast(node.right, env, zorunlu, deger)
+        if node.op == "+":
+            return sm.topla(sol, sag)
+        if node.op == "-":
+            return sm.topla(sol, sm.neg(sag))
+        if node.op == "*":
+            return sm.carp(sol, sag)
+        if node.op == "/":
+            return sm.bolme(sol, sag)
+        if node.op == "^":
+            return sm.us_al(sol, sag)
+        raise ValueError(f"'{node.op}' sembolik ifadede kullanılamaz")
+    if isinstance(node, ast.Esitlik):
+        return sm.Denklem(_cevir_ast(node.sol, env, zorunlu, deger),
+                          _cevir_ast(node.sag, env, zorunlu, deger))
+    if isinstance(node, ast.CallExpr):
+        if deger is None:
+            raise ValueError("zincirleme çağrı burada kullanılamaz")
+        sonuc = deger(node)
+        if isinstance(sonuc, sm.Ifade):
+            return sonuc
+        raise ValueError("çağrı sonucu sembolik değil")
+    if isinstance(node, ast.Call):
+        # İç içe sembolik formlar: latex(turev(x^2)) gibi — önce değerlendir
+        if node.name in _SEMBOLIK_FORMLAR:
+            if deger is None:
+                raise ValueError(f"'{node.name}' burada kullanılamaz")
+            sonuc = deger(node)
+            if isinstance(sonuc, sm.Ifade):
+                return sonuc
+            raise ValueError(f"'{node.name}' sembolik bir sonuç vermedi")
+        return _cevir_cagri(node, env, zorunlu, deger)
+    raise ValueError(f"sembolik ifadeye çevrilemedi: {type(node).__name__}")
+
+
+def _cevir_degisken(ad, env, zorunlu, deger=None):
+    if zorunlu is not None and ad == zorunlu:
+        return sm.Sembol(ad)
+    if ad in ("pi", "e", "tau", "C", "sonsuz"):
+        return sm.Sembol(ad)
+    deger_ = env.get(ad)
+    if deger_ is None and ad in _SEMBOLIK_FONK:
+        raise ValueError(f"'{ad}' fonksiyon çağrı olarak kullanılmalı")
+    if isinstance(deger_, sm.Ifade):
+        return deger_
+    if isinstance(deger_, (int, float, Fraction)) and not isinstance(deger_, bool):
+        return sm.Sabit(deger_)
+    if isinstance(deger_, Function):
+        return _fonk_ifade(deger_, zorunlu, deger)
+    if deger_ is None:
+        return sm.Sembol(ad)
+    raise ValueError(f"'{ad}' sembolik ifadeye çevrilemez")
+
+
+def _fonk_ifade(fn, zorunlu=None, deger=None):
+    """Fonksiyonun gövdesini sembolik ifadeye çevirir (tek satır/dondur)."""
+    if len(fn.body) != 1 or not isinstance(fn.body[0], ast.Return) or fn.body[0].value is None:
+        raise ValueError(f"'{fn.name}' fonksiyonunun gövdesi tek 'dondur' olmalı")
+    if len(fn.params) != 1:
+        raise ValueError(f"'{fn.name}' tek parametreli olmalı")
+    return _cevir_ast(fn.body[0].value, fn.closure, fn.params[0], deger)
+
+
+def _cevir_cagri(node, env, zorunlu, deger=None):
+    ad = node.name
+    if ad in _SEMBOLIK_FONK:
+        argumanlar = [_cevir_ast(a, env, zorunlu, deger) for a in node.args]
+        return sm.fonk_kur(_SEMBOLIK_FONK[ad], argumanlar)
+    if ad in ("pi", "e", "tau"):
+        raise ValueError(f"'{ad}' çağrılamaz")
+    deger_ = env.get(ad)
+    if isinstance(deger_, Function):
+        if len(deger_.params) != len(node.args):
+            raise ValueError(f"'{ad}' {len(deger_.params)} parametre alır")
+        if len(deger_.params) == 1:
+            ifade = _fonk_ifade(deger_, zorunlu, deger)
+            return sm.yerine_koy(ifade, deger_.params[0],
+                                 _cevir_ast(node.args[0], env, zorunlu, deger))
+        return _cevir_cok_param(deger_, node.args, env, zorunlu, deger)
+    raise ValueError(f"'{ad}' sembolik ifadede çağrılamaz")
+
+
+def _cevir_cok_param(fn, arg_nodes, env, zorunlu, deger=None):
+    """Çok parametreli fonksiyonu satır içi açar."""
+    if len(fn.body) != 1 or not isinstance(fn.body[0], ast.Return) or fn.body[0].value is None:
+        raise ValueError(f"'{fn.name}' gövdesi tek 'dondur' olmalı")
+    ifade = _cevir_ast(fn.body[0].value, fn.closure, zorunlu, deger)
+    for ad, arg in zip(fn.params, arg_nodes):
+        ifade = sm.yerine_koy(ifade, ad, _cevir_ast(arg, env, zorunlu, deger))
+    return ifade
 
 
 def _values_equal(a, b):
@@ -416,7 +901,8 @@ def _make_builtins():
     reg(["tamsayi", "int"], 1, 1, int)
     reg(["yazi", "str"], 1, 1, format_value)
 
-    reg(["ln"], 1, 1, math.log)                 # doğal logaritma
+    reg(["ln"], 1, 1, math.log)
+    reg(["exp"], 1, 1, math.exp)
     reg(["log"], 1, 2, lambda x, t=10: math.log10(x) if t == 10 else math.log(x, t))
 
     reg(["sin"], 1, 1, math.sin)
@@ -425,13 +911,17 @@ def _make_builtins():
     reg(["asin"], 1, 1, math.asin)
     reg(["acos"], 1, 1, math.acos)
     reg(["atan"], 1, 1, math.atan)
-    reg(["derece"], 1, 1, math.degrees)          # radyan -> derece
-    reg(["radyan"], 1, 1, math.radians)          # derece -> radyan
+    reg(["derece"], 1, 1, math.degrees)
+    reg(["radyan"], 1, 1, math.radians)
 
     reg(["min"], 1, None, min)
     reg(["max"], 1, None, max)
     reg(["uzunluk", "len"], 1, 1, lambda s: len(s) if isinstance(s, str) else len(format_value(s)))
     reg(["rastgele"], 1, 1, lambda n: random.randrange(int(n)))
+
+    # Yeni: kesin kesirler ve sembolik yardımcılar
+    reg(["kesir"], 2, 2, lambda p, q: Fraction(int(p), int(q)))
+    reg(["sembol"], 1, 1, lambda ad: sm.Sembol(str(ad)))
 
     # Sabitler
     b["pi"] = math.pi
@@ -439,3 +929,6 @@ def _make_builtins():
     b["e"] = math.e
 
     return b
+
+
+import random  # noqa: E402  (rastgele için; sonda tutuldu)
