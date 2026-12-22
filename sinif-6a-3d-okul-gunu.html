@@ -500,7 +500,7 @@
   <!-- Volunteer / Oral Question Modal -->
   <div id="volunteer-modal" class="hidden fixed inset-0 z-[72] flex items-center justify-center p-3 bg-slate-900/60 backdrop-blur-sm">
     <div class="glass rounded-3xl p-5 w-full max-w-md modal-pop">
-      <h3 class="font-display font-bold text-lg text-amber-600 mb-1">✋ Sözlü Sorusu!</h3>
+      <h3 id="vol-title" class="font-display font-bold text-lg text-amber-600 mb-1">✋ Sözlü Sorusu!</h3>
       <p id="vol-q" class="text-sm font-extrabold text-slate-800 mb-3"></p>
       <div id="vol-opts" class="space-y-2"></div>
     </div>
@@ -957,7 +957,7 @@
         tips: ['Güneş doğudan doğar, batıdan batar.', 'Başkentimiz Ankara, kalbimiz Cumhuriyet!', 'Haritaya bakarken önce yönleri kontrol et!', 'Cumhuriyet Bayramı 29 Ekim tarihinde kutlanır!']
       },
       {
-        name: 'İngilizce', from: 'İngilizceden', teacher: 'Hasan Hoca', color: '#7c3aed', shirt: 0x8b5cf6, hair: 0x261a14,
+        name: 'İngilizce', from: 'İngilizceden', teacher: 'Şenben Hoca', color: '#7c3aed', shirt: 0x8b5cf6, hair: 0x261a14,
         voice: { pitch: 1.28, rate: 1.03, synthBase: 335 },
         notes: [
           '1) Book = Kitap, Notebook = Defter',
@@ -998,17 +998,17 @@
 
     // Haftalik ders programi (okuldaki gercek program — 6-C, gun gun ilerler)
     const ACTIVITIES = {
-      iskills: { name: 'İSKILLS', teacher: 'Doğal Hoca', shirt: 0xf97316, hair: 0x2b1d14, voice: { pitch: 1.12, rate: 1.06, synthBase: 275 }, notes: ['1) İnovasyon: Yeni fikirler üretmek', '2) Takım çalışması güçlendirir', '3) Sunum: Kendini net anlat', '4) Merak etmek öğrenmenin anahtarı'], intro: 'İSKILLS dersine hoş geldiniz çocuklar! Bugün fikirlerimizi yarıştırıyoruz!' },
-      bilisim: { name: 'Bilişim', teacher: 'Ebru Hoca', shirt: 0x06b6d4, hair: 0x4a2f1e, voice: { pitch: 1.22, rate: 1.05, synthBase: 320 }, notes: ['1) Bilgisayar: Veri işleyen makine', '2) Donanım: Görünen parçalar', '3) Yazılım: Programlar', '4) İnternet güvenliği çok önemli'], intro: 'Bilişim dersindeyiz! Bilgisayarlar dünyasını keşfediyoruz.' },
+      iskills: { name: 'İSKILLS', teacher: 'Doğal Hoca', shirt: 0xf97316, hair: 0x2b1d14, voice: { pitch: 1.12, rate: 1.06, synthBase: 275 }, notes: ["1) Reading: 'The quick brown fox jumps over the lazy dog.'", "2) Listen & repeat: 'I can speak English clearly.'", "3) Pronunciation: th — think, thanks, three, Thursday", "4) Repeat loudly: 'She sells seashells by the seashore.'"], intro: 'Hello 6-C! Welcome to İSKILLS! Today we read, listen and practice pronunciation. Listen carefully — I will speak English all lesson!' },
+      bilisim: { name: 'Bilişim', teacher: 'Ebru Hoca', shirt: 0x06b6d4, hair: 0x4a2f1e, voice: { pitch: 1.22, rate: 1.05, synthBase: 320 }, notes: ['1) Bilgisayar: Veri işleyen makine', '2) Donanım: Görünen parçalar', '3) Yazılım: Programlar', '4) İnternet güvenliği çok önemli'], intro: 'Bilişim Kulübü dersindeyiz! Yemekhanenin yanındaki Bilişim Odasında bilgisayarlar dünyasını keşfediyoruz.' },
       etkinlik: { name: 'S. Etkinlik', teacher: 'Murat Hoca', shirt: 0x78350f, hair: 0x3b2314, voice: { pitch: 1.18, rate: 1.00, synthBase: 285 }, notes: ['1) Kulüp çalışmaları', '2) Sosyal sorumluluk projeleri', '3) Sanat ve spor etkinlikleri', '4) Sınıfça güzel bir proje'], intro: 'Etkinlik saatindeyiz! Sınıfça harika bir proje yapacağız.' },
       isp: { name: 'ISP', teacher: 'Veda Hoca', shirt: 0x14b8a6, hair: 0x2b1d14, voice: { pitch: 1.15, rate: 1.04, synthBase: 295 }, notes: ['1) ISP: Uluslararası program', '2) Araştırma becerileri', '3) Sunum hazırlama', '4) Takım projeleri'], intro: 'ISP dersinde birlikte araştırıp sunum hazırlayacağız!' },
-      beden: { name: 'Beden Eğitimi', teacher: 'Hüseyin Hoca', shirt: 0xdc2626, hair: 0x1e293b, voice: { pitch: 0.98, rate: 1.08, synthBase: 230 }, notes: ['1) Isınma hareketleri önemli', '2) Takım oyunları', '3) Sağlıklı yaşam', '4) Fair play (adillik)'], intro: 'Hadi bakalım! Beden eğitimi dersinde ısınma başlıyor!' },
-      stem: { name: 'STEM', teacher: 'Ebru Hoca', shirt: 0x0ea5e9, hair: 0x4a2f1e, voice: { pitch: 1.22, rate: 1.05, synthBase: 320 }, notes: ['1) Fen + Teknoloji + Mühendislik + Matematik', '2) Köprü tasarımı projesi', '3) Deneyerek öğrenme', '4) Problem çözme adımları'], intro: 'STEM dersinde kendi köprümüzü tasarlıyoruz!' },
-      msh: { name: 'MSH', teacher: 'Şirin Hoca', shirt: 0xec4899, hair: 0x2b1d14, voice: { pitch: 1.26, rate: 1.03, synthBase: 325 }, notes: ['1) Rehberlik saati', '2) Hedeflerimizi konuşuyoruz', '3) Arkadaşlık ve yardımlaşma', '4) Haftalık değerlendirme'], intro: 'MSH dersinde hedeflerimizi konuşacağız.' },
+      beden: { name: 'Beden Eğitimi', teacher: 'Hüseyin Hoca', shirt: 0xdc2626, hair: 0x1e293b, voice: { pitch: 0.98, rate: 1.08, synthBase: 230 }, notes: ['1) Isınma hareketleri önemli', '2) Takım oyunları', '3) Sağlıklı yaşam', '4) Fair play (adillik)'], intro: 'Hadi bakalım! Beden dersindeyiz: yağmur yağarsa -2 kattaki salona, yağmazsa bahçeye çıkıyoruz!' },
+      stem: { name: 'STEM', teacher: 'Ebru Hoca', shirt: 0x0ea5e9, hair: 0x4a2f1e, voice: { pitch: 1.22, rate: 1.05, synthBase: 320 }, notes: ['1) Fen + Teknoloji + Mühendislik + Matematik', '2) Köprü tasarımı projesi', '3) Deneyerek öğrenme', '4) Problem çözme adımları'], intro: 'STEM dersinde Bilişim Odasında kendi köprümüzü tasarlıyoruz!' },
+      msh: { name: 'MSH', teacher: 'Şirin Hoca', shirt: 0xec4899, hair: 0x2b1d14, voice: { pitch: 1.26, rate: 1.03, synthBase: 325 }, notes: ['1) MSH = Matematik Sınav Hazırlık', '2) Soru bankasındaki matematik sorularını çözüyoruz', '3) Yanlış yapmaktan korkma, beraber çözeceğiz', '4) Sınav günü taktiklerini konuşuyoruz'], intro: 'MSH dersindeyiz! Bugün matematik soru bankasından sorular çözüp sınava hazırlanacağız.' },
       muzik: { name: 'Müzik-Resim', teacher: 'Emrah Hoca', shirt: 0xa855f7, hair: 0x3b2314, voice: { pitch: 1.05, rate: 1.02, synthBase: 250 }, notes: ['1) Ritim çalışmaları', '2) Nota değerleri', '3) Renkler ve desenler', '4) Duygularımızı resmedelim'], intro: 'Müzik-Resim dersinde hem çalıp hem çizeceğiz!' },
       almanca: { name: 'Almanca', teacher: 'Neslihan Hoca', shirt: 0xf59e0b, hair: 0x261a14, voice: { pitch: 1.20, rate: 1.00, synthBase: 300 }, notes: ['1) Guten Tag = Günaydın', '2) Danke = Teşekkürler', '3) Farben: Rot, Blau, Grün', '4) Zahlen: Eins, Zwei, Drei'], intro: 'Almanca dersine hoş geldiniz! Guten Tag!' },
-      ob: { name: 'OB', teacher: 'Adem Hoca', shirt: 0x6366f1, hair: 0x1e293b, voice: { pitch: 1.00, rate: 1.02, synthBase: 240 }, notes: ['1) Okul buluşmaları', '2) Değerler eğitimi', '3) Toplumsal farkındalık', '4) Güzel davranışlar'], intro: 'OB saatinde güzel davranışları konuşuyoruz.' },
-      fsh: { name: 'FSH', teacher: 'Ayla Hoca', shirt: 0x10b981, hair: 0x1e293b, voice: { pitch: 0.86, rate: 0.96, synthBase: 175 }, notes: ['1) Fen uygulamaları', '2) Deney zamanı', '3) Gözlem notları', '4) Bilimsel düşünme'], intro: 'FSH dersinde deney yapıyoruz!' },
+      ob: { name: 'OB', teacher: 'Adem Hoca', shirt: 0x6366f1, hair: 0x1e293b, voice: { pitch: 1.00, rate: 1.02, synthBase: 240 }, notes: ['1) OB: Kütüphane saati — kitap okuyoruz', '2) Sessizce okuma zamanı', '3) Sevdiğin kitaptan arkadaşına bahset', '4) Okuma listene yeni kitaplar ekle'], intro: 'OB dersinde kütüphaneye gidiyoruz! Yukarıda, revirin yanındaki kütüphanede kitap okuyacağız.' },
+      fsh: { name: 'FSH', teacher: 'Ayla Hoca', shirt: 0x10b981, hair: 0x1e293b, voice: { pitch: 0.86, rate: 0.96, synthBase: 175 }, notes: ['1) FSH = Fen Sınav Hazırlık', '2) Soru bankasındaki fen sorularını çözüyoruz', '3) Deney sorularına özellikle dikkat', '4) Beraber tekrar edip sınava hazır olacağız'], intro: 'FSH dersindeyiz! Fen soru bankasından sorular çözerek sınava hazırlanıyoruz!' },
       din: { name: 'Din Kültürü', teacher: 'Fatma Hoca', shirt: 0x78716c, hair: 0x3b2314, voice: { pitch: 1.24, rate: 1.00, sansBase: 310, synthBase: 310 }, notes: ['1) Sevgi ve saygı', '2) Yardımlaşma güzeldir', '3) Doğruluk ve dürüstlük', '4) Çevreye özen gösterelim'], intro: 'Din Kültürü dersinde değerlerimizi konuşuyoruz.' }
     };
     const WEEK_PROGRAM = [
@@ -1074,6 +1074,16 @@
     const CLASS_SEAT_FALLBACK = { can: [4.1, 2.2], bora: [4.1, 0.5], ceren: [4.1, -1.2] };
     // Teneffuste herkesin koridordaki durus noktasi (11 arkadas)
     const BREAK_SPOTS = { kerem: [8.0, -1.0], zeynep: [9.3, 4.4], ege: [12.6, -1.0], ela: [14.1, 4.4], mert: [15.5, -1.0], defne: [16.8, 4.4], emir: [10.6, 4.4], nehir: [13.9, -1.0], can: [18.3, 4.4], bora: [19.6, -1.0], ceren: [7.0, 4.4] };
+
+    // ISKILLS: dogal hoca hep Ingilizce konusur; okuma + dinleme + telaffuz gorevleri
+    const ISKILLS_TASKS = [
+      { q: 'Listen: "I love reading books every day." Which written sentence is correct?', opts: ['I love reading books every day.', 'I loves reading books every day.', 'I love read books every day.', 'I loving reading books every day.'], ans: 0 },
+      { q: 'Listen: "She sells seashells by the seashore." Which sentence do you hear?', opts: ['She sells seashells by the sea shore.', 'She sell seashells by the seashore.', 'She sells seashells by the seashore.', 'He sells seashells by the seashore.'], ans: 2 },
+      { q: 'Listen: "Thank you three times on Thursday." Which sentence is correct? (th!)', opts: ['Tank you tree times on Tursday.', 'Thank you three times on Thursday.', 'Thank you tree times on Thursday.', 'Tank you three times on Tursday.'], ans: 1 },
+      { q: 'Listen: "The cat is under the table." Which sentence is correct?', opts: ['The cat is under the table.', 'The cat is on the table under.', 'The cat under is the table.', 'The cat is under table the.'], ans: 0 },
+      { q: 'Listen: "We are going to the library now." Which sentence do you hear?', opts: ['We going to the library now.', 'We are go to the library now.', 'We are going to library the now.', 'We are going to the library now.'], ans: 3 },
+      { q: 'Listen: "Please open your book to page ten." Which sentence is correct?', opts: ['Please open your book to page ten.', 'Please opens your book to page ten.', 'Please open you book to page ten.', 'Please open your book page ten to.'], ans: 0 }
+    ];
 
     const WORD_LIST = ['DEFTER', 'TAHTA', 'KALEM', 'OKUL', 'BAHÇE', 'BAŞARI', 'TENİS', 'KÜTÜPHANE', 'ÖĞRETMEN', 'MÜDÜR'];
 
@@ -1151,7 +1161,10 @@
       boardGame: { mode: 'xox', xox: Array(9).fill(''), turn: 'X', over: false, word: '', guessed: [], wrong: 0, mathRound: 0, mathScore: 0, mathOpp: 0, mathAns: 0 },
       exam: { idx: 0, score: 0, hintUsed: false, eliminated: [] },
       stepDist: 0, lastStairY: 0, stairCooldown: 0,
-      speakingObj: null, speakingTimer: 0
+      speakingObj: null, speakingTimer: 0,
+      dayCount: 1, // kacinci okul gunu (20 gunde 1 karne)
+      examCursor: 0, todaysExamSubject: -1, examDoneToday: false, // her gunde en fazla 1 sinav, donerek
+      movableLesson: false, outdoorPe: false, weatherRaining: false, activityTeacherObj: null
     };
 
     // -----------------------------------------------------------------
@@ -1290,7 +1303,7 @@
         if (elapsed >= totalDur) {
           stopIstiklalMarsi();
           state.ceremony.flagProgress = 1;
-          showToast('🇹🇷 İstiklal Marşı tamamlandı! Şimdi Servise Binip eve gidebilirsin.', 'good');
+          showToast((state.dayCount || 1) % 20 === 0 ? '🇹🇷 Marş tamam! 🎓 Bugün karne günü! E-Karneyi açabilirsin.' : `🇹🇷 Marş tamam! 📅 Karneye ${20 - ((state.dayCount || 1) % 20)} gün var. Servise binip eve gidebilirsin.`, 'good');
           $('btn-go-bus')?.classList.add('animate-pulse');
         }
       }, 100);
@@ -1314,11 +1327,12 @@
         try {
           if (force) window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'tr-TR';
+          const langPref = profile?.lang || 'tr-TR';
+          u.lang = langPref;
           u.pitch = profile?.pitch ?? 1.0;
           u.rate = profile?.rate ?? 1.0;
-          const trVoice = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith('tr'));
-          if (trVoice) u.voice = trVoice;
+          const prefVoice = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(langPref.slice(0, 2)));
+          if (prefVoice) u.voice = prefVoice;
           window.speechSynthesis.speak(u);
           spokeTTS = true;
         } catch (_) {}
@@ -1347,6 +1361,8 @@
     let tennisBallMesh = null, tennisKeremObj = null, tennisRefObj = null, tennisSpecObjs = [];
     let tennisPlayerObj = null, tennisPlayerRacket = null, tennisKeremRacket = null;
     let schoolFriends = {}, yardFriends = {}, cafFriends = {}, waterBubbles = [], treesToSway = [];
+    let bilisimTeacherObj = null, libraryTeacherObj = null, gymTeacherObj = null, yardPeTeacherObj = null;
+    let bilisimFriends = {}, libraryFriends = {}, gymFriends = {}, englishGuestObjs = [];
     let adminPrincipalObj = null, adminReceptionistObj = null, adminTeacherAObj = null, adminTeacherBObj = null;
     let otherRoomStudents = [];
     let speakRingGeo = null; // THREE yüklenemezse script üst seviyede çökmesin diye tembel oluşturulur (bkz. makeCharacter)
@@ -1463,7 +1479,7 @@
         tc.fillText(line, 228, y + 8);
       });
       tc.fillStyle = '#64748b'; tc.font = 'bold 21px Nunito, sans-serif'; tc.textAlign = 'center';
-      tc.fillText(`Bugün: ${WEEK_PROGRAM[dayIdx].day} • Şu anki ders: ${slotLabel(currentSlot())}`, 512, 592);
+      tc.fillText(`Bugün: ${WEEK_PROGRAM[dayIdx].day} • Şu anki ders: ${slotLabel(currentSlot())} • ${state.dayCount || 1}. gün`, 512, 592);
       tc.fillText('Sınıf Öğretmeni: Murat Yıldız • Yemek arası 12:50–13:30', 512, 622);
       if (timetableTex) timetableTex.needsUpdate = true;
     }
@@ -1629,6 +1645,13 @@
         obj.position.set(seat[0], 0, seat[1] + 0.48);
         obj.rotation.y = Math.PI;
         schoolFriends[f.id] = obj;
+      });
+
+      // Ingilizce dersine baska siniflardan gelen misafir ogrenciler (yalnizca Ingilizce dersinde gorunur)
+      [['6-A Mertcan', 0x0284c7, 0x2c221b, -3.6, -3.7, 0], ['6-A İrem', 0xf472b6, 0x4a2f1e, 3.6, -3.7, 0], ['6-B Arda', 0x9333ea, 0x1e293b, -4.7, 0.8, Math.PI / 2], ['6-B Melis', 0xf43f5e, 0x78350f, 4.7, -1.4, -Math.PI / 2]].forEach(([nm, sc, hc, gx, gz, ry]) => {
+        const o = makeCharacter(sc, hc, 0.9, schoolGroup, nm);
+        o.position.set(gx, 0, gz); o.rotation.y = ry; o.visible = false;
+        englishGuestObjs.push(o);
       });
 
       // Teacher + Red Checking Pen + Principal
@@ -1872,6 +1895,65 @@
       makeBox(5.4, 5.6, 0.2, 0xfde68a, 12.6, 1.6, 1.28, cafeteriaGroup);
       const skyGlow = new THREE.Mesh(new THREE.PlaneGeometry(9, 5.5), new THREE.MeshBasicMaterial({ color: 0xbae6fd, side: THREE.DoubleSide }));
       skyGlow.position.set(15.2, 2.6, 0); skyGlow.rotation.y = -Math.PI / 2; cafeteriaGroup.add(skyGlow);
+      // ---- BILISIM ODASI (yemekhanenin hemen yani, batida) ----
+      makeBox(13, 0.1, 12, 0xe0f2fe, -16.5, -0.05, 0, cafeteriaGroup);
+      makeBox(13, 0.12, 12, 0xf8fafc, -16.5, 4.15, 0, cafeteriaGroup);
+      makeBox(0.2, 4.2, 12, 0xbae6fd, -23, 2.1, 0, cafeteriaGroup);
+      makeBox(13, 4.2, 0.2, 0xbae6fd, -16.5, 2.1, -6, cafeteriaGroup);
+      makeBox(13, 4.2, 0.2, 0xbae6fd, -16.5, 2.1, 6, cafeteriaGroup);
+      makeBox(0.06, 2.6, 1.7, 0x164e63, -10.12, 1.3, 0, cafeteriaGroup); // kapi paneli (paylasilan duvar)
+      const bilisimSignOut = makePlaquePlane('💻 BİLİŞİM ODASI', 2.6, 0.5, '#075985', '#e0f2fe');
+      bilisimSignOut.position.set(-9.86, 2.9, 0); bilisimSignOut.rotation.y = Math.PI / 2; cafeteriaGroup.add(bilisimSignOut);
+      const bilisimSignIn = makePlaquePlane('💻 BİLİŞİM KULÜBÜ', 3.0, 0.6, '#075985', '#e0f2fe');
+      bilisimSignIn.position.set(-10.14, 2.9, 0); bilisimSignIn.rotation.y = -Math.PI / 2; cafeteriaGroup.add(bilisimSignIn);
+      const bilBoard = makePlaquePlane('BİLİŞİM KULÜBÜ\nBilgisayar • Kodlama • STEM', 3.6, 1.05, '#0f172a', '#bae6fd', 'bold 36px Nunito, sans-serif');
+      bilBoard.position.set(-22.85, 2.5, 0); bilBoard.rotation.y = Math.PI / 2; cafeteriaGroup.add(bilBoard);
+      const bilStations = [];
+      [-3.6, -1.2, 1.2, 3.6].forEach((sz) => { [-13.5, -16, -18.5].forEach((sx) => bilStations.push([sx, sz])); });
+      bilStations.slice(0, 11).forEach(([sx, sz], i) => {
+        makeBox(1.5, 0.07, 0.9, 0x334155, sx, 0.75, sz, cafeteriaGroup);
+        makeBox(0.08, 0.72, 0.8, 0x475569, sx - 0.65, 0.37, sz, cafeteriaGroup);
+        makeBox(0.08, 0.72, 0.8, 0x475569, sx + 0.65, 0.37, sz, cafeteriaGroup);
+        makeBox(0.5, 0.34, 0.04, 0x0f172a, sx - 0.45, 1.05, sz, cafeteriaGroup);
+        makeBox(0.44, 0.28, 0.02, 0x38bdf8, sx - 0.4, 1.05, sz, cafeteriaGroup);
+        makeBox(0.55, 0.04, 0.3, 0x1e293b, sx + 0.05, 0.8, sz, cafeteriaGroup);
+        const f = FRIENDS[i];
+        const o = makeCharacter(f.shirt, f.hair, 0.92, cafeteriaGroup, f.name);
+        o.position.set(sx + 0.85, 0, sz); o.rotation.y = -Math.PI / 2;
+        bilisimFriends[f.id] = o;
+      });
+      bilisimTeacherObj = makeCharacter(ACTIVITIES.bilisim.shirt, ACTIVITIES.bilisim.hair, 1.03, cafeteriaGroup, ACTIVITIES.bilisim.teacher);
+      bilisimTeacherObj.position.set(-21.2, 0, 0); bilisimTeacherObj.rotation.y = Math.PI / 2;
+
+      // ---- SPOR SALONU (-2. kat, yemekhanenin guneyi) ----
+      makeBox(20, 0.1, 12.5, 0xfecaca, 0, -0.05, 13.25, cafeteriaGroup);
+      makeBox(20, 0.12, 12.5, 0xf8fafc, 0, 4.15, 13.25, cafeteriaGroup);
+      makeBox(20, 4.2, 0.2, 0xfca5a5, 0, 2.1, 19.5, cafeteriaGroup);
+      makeBox(0.2, 4.2, 12.5, 0xfca5a5, -10, 2.1, 13.25, cafeteriaGroup);
+      makeBox(0.2, 4.2, 12.5, 0xfca5a5, 10, 2.1, 13.25, cafeteriaGroup);
+      makeBox(1.7, 2.6, 0.06, 0x7f1d1d, 0, 1.3, 7.12, cafeteriaGroup); // kapi paneli (paylasilan duvar)
+      const gymSign = makePlaquePlane('🏃 SPOR SALONU • -2. KAT', 3.4, 0.55, '#7f1d1d', '#fee2e2');
+      gymSign.position.set(0, 2.9, 7.18); cafeteriaGroup.add(gymSign);
+      [[-5, 11], [0, 11], [5, 11], [-5, 16], [5, 16]].forEach(([mx, mz], i) => makeBox(2.2, 0.08, 1.4, [0x38bdf8, 0xfb7185, 0xfacc15, 0x4ade80, 0xa78bfa][i], mx, 0.04, mz, cafeteriaGroup));
+      [[-7, 14], [7, 14], [-2, 14.5], [2, 14.5]].forEach(([cx, cz]) => makeBox(0.35, 0.5, 0.35, 0xf97316, cx, 0.25, cz, cafeteriaGroup));
+      makeBox(1.4, 0.9, 0.08, 0xf8fafc, 0, 3.1, 19.35, cafeteriaGroup);
+      makeBox(0.55, 0.08, 0.55, 0xf97316, 0, 2.62, 19.1, cafeteriaGroup);
+      [[-6, 13], [6, 13]].forEach(([tx, tz]) => {
+        makeBox(2.6, 0.08, 1.5, 0x1e40af, tx, 0.85, tz, cafeteriaGroup);
+        makeBox(0.1, 0.82, 0.1, 0x475569, tx - 1.1, 0.41, tz - 0.6, cafeteriaGroup);
+        makeBox(0.1, 0.82, 0.1, 0x475569, tx + 1.1, 0.41, tz + 0.6, cafeteriaGroup);
+        makeBox(0.04, 0.25, 1.5, 0xf8fafc, tx, 1.0, tz, cafeteriaGroup);
+      });
+      gymTeacherObj = makeCharacter(ACTIVITIES.beden.shirt, ACTIVITIES.beden.hair, 1.05, cafeteriaGroup, ACTIVITIES.beden.teacher);
+      gymTeacherObj.position.set(0, 0, 9.8); gymTeacherObj.rotation.y = 0;
+      const gymSpots = [[-5, 12.2], [-3, 12.2], [-1, 12.2], [1, 12.2], [3, 12.2], [5, 12.2], [-4, 14.2], [-2, 14.2], [0, 14.2], [2, 14.2], [4, 14.2]];
+      gymSpots.forEach(([fx, fz], i) => {
+        const f = FRIENDS[i];
+        const o = makeCharacter(f.shirt, f.hair, 0.92, cafeteriaGroup, f.name);
+        o.position.set(fx, 0, fz); o.rotation.y = Math.PI;
+        gymFriends[f.id] = o;
+      });
+
       cafeteriaGroup.visible = false;
     }
 
@@ -1958,6 +2040,8 @@
         o.position.set(fx, 0, fz);
         yardFriends[f.id] = o;
       });
+      yardPeTeacherObj = makeCharacter(ACTIVITIES.beden.shirt, ACTIVITIES.beden.hair, 1.05, yardGroup, ACTIVITIES.beden.teacher);
+      yardPeTeacherObj.position.set(0, 0, -3); yardPeTeacherObj.rotation.y = 0;
       yardGroup.visible = false;
     }
 
@@ -1992,6 +2076,40 @@
 
       // Upstairs Water Dispenser #4
       makeWaterDispenser(-6.5, -3.9, 0, upstairsGroup, 'up-1');
+      // ---- KUTUPHANE (revirin yani, dogu kanadi) ----
+      makeBox(14, 0.1, 10, 0xfde68a, 15, -0.05, 0, upstairsGroup);
+      makeBox(14, 0.12, 10, 0xf8fafc, 15, 3.6, 0, upstairsGroup);
+      makeBox(14, 3.6, 0.2, 0xfef3c7, 15, 1.8, -5, upstairsGroup);
+      makeBox(14, 3.6, 0.2, 0xfef3c7, 15, 1.8, 5, upstairsGroup);
+      makeBox(0.2, 3.6, 10, 0xfef3c7, 22, 1.8, 0, upstairsGroup);
+      makeBox(0.06, 2.6, 1.7, 0x78350f, 8.12, 1.3, 0, upstairsGroup); // kapi paneli (paylasilan duvar x=8)
+      const libSign = makePlaquePlane('📚 KÜTÜPHANE', 3.2, 0.6, '#92400e', '#fef3c7');
+      libSign.position.set(21.85, 2.8, 0); libSign.rotation.y = -Math.PI / 2; upstairsGroup.add(libSign);
+      const bookColors = [0xef4444, 0x3b82f6, 0x22c55e, 0xf59e0b, 0xa855f7, 0xec4899, 0x14b8a6, 0xf97316];
+      [-4.45, 4.45].forEach((sz) => {
+        [10.5, 13.5, 16.5, 19.5].forEach((sx) => {
+          makeBox(2.4, 2.2, 0.5, 0x92400e, sx, 1.1, sz, upstairsGroup);
+          for (let r = 0; r < 3; r++) for (let b = 0; b < 7; b++) makeBox(0.26, 0.5, 0.56, bookColors[(b + r * 3) % 8], sx - 0.85 + b * 0.28, 0.55 + r * 0.62, sz, upstairsGroup);
+        });
+      });
+      [11.5, 15, 18.5].forEach((tx) => {
+        makeBox(2.6, 0.08, 1.2, 0xb45309, tx, 0.74, 0, upstairsGroup);
+        makeBox(0.14, 0.74, 1.0, 0x78350f, tx - 1.1, 0.37, 0, upstairsGroup);
+        makeBox(0.14, 0.74, 1.0, 0x78350f, tx + 1.1, 0.37, 0, upstairsGroup);
+        makeBox(2.4, 0.06, 0.38, 0x92400e, tx, 0.42, -0.95, upstairsGroup);
+        makeBox(2.4, 0.06, 0.38, 0x92400e, tx, 0.42, 0.95, upstairsGroup);
+      });
+      const libPos = [];
+      [11.5, 15, 18.5].forEach((tx) => { libPos.push([tx - 0.7, -0.95], [tx + 0.7, -0.95], [tx - 0.7, 0.95], [tx + 0.7, 0.95]); });
+      libPos.slice(0, 11).forEach(([fx, fz], i) => {
+        const f = FRIENDS[i];
+        const o = makeCharacter(f.shirt, f.hair, 0.92, upstairsGroup, f.name);
+        o.position.set(fx, 0, fz); o.rotation.y = fz < 0 ? 0 : Math.PI;
+        libraryFriends[f.id] = o;
+      });
+      libraryTeacherObj = makeCharacter(ACTIVITIES.ob.shirt, ACTIVITIES.ob.hair, 1.02, upstairsGroup, ACTIVITIES.ob.teacher);
+      libraryTeacherObj.position.set(20.8, 0, 0); libraryTeacherObj.rotation.y = -Math.PI / 2;
+
       upstairsGroup.visible = false;
     }
 
@@ -2230,6 +2348,7 @@
       state.phase = 'MENU';
       showLevelGroup('school');
       seatFriendsInClassroom();
+      englishGuestObjs.forEach((o) => { o.visible = false; });
       setModalVisible('menu-screen', true);
       setModalVisible('report-modal', false);
       $('hud-top')?.classList.add('hidden');
@@ -2246,6 +2365,8 @@
       state.slotIdx = 0;
       state.toClass = null;
       state.breakWarned = false;
+      state.dayCount = 1; state.examCursor = 0; state.movableLesson = false; state.outdoorPe = false;
+      planTodaysExam();
       state.activity = null;
       state.activityKey = null;
       state.exam = null;
@@ -2281,6 +2402,23 @@
     }
 
     // --- Haftalik program akisi: dersler sirayla, gun gun ilerler ---
+    // Bugunun sinav dersi: siradaki ders bu gunun programinda varsa onu secer (her gunde maks 1 sinav, 20 gunde butun dersler)
+    function planTodaysExam() {
+      const day = WEEK_PROGRAM[state.dayIdx || 0];
+      const present = [];
+      day.slots.forEach((sl) => { if (sl && sl.s !== undefined && !present.includes(sl.s)) present.push(sl.s); });
+      for (let k = 0; k < SUBJECTS.length; k++) {
+        const cand = ((state.examCursor || 0) + k) % SUBJECTS.length;
+        if (present.includes(cand)) {
+          state.todaysExamSubject = cand;
+          state.examCursor = (cand + 1) % SUBJECTS.length;
+          state.examDoneToday = false;
+          return cand;
+        }
+      }
+      state.todaysExamSubject = -1; state.examDoneToday = false;
+      return -1;
+    }
     function slotLabel(slot) {
       if (slot === 'YEMEK') return '🍽️ Öğlen Yemeği';
       if (slot && slot.a && ACTIVITIES[slot.a]) { const a = ACTIVITIES[slot.a]; return `${a.name} (${a.teacher})`; }
@@ -2316,7 +2454,17 @@
       if (!act) { startLesson(0); return; }
       stopTennis(true); stopIstiklalMarsi(); hideAllActionModals();
       state.activity = act; state.activityKey = key;
-      showLevelGroup('school'); resetCameraFov();
+      let loc = 'class', locGroup = 'school', teacherFor = teacherObj, playerPos = { x: 0, z: 2.55 }, locYaw = 0;
+      state.movableLesson = false; state.outdoorPe = false;
+      englishGuestObjs.forEach((o) => { o.visible = false; }); // misafirler yalniz Ingilizce (yazili) dersinde
+      if (key === 'bilisim' || key === 'stem') { loc = 'bilisim'; locGroup = 'cafeteria'; teacherFor = bilisimTeacherObj; playerPos = { x: -11.5, z: 0 }; locYaw = Math.PI / 2; }
+      else if (key === 'ob') { loc = 'library'; locGroup = 'upstairs'; teacherFor = libraryTeacherObj; playerPos = { x: 9.6, z: 0 }; locYaw = -Math.PI / 2; }
+      else if (key === 'beden') {
+        state.weatherRaining = Math.random() < 0.45;
+        if (state.weatherRaining) { loc = 'gym'; locGroup = 'cafeteria'; teacherFor = gymTeacherObj; playerPos = { x: 0, z: 16 }; locYaw = 0; state.movableLesson = true; }
+        else { loc = 'yard'; locGroup = 'yard'; teacherFor = yardPeTeacherObj; playerPos = { x: 0, z: 6.5 }; locYaw = 0; state.outdoorPe = true; }
+      }
+      showLevelGroup(locGroup); resetCameraFov();
       state.phase = 'LECTURE';
       state.timeLeft = LESSON_DURATION;
       state.elapsedInLesson = 0;
@@ -2329,32 +2477,45 @@
       if (teacherRedPen) teacherRedPen.visible = false;
       state.principalVisitAt = 24;
       state.notebookCheckAt = 44;
-      if (teacherObj) {
-        teacherObj.children[2].material.color.setHex(act.shirt);
-        teacherObj.children[3].material.color.setHex(act.shirt);
-        teacherObj.children[4].material.color.setHex(act.shirt);
-        teacherObj.children[6].material.color.setHex(act.hair);
-        teacherObj.position.set(0, 0, -3.35);
-        teacherObj.rotation.y = 0;
-        teacherObj.visible = true;
+      state.activityTeacherObj = teacherFor;
+      if (teacherFor) {
+        teacherFor.visible = true;
+        teacherFor.children[2].material.color.setHex(act.shirt);
+        teacherFor.children[3].material.color.setHex(act.shirt);
+        teacherFor.children[4].material.color.setHex(act.shirt);
+        teacherFor.children[6].material.color.setHex(act.hair);
+        if (loc === 'class') { teacherFor.position.set(0, 0, -3.35); teacherFor.rotation.y = 0; }
       }
       seatFriendsInClassroom();
-      state.player.x = 0; state.player.z = 2.55;
-      state.camera.yaw = 0; state.camera.pitch = -0.04;
+      state.player.x = playerPos.x; state.player.z = playerPos.z;
+      state.camera.yaw = locYaw; state.camera.pitch = -0.04;
       updateChalkboardText(['Ders başladı! Tahtadaki notları defterine al (E).'], `${act.name} — ${act.teacher}`);
+      if (loc === 'bilisim') showToast('💻 Bilişim Kulübü: Merdivenden aşağı, yemekhanenin yanındaki Bilişim Odasındayız!', 'info');
+      else if (loc === 'library') showToast('📚 Yukarı kat, revirin yanındaki kütüphanedeyiz — kitap okuyoruz!', 'info');
+      else if (loc === 'gym') showToast('🌧️ Yağmur yağıyor! Beden -2. kattaki Spor Salonunda. WASD ile salonda yürü!', 'warn');
       playBell();
-      speakLine(act.teacher, act.intro, act.voice, teacherObj, 'teacher', true);
+      const voiceForLine = key === 'iskills' ? { ...act.voice, lang: 'en-US' } : act.voice;
+      speakLine(act.teacher, act.intro, voiceForLine, teacherFor, 'teacher', true);
+      if (loc === 'yard') {
+        updateTimetableBoard();
+        if (Math.random() < 0.5) { showToast('☀️ Yağmur yok! Bahçede Beden dersi: BASKETBOL! 🏀', 'good'); startBasketball(); }
+        else { showToast('☀️ Yağmur yok! Bahçede Beden dersi: FUTBOL penaltıları! ⚽', 'good'); startFootball(); }
+        return;
+      }
       updateTimetableBoard();
       updateHud();
     }
     function startNextSchoolDay() {
       state.dayIdx = ((state.dayIdx || 0) + 1) % WEEK_PROGRAM.length;
       state.slotIdx = 0;
+      state.dayCount = (state.dayCount || 1) + 1;
+      state.movableLesson = false; state.outdoorPe = false;
+      planTodaysExam();
       state.activity = null; state.activityKey = null; state.exam = null; state.examStarting = false;
       state.inOtherRoom = null;
       const dayName = WEEK_PROGRAM[state.dayIdx].day;
       playBell();
-      showToast(`🌅 ${dayName} sabahı! Okula geldik, ilk ders başlıyor...`, 'good');
+      showToast(`🌅 ${dayName} sabahı! ${state.dayCount}. gün (20 günlük karne döneminin ${((state.dayCount - 1) % 20) + 1}. günü) — ilk ders başlıyor...`, 'good');
       updateTimetableBoard();
       startCurrentSlot();
     }
@@ -2397,11 +2558,14 @@
       }
 
       seatFriendsInClassroom();
+      state.movableLesson = false; state.outdoorPe = false;
+      englishGuestObjs.forEach((o) => { o.visible = state.lessonIdx === 4; }); // Ingilizceye 6-A/6-B'den de ogrenciler gelir
       state.player.x = 0; state.player.z = 2.55;
       state.camera.yaw = 0; state.camera.pitch = -0.04;
       updateChalkboardText(['Ders başladı! Tahtadaki notları defterine al (E).']);
       playBell();
-      speakLine(subj.teacher, `Günaydın 6-C! ${subj.name} dersimiz başladı. Notları kaçırmayın!`, subj.voice, teacherObj, 'teacher', true);
+      const introText = state.lessonIdx === 4 ? 'Hello 6-C! Welcome to English! Dear friends from 6-A and 6-B, welcome to our class!' : `Günaydın 6-C! ${subj.name} dersimiz başladı. Notları kaçırmayın!`;
+      speakLine(subj.teacher, introText, subj.voice, teacherObj, 'teacher', true);
       updateTimetableBoard();
       updateHud();
     }
@@ -2436,6 +2600,7 @@
       resetCameraFov();
       state.phase = 'BREAK';
       state.lessonPaused = false; // 40sn sayaci her kosulda islesin
+      state.movableLesson = false; state.outdoorPe = false;
       state.inOtherRoom = null;
       if (!preservePos) {
         state.timeLeft = BREAK_DURATION;
@@ -2512,7 +2677,7 @@
       else if (psx > 5.4 && (psz < -2.1 || psz > 5.5 || psx >= 15.8)) { psx = 7.2; psz = 2.6; } // baska sinif/merdivendeysen koridora gel
       state.toClass = { t: 0, dur: fromYard ? 4.2 : 3.6, actors, playerActor: { sx: psx, sz: psz, tx: 0, tz: 2.55, inside: psx < 5.4, delay: 0 } };
       state.phase = 'TO_CLASS';
-      state.isSeated = false; state.lessonPaused = false; state.inOtherRoom = null;
+      state.isSeated = false; state.lessonPaused = false; state.movableLesson = false; state.outdoorPe = false; state.inOtherRoom = null;
       state.player.x = psx; state.player.z = psz;
       state.camera.pitch = -0.02;
       if (teacherObj) { teacherObj.visible = true; teacherObj.position.set(0, 0, -3.35); teacherObj.rotation.y = 0; }
@@ -2527,6 +2692,16 @@
       state.player.x = 0; state.player.z = 2.55; state.camera.yaw = 0; state.camera.pitch = -0.04;
       state.isSeated = true;
       startCurrentSlot();
+    }
+    function finishOutdoorPe() {
+      if (state.activityKey !== 'beden') return;
+      state.activity = null; state.activityKey = null;
+      state.movableLesson = false; state.outdoorPe = false;
+      state.basket.active = false; state.football.active = false;
+      state.oral = clamp(state.oral + 4, 0, 100);
+      playBell();
+      showToast('🎉 Beden dersi bitti! Bahçede harika oynadınız! +4 Sözlü', 'good');
+      advanceAfterLesson();
     }
     function updateReturnToClassroom(dt, sec) {
       const tc = state.toClass; if (!tc) return;
@@ -2607,6 +2782,15 @@
       }
       state.examStarting = true;
       const subj = SUBJECTS[state.lessonIdx];
+      if (state.lessonIdx !== state.todaysExamSubject || state.examDoneToday) {
+        // Olabildigince az sinav: her gunde yalnizca bugunun sinav dersinde yazili var, diger dersler pratikle biter
+        state.examStarting = false;
+        state.oral = clamp(state.oral + 3, 0, 100); state.focus = clamp(state.focus + 3, 0, 100);
+        const examName = state.todaysExamSubject >= 0 ? SUBJECTS[state.todaysExamSubject].name : '-';
+        showToast(`📝 Bu derste yazılı yok, pratik yaptık knk! +3 Sözlü (Bugünün sınavı: ${examName})`, 'good');
+        advanceAfterLesson();
+        return;
+      }
       let questions = null;
       if (aiEnabled()) {
         showToast('🤖 Yapay zekâ sınav sorularını hazırlıyor...', 'info');
@@ -2616,6 +2800,7 @@
       if (!questions) questions = pickFromBag('exam-' + state.lessonIdx, subj.exam, 3);
       state.exam = { idx: 0, score: 0, hintUsed: false, eliminated: [], questions };
       state.examStarting = false;
+      state.examDoneToday = true;
       state.lessonPaused = true;
       openExamQuestion();
     }
@@ -2738,13 +2923,80 @@
       setModalVisible('notebook-check-modal', true);
     }
 
+    // MSH (matematik) / FSH (fen): soru bankasindan gercek soru cozme ani
+    function openPracticeQuestion(subjIdx) {
+      const subj = SUBJECTS[subjIdx];
+      const isMath = subjIdx === 0;
+      const qObj = pickFromBag('exam-' + subjIdx, subj.exam, 1)[0];
+      state.lessonPaused = true;
+      if ($('vol-title')) $('vol-title').textContent = isMath ? '🧮 MSH — Matematik Sınav Hazırlık' : '🔬 FSH — Fen Sınav Hazırlık';
+      $('vol-q').textContent = `📚 Soru Bankası • ${subj.name}: ${qObj.q}`;
+      const tObj = state.activityTeacherObj || teacherObj;
+      speakLine(state.activity ? state.activity.teacher : subj.teacher, isMath ? 'Hadi bakalım, soru bankasından güzel bir matematik sorusu! Dikkatle çöz.' : 'Soru bankasından bir fen sorusu çözüyoruz, dikkatle oku!', state.activity ? state.activity.voice : subj.voice, tObj, 'teacher', true);
+      const opts = $('vol-opts'); opts.innerHTML = '';
+      qObj.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = o;
+        b.className = 'btn-3d w-full py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-slate-900 text-sm font-black';
+        b.addEventListener('click', () => {
+          setModalVisible('volunteer-modal', false);
+          state.lessonPaused = false;
+          if (i === qObj.ans) {
+            state.oral = clamp(state.oral + 8, 0, 100); state.focus = clamp(state.focus + 5, 0, 100);
+            playCheer(); showToast(isMath ? '✅ Doğru! Soru bankası çözmek sınavda işe yarayacak! +8 Sözlü' : '✅ Doğru! Fen soru bankası çözmek sınavda işe yarayacak! +8 Sözlü', 'good');
+          } else {
+            state.oral = clamp(state.oral + 2, 0, 100); playBuzzer();
+            showToast(`❌ Doğrusu: ${qObj.opts[qObj.ans]} — beraber çözdük say! +2 Sözlü`, 'warn');
+          }
+          updateHud();
+        });
+        opts.appendChild(b);
+      });
+      setModalVisible('volunteer-modal', true);
+    }
+
+    // ISKILLS: hoca hep Ingilizce konusur — dinleme + okuma + telaffuz ani
+    function openIskillsMoment() {
+      const qObj = pickFromBag('iskills-tasks', ISKILLS_TASKS, 1)[0];
+      state.lessonPaused = true;
+      if ($('vol-title')) $('vol-title').textContent = '🎧 İSKILLS — Listen, Read & Pronounce!';
+      $('vol-q').textContent = qObj.q;
+      const tObj = state.activityTeacherObj || teacherObj;
+      const v = state.activity ? { ...state.activity.voice, lang: 'en-US' } : null;
+      speakLine(state.activity ? state.activity.teacher : 'Doğal Hoca', qObj.q, v, tObj, 'teacher', true);
+      const opts = $('vol-opts'); opts.innerHTML = '';
+      qObj.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = o;
+        b.className = 'btn-3d w-full py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-slate-900 text-sm font-black';
+        b.addEventListener('click', () => {
+          setModalVisible('volunteer-modal', false);
+          state.lessonPaused = false;
+          if (i === qObj.ans) {
+            state.oral = clamp(state.oral + 8, 0, 100); state.focus = clamp(state.focus + 5, 0, 100);
+            playCheer(); showToast('🌟 Excellent! Perfect pronunciation! +8 Sözlü', 'good');
+          } else {
+            state.oral = clamp(state.oral + 2, 0, 100); playBuzzer();
+            showToast(`Correct sentence: "${qObj.opts[qObj.ans]}" — repeat after me! +2 Sözlü`, 'warn');
+          }
+          updateHud();
+        });
+        opts.appendChild(b);
+      });
+      setModalVisible('volunteer-modal', true);
+    }
+
     function openVolunteerModal() {
       if (state.phase !== 'LECTURE') return;
       if (state.activity) {
         state.oralDone = true;
+        if (state.activityKey === 'msh') { openPracticeQuestion(0); return; }
+        if (state.activityKey === 'fsh') { openPracticeQuestion(2); return; }
+        if (state.activityKey === 'iskills') { openIskillsMoment(); return; }
         showToast('🎤 Bu ders etkinlik dersi — sözlü yok, rahatına bak! 😊', 'info');
         return;
       }
+      if ($('vol-title')) $('vol-title').textContent = '✋ Sözlü Sorusu!';
       state.lessonPaused = true;
       state.oralDone = true;
       const subj = SUBJECTS[state.lessonIdx];
@@ -3415,6 +3667,7 @@
       showLevelGroup('yard'); resetCameraFov();
       state.phase = 'LONG_BREAK';
       state.lessonPaused = false;
+      state.movableLesson = false; state.outdoorPe = false;
       state.basket.active = false; state.football.active = false;
       if (!preserveTime) { state.timeLeft = LONG_BREAK_DURATION; state.breakWarned = false; playStairStep(true); }
       state.player.x = 0; state.player.z = 6.5; state.camera.yaw = 0; state.camera.pitch = 0;
@@ -3600,13 +3853,14 @@
     }
 
     function openReportCard() {
+      if ((state.dayCount || 1) % 20 !== 0) { const left = 20 - ((state.dayCount || 1) % 20); showToast(`📅 Karne her 20 günde 1 verilir! Bugün ${state.dayCount}. gün — karneye ${left} gün var.`, 'warn'); return; }
       stopIstiklalMarsi();
       hideAllActionModals();
       state.phase = 'REPORT';
       $('hud-top')?.classList.add('hidden');
       $('hud-bottom')?.classList.add('hidden');
       $('ceremony-banner')?.classList.add('hidden');
-      $('rep-student').textContent = `Öğrenci: ${state.playerName} • Sözlü Ort: ${state.oral}`;
+      $('rep-student').textContent = `Öğrenci: ${state.playerName} • ${state.dayCount}. Gün Karnesi (20 Günde 1) • Sözlü Ort: ${state.oral}`;
       const rows = $('rep-rows'); rows.innerHTML = '';
       let sum = 0, cnt = 0;
       SUBJECTS.forEach((s, i) => {
@@ -4768,12 +5022,12 @@
       // Yard & Sports buttons
       $('btn-play-basket')?.addEventListener('click', startBasketball);
       $('btn-bk-shoot')?.addEventListener('click', shootBasketball);
-      $('btn-bk-exit')?.addEventListener('click', () => startLongBreak(true));
+      $('btn-bk-exit')?.addEventListener('click', () => { if (state.activityKey === 'beden') finishOutdoorPe(); else startLongBreak(true); });
       $('btn-play-football')?.addEventListener('click', startFootball);
       $('btn-fb-left')?.addEventListener('click', () => kickFootball(-1));
       $('btn-fb-mid')?.addEventListener('click', () => kickFootball(0));
       $('btn-fb-right')?.addEventListener('click', () => kickFootball(1));
-      $('btn-fb-exit')?.addEventListener('click', () => startLongBreak(true));
+      $('btn-fb-exit')?.addEventListener('click', () => { if (state.activityKey === 'beden') finishOutdoorPe(); else startLongBreak(true); });
       $('btn-visit-ceremony')?.addEventListener('click', () => startCeremony(true));
       $('btn-yard-finish')?.addEventListener('click', () => startReturnToClassroom(true));
 
@@ -4944,6 +5198,8 @@
         } else {
           nx = clamp(nx, -9.4, 9.4); nz = clamp(nz, -4.0, 6.4);
         }
+      } else if (p === 'LECTURE' && state.movableLesson) {
+        nx = clamp(nx, -9.2, 9.2); nz = clamp(nz, 8.2, 18.8); // spor salonu (-2. kat)
       } else if (p === 'LONG_BREAK') {
         nx = clamp(nx, -22.5, 22.5); nz = clamp(nz, -14.5, 17.5);
       } else if (p === 'UPSTAIRS') {
@@ -5116,7 +5372,7 @@
           // Oyunlar da teneffus suresine dahildir: zil calinca herkes sinifa gecer
           state.timeLeft -= dt;
           if (!state.breakWarned && state.timeLeft <= 5) { state.breakWarned = true; showToast('⏱️ Son 5 saniye! Zil çalınca herkes 6-C sınıfına geçecek!', 'warn'); }
-          if (state.timeLeft <= 0) startReturnToClassroom(state.phase !== 'TENNIS');
+          if (state.timeLeft <= 0) { if (state.activityKey === 'beden') finishOutdoorPe(); else startReturnToClassroom(state.phase !== 'TENNIS'); }
           if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
         } else if (state.phase === 'BUS') {
           // Scroll sunset street scenery toward +Z (bus moves forward along -Z)
@@ -5212,6 +5468,10 @@
           camera.position.set(state.player.x, 1.50 + bob, state.player.z);
           camera.rotation.set(state.camera.pitch, state.camera.yaw, 0);
         } else if (state.phase === 'TO_CLASS') {
+          camera.position.set(state.player.x, 1.62, state.player.z);
+          camera.rotation.set(state.camera.pitch, state.camera.yaw, 0);
+        } else if (state.phase === 'LECTURE' && state.movableLesson) {
+          if (!isAnyModalOpen()) updatePlayerWalk(dt);
           camera.position.set(state.player.x, 1.62, state.player.z);
           camera.rotation.set(state.camera.pitch, state.camera.yaw, 0);
         } else if (state.phase === 'LECTURE') {
