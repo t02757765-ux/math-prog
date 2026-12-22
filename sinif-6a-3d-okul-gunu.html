@@ -5563,7 +5563,8 @@
         } catch (_) { mpId = 'p' + Math.random().toString(36).slice(2, 10); }
         const avatars = new Map(); // id -> {obj, tx, tz, tyaw, phase}
         const knownNames = new Map();
-        let lastMid = 0, firstSync = true, pendingChat = '', online = false, mpReady = false;
+        let lastMid = 0, firstSync = true, online = false, mpReady = false;
+        const chatQueue = []; // gonderilemeyen mesajlar burada bekler, basari olunca sirayla gider
         let pendingHostStart = false, pendingResetStart = false, localSharedStarted = false;
         let lobbyListEl = null, lobbyLinkInput = null, lobbyStartBtn = null, lobbyResetBtn = null;
         let settingsListEl = null, settingsLinkInput = null, settingsStartBtn = null;
@@ -5604,7 +5605,7 @@
         sendBtn.addEventListener('click', () => { sendChat(); input.focus(); });
         function sendChat() {
           const v = input.value.trim(); if (!v) return;
-          pendingChat = v; input.value = ''; tick();
+          chatQueue.push(v); input.value = ''; tick();
         }
         function addLine(html, style) {
           const d = el('div', style || '', html);
@@ -5642,13 +5643,16 @@
               phase: (typeof state !== 'undefined' && state.phase) || '',
               since: lastMid,
             };
-            if (pendingChat) { body.chat = pendingChat; pendingChat = ''; }
+            if (chatQueue.length) body.chat = chatQueue[0]; // basari gelene kadar kuyrukta kalir, kaybolmaz
             body.room = roomCode;
-            if (pendingHostStart) { body.hostStart = 1; pendingHostStart = false; }
-            if (pendingResetStart) { body.resetStart = 1; pendingResetStart = false; }
+            if (pendingHostStart) body.hostStart = 1;
+            if (pendingResetStart) body.resetStart = 1;
             const r = await fetch('/api/state?t=' + Date.now(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
             if (!r.ok) throw new Error('mp');
             const d = await r.json();
+            if (body.chat && chatQueue[0] === body.chat) chatQueue.shift();
+            if (body.hostStart) pendingHostStart = false;
+            if (body.resetStart) pendingResetStart = false;
             if (d.id) mpId = d.id;
             online = true; mpReady = true;
             const players = Array.isArray(d.players) ? d.players : [];
@@ -5691,6 +5695,7 @@
           } catch (_) {
             if (online) { online = false; headTitle.textContent = '👥 Çok oyunculu kapalı (sunucu yok)'; }
             else if (!mpReady) headTitle.textContent = '👥 Çok oyunculu: sunucu bekleniyor…';
+            if (chatQueue.length || pendingHostStart || pendingResetStart) headTitle.textContent = '👥 Bağlantı yok — mesajın/isteğin bekliyor, tekrar deniyor…';
           }
         }
         function escapeHtml(s) {
