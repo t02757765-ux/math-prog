@@ -1334,7 +1334,7 @@
           // Cinsiyete uygun ses sec: hoca/ogrenci kizsa kadin sesi, erkekse erkek sesi (dil ne olursa olsun)
           const langVoices = window.speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith(langPref.slice(0, 2)));
           const wantFemale = (profile?.pitch ?? 1.0) >= 1.2;
-          const femaleVoiceRe = /female|aria|zira|jenny|samantha|emma|amy|amelia|serena|fiona|tessa|elena|sabina|luciana|paulina|maria|katja|amelie|google türkçe/i;
+          const femaleVoiceRe = /female|emel|elif|aria|zira|jenny|samantha|emma|amy|amelia|serena|fiona|tessa|elena|sabina|luciana|paulina|maria|katja|amelie|google türkçe/i;
           const maleVoiceRe = /male|david|guy|christopher|eric|roger|brian|ryan|daniel|thomas|george|alex|fred|jorge|raul|diego|juan|conrad|stefan|andreas|emre|tolga/i;
           // Not: "female" kelimesi "male" icerdigi icin erkek seciminde female isimliler once elenir
           let prefVoice = langVoices.find((v) => wantFemale ? femaleVoiceRe.test(v.name) : (maleVoiceRe.test(v.name) && !/female/i.test(v.name)));
