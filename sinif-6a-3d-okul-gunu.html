@@ -2594,6 +2594,12 @@
       if (vy > vyMax) vy = vyMax;
       b.vy = vy;
     }
+    // Topun ilk sekmedeki z konumunu hedefe gore ayarla (yon: koseye ama saha icine)
+    function aimTennisZ(b, targetZ) {
+      const disc = b.vy * b.vy + 4 * 2.9 * Math.max(0, b.y - TENNIS.floorY);
+      const tHit = (b.vy + Math.sqrt(disc)) / (2 * 2.9);
+      if (tHit > 0.05) b.vz = (targetZ - b.z) / tHit;
+    }
     function tennisServerIsPlayer(tn) {
       const total = tn.pScore + tn.kScore;
       const deuce = tn.pScore >= 4 && tn.kScore >= 4;
@@ -2713,8 +2719,9 @@
         const boost = Math.min(0.9, tn.rally * 0.06);
         b.vx = 4.4 + Math.random() * 1.1 + boost;
         b.vy = 2.2 + Math.random() * 0.5;
-        b.vz = offset * 2.9 + (Math.random() - 0.5) * 0.55;
-        aimTennisShot(b, 12.7 + Math.random() * 1.6); // ilk sekme rakip sahada (kenar vurusu: yon yine koseye)
+        aimTennisShot(b, 12.7 + Math.random() * 1.6); // ilk sekme rakip sahada
+        // Yon: raketin kenarina vurursan top koseye gider ama SAHA ICINE — senin topun disari gitmez
+        aimTennisZ(b, clamp(0.9 + offset * 2.1 + (Math.random() - 0.5) * 0.25, -0.35, 2.15));
         tn.lastHit = 'player'; tn.cooldown = 0.22; tn.rally++; tn.swingP = 1;
         tn.servePhase = false; tennisResetRally(tn);
         tn.react = 0.15; tn.keremAttempted = false;
@@ -2820,13 +2827,17 @@
           if (pReturn > 0 && Math.random() < pReturn) {
             const boost = Math.min(0.7, tn.rally * 0.05);
             b.vx = -(4.05 + Math.random() * 1.0 + boost);
-            // Kerem, senden uzak koseye nişan alır (bazen o da kacırır, bazen sen yakalarsın)
-            const corner = (tn.playerZ <= 0.9 ? 2.0 : -0.2) + (Math.random() - 0.5) * 0.45;
-            const tt = Math.max(0.5, (b.x - 8.4) / Math.abs(b.vx));
-            b.vz = clamp((corner - b.z) / tt, -2.4, 2.4);
             b.vy = 2.25 + Math.random() * 0.5;
-            if (Math.random() < 0.72) aimTennisShot(b, 7.6 + Math.random() * 1.5);
-            else { ensureTennisClearsNet(b); capTennisVy(b); }
+            // Kerem, senden uzak koseye nisan alir; cogu zaman saha icine atar, bazen hata yapar
+            const corner = clamp((tn.playerZ <= 0.9 ? 2.0 : -0.2) + (Math.random() - 0.5) * 0.3, -0.35, 2.15);
+            if (Math.random() < 0.85) {
+              aimTennisShot(b, 7.6 + Math.random() * 1.5);
+              aimTennisZ(b, corner);
+            } else {
+              const tt = Math.max(0.5, (b.x - 8.4) / Math.abs(b.vx));
+              b.vz = clamp((corner - b.z) / tt, -2.4, 2.4);
+              ensureTennisClearsNet(b); capTennisVy(b);
+            }
             tn.lastHit = 'kerem'; tn.rally++; playRacket();
             tn.servePhase = false; tennisResetRally(tn);
           }
