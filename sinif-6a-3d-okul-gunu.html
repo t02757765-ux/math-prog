@@ -1361,7 +1361,7 @@
       makeBox(0.2, 3.7, 9.6, 0xfef3c7, -5.5, 1.85, 0.1, schoolGroup);
       // 6-A East Wall with doorway (z: 0.7..2.5)
       makeBox(0.2, 3.7, 5.4, 0xfef3c7, 5.5, 1.85, -2.0, schoolGroup);
-      makeBox(0.2, 3.7, 2.3, 0xfef3c7, 5.5, 1.85, 3.65, schoolGroup);
+      makeBox(0.2, 3.7, 3.2, 0xfef3c7, 5.5, 1.85, 4.1, schoolGroup); // z: 2.5..5.7 — koridor güney duvarına uzatıldı (köşe deliği kapatıldı)
       makeBox(0.2, 1.2, 1.8, 0xfef3c7, 5.5, 3.1, 1.6, schoolGroup);
       const sign6A = makePlaquePlane('6-A', 1.2, 0.4, '#1e3a8a', '#ffffff');
       sign6A.position.set(5.65, 2.75, 1.6); sign6A.rotation.y = Math.PI / 2; schoolGroup.add(sign6A);
@@ -1468,6 +1468,7 @@
 
       // 6-B Classroom Interior (x: 15.8..21.0, z: -6.8..-2.1)
       makeBox(5.2, 0.1, 4.7, 0xd4a373, 18.4, -0.05, -4.45, schoolGroup);
+      makeBox(5.2, 0.12, 4.7, 0xf8fafc, 18.4, 3.76, -4.45, schoolGroup); // tavan (önceden açıktı)
       makeBox(5.2, 3.7, 0.2, 0xdbeafe, 18.4, 1.85, -6.8, schoolGroup);
       makeBox(0.2, 3.7, 4.7, 0xdbeafe, 15.8, 1.85, -4.45, schoolGroup);
       makeBox(0.2, 3.7, 4.7, 0xdbeafe, 21.0, 1.85, -4.45, schoolGroup);
@@ -1482,6 +1483,7 @@
 
       // 5-A Classroom Interior (x: 15.8..21.0, z: 5.6..10.3)
       makeBox(5.2, 0.1, 4.7, 0xd4a373, 18.4, -0.05, 7.95, schoolGroup);
+      makeBox(5.2, 0.12, 4.7, 0xf8fafc, 18.4, 3.76, 7.95, schoolGroup); // tavan (önceden açıktı)
       makeBox(5.2, 3.7, 0.2, 0xdcfce7, 18.4, 1.85, 10.3, schoolGroup);
       makeBox(0.2, 3.7, 4.7, 0xdcfce7, 15.8, 1.85, 7.95, schoolGroup);
       makeBox(0.2, 3.7, 4.7, 0xdcfce7, 21.0, 1.85, 7.95, schoolGroup);
@@ -1502,6 +1504,10 @@
       }
       makeBox(5.6, 0.08, 0.08, 0x475569, 25.3, -0.5, 0.92, schoolGroup).rotation.z = -0.49;
       makeBox(5.6, 0.08, 0.08, 0x475569, 25.3, -0.5, 2.88, schoolGroup).rotation.z = -0.49;
+      // Merdiven kovası kapatıldı: yan duvarlar + tavan (gökyüzü boşlukları giderildi)
+      makeBox(5.9, 7.0, 0.2, 0xf1f5f9, 25.35, 0.6, 0.82, schoolGroup);
+      makeBox(5.9, 7.0, 0.2, 0xf1f5f9, 25.35, 0.6, 2.98, schoolGroup);
+      makeBox(5.9, 0.15, 2.4, 0xf8fafc, 25.35, 3.85, 1.9, schoolGroup);
 
       // South Ascending Stairs (10 steps UP to Upper Floor Infirmary)
       const upSign = makePlaquePlane('↑ ÜST KAT • REVİR', 2.4, 0.5, '#be123c', '#ffffff');
@@ -1511,6 +1517,10 @@
       }
       makeBox(0.08, 0.08, 4.6, 0xbe123c, 11.55, 2.1, 7.8, schoolGroup).rotation.x = -0.55;
       makeBox(0.08, 0.08, 4.6, 0xbe123c, 13.45, 2.1, 7.8, schoolGroup).rotation.x = -0.55;
+      // Merdiven kovası kapatıldı: yan duvarlar + tavan
+      makeBox(0.2, 6.4, 4.9, 0xf1f5f9, 11.42, 2.6, 7.95, schoolGroup);
+      makeBox(0.2, 6.4, 4.9, 0xf1f5f9, 13.58, 2.6, 7.95, schoolGroup);
+      makeBox(2.4, 0.15, 4.9, 0xf8fafc, 12.5, 4.35, 7.95, schoolGroup);
 
       // 3 Working Water Dispensers in Main Corridor
       makeWaterDispenser(6.4, -1.65, 0, schoolGroup, 'cor-1');
@@ -1621,8 +1631,10 @@
       for (let i = 0; i < 10; i++) {
         makeBox(0.46, 0.26, 2.2, i % 2 === 0 ? 0xd6d3d1 : 0xe7e5e4, 10.3 + i * 0.44, 0.13 + i * 0.26, 0, cafeteriaGroup);
       }
-      const skyGlow = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({ color: 0xbae6fd, side: THREE.DoubleSide }));
-      skyGlow.position.set(14.8, 3.4, 0); skyGlow.rotation.y = -Math.PI / 2; cafeteriaGroup.add(skyGlow);
+      makeBox(5.4, 5.6, 0.2, 0xfde68a, 12.6, 1.6, -1.28, cafeteriaGroup);
+      makeBox(5.4, 5.6, 0.2, 0xfde68a, 12.6, 1.6, 1.28, cafeteriaGroup);
+      const skyGlow = new THREE.Mesh(new THREE.PlaneGeometry(9, 5.5), new THREE.MeshBasicMaterial({ color: 0xbae6fd, side: THREE.DoubleSide }));
+      skyGlow.position.set(15.2, 2.6, 0); skyGlow.rotation.y = -Math.PI / 2; cafeteriaGroup.add(skyGlow);
       cafeteriaGroup.visible = false;
     }
 
@@ -1635,7 +1647,7 @@
       makeBox(52, 0.2, 44, 0x22c55e, 0, -0.1, 0, yardGroup);
       makeBox(10, 0.04, 34, 0xcbd5e1, 0, 0.02, 0, yardGroup);
       // School facade
-      makeBox(36, 9, 2, 0xfef3c7, 0, 4.5, -18, yardGroup);
+      makeBox(48.4, 9, 2, 0xfef3c7, 0, 4.5, -18, yardGroup); // yan çitlere kadar uzatıldı (köşe boşlukları giderildi)
       const schoolBanner = makePlaquePlane('ÖRNEK İLKÖĞRETİM OKULU • 6-A BAHÇESİ', 8.0, 1.1, '#1e3a8a', '#fef08a');
       schoolBanner.position.set(0, 6.2, -16.95); yardGroup.add(schoolBanner);
 
