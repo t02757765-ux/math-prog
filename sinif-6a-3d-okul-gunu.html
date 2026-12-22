@@ -143,7 +143,7 @@
     <div class="glass rounded-2xl px-3 py-1.5 flex items-center gap-2 sm:gap-3 pointer-events-auto">
       <div class="leading-tight">
         <div id="hud-phase" class="font-display font-bold text-slate-800 text-xs sm:text-sm">1. Ders • Matematik</div>
-        <div id="hud-teacher" class="text-[11px] font-bold text-slate-500">Ahmet Hoca</div>
+        <div id="hud-teacher" class="text-[11px] font-bold text-slate-500">Ali Hoca</div>
       </div>
       <div id="hud-timer" class="font-display font-bold bg-indigo-600 text-white px-2.5 py-1 rounded-xl text-xs sm:text-sm min-w-[48px] text-center">60s</div>
       <div id="injury-badge" class="hidden bg-rose-600 text-white text-[11px] font-black px-2 py-1 rounded-xl animate-pulse">🤕 Sakatlık</div>
@@ -804,7 +804,7 @@
     // -----------------------------------------------------------------
     const SUBJECTS = [
       {
-        name: 'Matematik', from: 'Matematikten', teacher: 'Ahmet Hoca', color: '#2563eb', shirt: 0x3b82f6, hair: 0x2c221b,
+        name: 'Matematik', from: 'Matematikten', teacher: 'Ali Hoca', color: '#2563eb', shirt: 0x3b82f6, hair: 0x2c221b,
         voice: { pitch: 0.90, rate: 1.00, synthBase: 195 },
         notes: [
           '1) Üslü Sayılar: a² = a × a',
@@ -812,16 +812,37 @@
           '3) Üçgen İç Açıları Toplamı = 180°',
           '4) Kesir Toplama: Paydaları Eşitle!'
         ],
-        oral: { q: '3 × (4 + 2) işleminin sonucu kaçtır?', opts: ['14', '18', '12', '24'], ans: 1 },
+        oralPool: [
+          { q: '3 × (4 + 2) işleminin sonucu kaçtır?', opts: ['14', '18', '12', '24'], ans: 1 },
+          { q: '36 sayısının karekökü kaçtır?', opts: ['6', '8', '12', '18'], ans: 0 },
+          { q: 'Hangi kesir 1/2 ile denktir?', opts: ['1/3', '2/4', '3/5', '5/8'], ans: 1 },
+          { q: '%50 ne demektir?', opts: ['Yarım', 'Çeyrek', 'Üçte bir', 'Onda bir'], ans: 0 },
+          { q: 'En büyük asal rakam hangisidir?', opts: ['2', '3', '5', '7'], ans: 3 },
+          { q: '72 ÷ 8 işleminin sonucu kaçtır?', opts: ['7', '8', '9', '12'], ans: 2 },
+          { q: '(-3) × (-4) işleminin sonucu kaçtır?', opts: ['-12', '12', '-7', '7'], ans: 1 },
+          { q: '1 saat 15 dakika kaç dakikadır?', opts: ['65', '70', '75', '85'], ans: 2 }
+        ],
         exam: [
           { q: '2³ + 4 değeri kaçtır?', opts: ['10', '12', '14', '8'], ans: 1 },
           { q: 'Bir üçgenin iki açısı 50° ve 60° ise üçüncü açı?', opts: ['60°', '70°', '80°', '90°'], ans: 1 },
-          { q: '1/2 + 1/4 işleminin sonucu?', opts: ['2/6', '3/4', '2/4', '1'], ans: 1 }
+          { q: '1/2 + 1/4 işleminin sonucu?', opts: ['2/6', '3/4', '2/4', '1'], ans: 1 },
+          { q: '5² − 3² işleminin sonucu kaçtır?', opts: ['16', '18', '22', '24'], ans: 0 },
+          { q: '120 sayısının %25’i kaçtır?', opts: ['20', '30', '40', '50'], ans: 1 },
+          { q: 'Aşağıdakilerden hangisi asal sayıdır?', opts: ['21', '29', '33', '39'], ans: 1 },
+          { q: 'Bir kenarı 9 cm olan karenin çevresi kaç cm’dir?', opts: ['18', '27', '36', '81'], ans: 2 },
+          { q: '(-5) + 8 işleminin sonucu kaçtır?', opts: ['3', '-3', '13', '-13'], ans: 0 },
+          { q: '144 sayısının karekökü kaçtır?', opts: ['12', '14', '16', '11'], ans: 0 },
+          { q: 'Kenarları 6 cm ve 4 cm olan dikdörtgenin alanı kaç cm²’dir?', opts: ['10', '20', '24', '48'], ans: 2 },
+          { q: '2x + 6 = 14 denkleminde x kaçtır?', opts: ['3', '4', '5', '2'], ans: 1 },
+          { q: 'Dar açı kaç dereceden küçüktür?', opts: ['90°', '180°', '360°', '45°'], ans: 0 },
+          { q: '7, 14, 21, ... örüntüsünün 10. terimi kaçtır?', opts: ['63', '70', '77', '84'], ans: 1 },
+          { q: 'Bir bütünün 3/4’ü ile 1/2’si arasındaki fark kaçtır?', opts: ['1/4', '1/8', '2/4', '1/2'], ans: 0 },
+          { q: '3/5 kesrinin ondalık karşılığı kaçtır?', opts: ['0,35', '0,6', '0,75', '1,6'], ans: 1 }
         ],
         tips: ['İşlem önceliğinde hep parantez içiyle başla!', 'Üçgenin iç açıları daima 180 derece eder.', 'Kesirlerde paydaları eşitlemek işin yarısıdır!', 'Önce soruyu oku, sonra işlemi yap, aceleye gerek yok!']
       },
       {
-        name: 'Türkçe', from: 'Türkçeden', teacher: 'Elif Hoca', color: '#db2777', shirt: 0xec4899, hair: 0x4a2f1e,
+        name: 'Türkçe', from: 'Türkçeden', teacher: 'Çisel Hoca', color: '#db2777', shirt: 0xec4899, hair: 0x4a2f1e,
         voice: { pitch: 1.24, rate: 1.04, synthBase: 310 },
         notes: [
           '1) İsim: Varlıkları karşılayan sözcük',
@@ -829,16 +850,37 @@
           '3) Eş Anlamlı: Cevap ↔ Yanıt',
           '4) Yazım: Özel adlar büyük harfle başlar!'
         ],
-        oral: { q: 'Hangisinde yazım yanlışı YOKTUR?', opts: ['türkçe dersi', 'Ankaraya', 'Türkçe’yi', 'kitab okudu'], ans: 2 },
+        oralPool: [
+          { q: 'Hangisinde yazım yanlışı YOKTUR?', opts: ['türkçe dersi', 'Ankaraya', 'Türkçe’yi', 'kitab okudu'], ans: 2 },
+          { q: '"Güzel" kelimesinin zıt anlamlısı hangisidir?', opts: ['Sevimli', 'Çirkin', 'Parlak', 'Şirin'], ans: 1 },
+          { q: 'Cümlelerin sonuna genelde hangi işaret konur?', opts: ['Virgül', 'Nokta', 'Tire', 'Kesme'], ans: 1 },
+          { q: '"Ben" kelimesi hangi türdendir?', opts: ['İsim', 'Sıfat', 'Zamir', 'Fiil'], ans: 2 },
+          { q: 'Aşağıdakilerden hangisi isimdir?', opts: ['Koşmak', 'Ev', 'Çabuk', 'Yarın'], ans: 1 },
+          { q: '"Aynı" kelimesinin eş anlamlısı hangisidir?', opts: ['Farklı', 'Benzer', 'Özdeş', 'Uzak'], ans: 2 },
+          { q: 'Hangisinde yazım yanlışı VARDIR?', opts: ['Ali nin', 'kitabım', 'okula', 'güzeldi'], ans: 0 },
+          { q: 'Hangisi beş duyumuzdan biri DEĞİLDİR?', opts: ['Görme', 'Duyma', 'Düşünme', 'Koklama'], ans: 2 }
+        ],
         exam: [
           { q: '"Mavi gömlek" ifadesinde sıfat hangisidir?', opts: ['Mavi', 'gömlek', 'ikisi de', 'yoktur'], ans: 0 },
           { q: '"Yanıt" kelimesinin eş anlamlısı?', opts: ['Soru', 'Cevap', 'Defter', 'Kalem'], ans: 1 },
-          { q: 'Özel adlara gelen çekim ekleri neyle ayrılır?', opts: ['Virgül', 'Kesme işareti', 'Nokta', 'Tire'], ans: 1 }
+          { q: 'Özel adlara gelen çekim ekleri neyle ayrılır?', opts: ['Virgül', 'Kesme işareti', 'Nokta', 'Tire'], ans: 1 },
+          { q: '"Elif yarın bize gelecek." cümlesindeki zamir hangisidir?', opts: ['Elif', 'yarın', 'bize', 'gelecek'], ans: 2 },
+          { q: '"Sevinç" kelimesinin eş anlamlısı hangisidir?', opts: ['Mutluluk', 'Üzüntü', 'Korku', 'Şaşkınlık'], ans: 0 },
+          { q: 'Aşağıdakilerden hangisi cümle DEĞİLDİR?', opts: ['Ne güzel bir gün!', 'Ahmet nerede?', 'Kitap ve kalem', 'Koşarak geldi.'], ans: 2 },
+          { q: 'Hangisinde büyük harf kullanımı yanlıştır?', opts: ['İstanbul Boğazı', 'Van Gölü', 'türkçe dersi', 'Atatürk'], ans: 2 },
+          { q: 'Aşağıdakilerden hangisi fiildir?', opts: ['Kalem', 'Hızlı', 'Koştu', 'Masa'], ans: 2 },
+          { q: '"Yardımlaşma" kelimesinin kökü hangisidir?', opts: ['Yardım', 'Yardımlaşma', 'Yar', 'Yardımcı'], ans: 0 },
+          { q: 'Cümlede ara sözleri belirtmek için hangi işaret kullanılır?', opts: ['Virgül', 'Nokta', 'Soru işareti', 'Ünlem'], ans: 0 },
+          { q: '"Açık" kelimesinin zıt anlamlısı hangisidir?', opts: ['Kapalı', 'Aydınlık', 'Geniş', 'Hızlı'], ans: 0 },
+          { q: '"Kitaplarımı çantama koydum." cümlesi kaç kelimeden oluşur?', opts: ['3', '4', '2', '5'], ans: 0 },
+          { q: 'Hangisi sıfat tamlamasıdır?', opts: ['Kırmızı araba', 'Arabayı boyadı', 'Hızlı koştu', 'Okulda buluştu'], ans: 0 },
+          { q: 'Aşağıdakilerden hangisi duygu bildirmez?', opts: ['Sevinç', 'Korku', 'Masa', 'Öfke'], ans: 2 },
+          { q: 'Aşağıdakilerden hangisi tekil isimdir?', opts: ['Kitaplar', 'Evler', 'Okul', 'Kalemler'], ans: 2 }
         ],
         tips: ['Özel adların ilk harfini asla küçük yazma!', 'Sıfatlar ismin önüne gelir ve onu niteler.', 'Cümledeki fiili bulursan cümlenin iskeletini çözmüş olursun!', 'Kitap okumak kelime dağarcığını büyütür, her gün biraz oku!']
       },
       {
-        name: 'Fen Bilimleri', from: 'Fen dersinden', teacher: 'Selim Hoca', color: '#059669', shirt: 0x10b981, hair: 0x1e293b,
+        name: 'Fen Bilimleri', from: 'Fen dersinden', teacher: 'Ayla Hoca', color: '#059669', shirt: 0x10b981, hair: 0x1e293b,
         voice: { pitch: 0.86, rate: 0.96, synthBase: 175 },
         notes: [
           '1) Güneş: En yakın ısı ve ışık yıldızımız',
@@ -846,16 +888,37 @@
           '3) Kuvvet birimi: Newton (N)',
           '4) Geri Dönüşüm çevreyi korur!'
         ],
-        oral: { q: 'Kuvvetin ölçüm birimi nedir?', opts: ['Kilogram', 'Newton', 'Litre', 'Metre'], ans: 1 },
+        oralPool: [
+          { q: 'Kuvvetin ölçüm birimi nedir?', opts: ['Kilogram', 'Newton', 'Litre', 'Metre'], ans: 1 },
+          { q: 'Canlıların en küçük yapı birimi hangisidir?', opts: ['Organ', 'Doku', 'Hücre', 'Kemik'], ans: 2 },
+          { q: 'Deniz seviyesinde su kaç derecede kaynar?', opts: ['80°C', '90°C', '100°C', '120°C'], ans: 2 },
+          { q: 'Hangisi ışık kaynağı DEĞİLDİR?', opts: ['Güneş', 'Mum', 'Ayna', 'Ampul'], ans: 2 },
+          { q: 'Dünya kendi ekseni etrafında kaç saatte döner?', opts: ['12 saat', '24 saat', '30 gün', '365 gün'], ans: 1 },
+          { q: 'Nefes alıp verdiğimiz organ hangisidir?', opts: ['Kalp', 'Akciğer', 'Karaciğer', 'Mide'], ans: 1 },
+          { q: 'Limonun tadı nasıldır?', opts: ['Tatlı', 'Ekşi', 'Tuzlu', 'Acı'], ans: 1 },
+          { q: 'Yer çekimi bizi nereye çeker?', opts: ['Gökyüzüne', 'Ay’a', 'Dünya’nın merkezine', 'Güneş’e'], ans: 2 }
+        ],
         exam: [
           { q: 'Suyun 0°C altında geçtiği hâl?', opts: ['Sıvı', 'Gaz', 'Katı (Buz)', 'Plazma'], ans: 2 },
           { q: 'Dünya’ya en yakın yıldız hangisidir?', opts: ['Ay', 'Güneş', 'Mars', 'Venüs'], ans: 1 },
-          { q: 'Aşağıdakilerden hangisi yenilenebilir enerji?', opts: ['Kömür', 'Petrol', 'Rüzgâr', 'Doğalgaz'], ans: 2 }
+          { q: 'Aşağıdakilerden hangisi yenilenebilir enerji?', opts: ['Kömür', 'Petrol', 'Rüzgâr', 'Doğalgaz'], ans: 2 },
+          { q: 'Bitkilerin güneş ışığıyla besin üretmesine ne denir?', opts: ['Fotosentez', 'Solunum', 'Terleme', 'Döllenme'], ans: 0 },
+          { q: 'Dünya’nın uydusu hangisidir?', opts: ['Güneş', 'Ay', 'Mars', 'Yıldız'], ans: 1 },
+          { q: 'Sıcaklık hangi birimle ölçülür?', opts: ['Litre', 'Derece', 'Kilogram', 'Metre'], ans: 1 },
+          { q: 'Aşağıdakilerden hangisi bir gezegen DEĞİLDİR?', opts: ['Dünya', 'Mars', 'Güneş', 'Jüpiter'], ans: 2 },
+          { q: 'Hangisi canlıların özelliği DEĞİLDİR?', opts: ['Büyüme', 'Üreme', 'Taşlaşma', 'Beslenme'], ans: 2 },
+          { q: 'Aşağıdakilerden hangisi gaz hâlindeki maddeye örnektir?', opts: ['Buz', 'Su buharı', 'Demir', 'Tahta'], ans: 1 },
+          { q: 'Güneş tutulması ne zaman olur?', opts: ['Ay, Dünya ile Güneş arasına girince', 'Dünya kendi etrafında dönünce', 'Bulutlar Güneş’i kapatınca', 'Yıldız kayınca'], ans: 0 },
+          { q: 'Hangisi yenilenemez enerji kaynağıdır?', opts: ['Güneş', 'Rüzgâr', 'Kömür', 'Su'], ans: 2 },
+          { q: 'Kuvveti ölçen aletin adı nedir?', opts: ['Termometre', 'Dinamometre', 'Barometre', 'Cetvel'], ans: 1 },
+          { q: 'Vücudumuzda kanı pompalayan organ hangisidir?', opts: ['Kalp', 'Akciğer', 'Karaciğer', 'Beyin'], ans: 0 },
+          { q: 'Aşağıdakilerden hangisi geri dönüştürülebilir?', opts: ['Plastik şişe', 'Sigara izmariti', 'Islak mendil', 'Porselen tabak'], ans: 0 },
+          { q: 'Ses boşlukta yayılabilir mi?', opts: ['Evet', 'Hayır', 'Bazen', 'Sadece gece yayılır'], ans: 1 }
         ],
         tips: ['Güneş bir gezegen değil, yıldızdır!', 'Kuvvet dinamometre ile ölçülür, birimi Newton!', 'Güneş tutulması her ay olmaz, sakın şaşırma!', 'Deney yaparken gözlemlerini not almayı unutma!']
       },
       {
-        name: 'Sosyal Bilgiler', from: 'Sosyal Bilgilerden', teacher: 'Zeynep Hoca', color: '#d97706', shirt: 0xf59e0b, hair: 0x3b2314,
+        name: 'Sosyal Bilgiler', from: 'Sosyal Bilgilerden', teacher: 'Murat Hoca', color: '#d97706', shirt: 0xf59e0b, hair: 0x3b2314,
         voice: { pitch: 1.18, rate: 1.00, synthBase: 285 },
         notes: [
           '1) Yönler: Kuzey, Güney, Doğu, Batı',
@@ -863,16 +926,37 @@
           '3) Anadolu: Pek çok uygarlığa beşik',
           '4) Demokrasi: Eşit hak ve sorumluluk'
         ],
-        oral: { q: 'Güneşin doğduğu yön hangisidir?', opts: ['Batı', 'Kuzey', 'Doğu', 'Güney'], ans: 2 },
+        oralPool: [
+          { q: 'Güneşin doğduğu yön hangisidir?', opts: ['Batı', 'Kuzey', 'Doğu', 'Güney'], ans: 2 },
+          { q: 'Saat yönünde giderken güneyden sonra hangi yön gelir?', opts: ['Doğu', 'Kuzey', 'Batı', 'Güneybatı'], ans: 2 },
+          { q: 'Kızılay ne iş yapar?', opts: ['Yardım toplar ve dağıtır', 'Uçak uçurur', 'Okul yapar', 'Hava tahmin eder'], ans: 0 },
+          { q: 'Türkiye kaç coğrafi bölgeden oluşur?', opts: ['5', '6', '7', '8'], ans: 2 },
+          { q: 'Belediye başkanı neyi yönetir?', opts: ['Okulumuzu', 'Şehrimizi', 'Postaneyi', 'Fabrikayı'], ans: 1 },
+          { q: 'Hangisi tarihi eser DEĞİLDİR?', opts: ['Topkapı Sarayı', 'Efes', 'Yeni yapılan AVM', 'Truva'], ans: 2 },
+          { q: '19 Mayıs’ta hangi bayram kutlanır?', opts: ['Cumhuriyet Bayramı', 'Gençlik ve Spor Bayramı', 'Zafer Bayramı', 'Çocuk Bayramı'], ans: 1 },
+          { q: 'Ülkemizden geçen en uzun nehir hangisidir?', opts: ['Nil', 'Kızılırmak', 'Tuna', 'Meriç'], ans: 1 }
+        ],
         exam: [
           { q: 'Ülkemizin başkenti hangisidir?', opts: ['İstanbul', 'İzmir', 'Ankara', 'Bursa'], ans: 2 },
           { q: 'Kuzeyin tam zıt yönü nedir?', opts: ['Doğu', 'Güney', 'Batı', 'Kuzeydoğu'], ans: 1 },
-          { q: 'Cumhuriyetimizin kurucusu kimdir?', opts: ['Fatih', 'Atatürk', 'İnönü', 'Barbaros'], ans: 1 }
+          { q: 'Cumhuriyetimizin kurucusu kimdir?', opts: ['Fatih', 'Atatürk', 'İnönü', 'Barbaros'], ans: 1 },
+          { q: 'Türkiye’nin en kalabalık ili hangisidir?', opts: ['Ankara', 'İzmir', 'İstanbul', 'Bursa'], ans: 2 },
+          { q: 'Cumhuriyet Bayramı hangi tarihte kutlanır?', opts: ['23 Nisan', '19 Mayıs', '30 Ağustos', '29 Ekim'], ans: 3 },
+          { q: 'Anıtkabir hangi şehrimizdedir?', opts: ['İstanbul', 'Samsun', 'Ankara', 'İzmir'], ans: 2 },
+          { q: 'Haritada mavi renk neyi gösterir?', opts: ['Dağları', 'Denizi ve suları', 'Ovaları', 'Yolları'], ans: 1 },
+          { q: 'Pusulanın kırmızı ucu her zaman nereyi gösterir?', opts: ['Kuzeyi', 'Güneyi', 'Doğuyu', 'Batıyı'], ans: 0 },
+          { q: 'İstiklal Marşı’mızın yazarı kimdir?', opts: ['Nazım Hikmet', 'Mehmet Akif Ersoy', 'Ziya Gökalp', 'Yunus Emre'], ans: 1 },
+          { q: 'Hangisi bir doğal afet DEĞİLDİR?', opts: ['Deprem', 'Sel', 'Volkan patlaması', 'Trafik kazası'], ans: 3 },
+          { q: 'Ülkemizin resmi dili hangisidir?', opts: ['İngilizce', 'Türkçe', 'Arapça', 'Almanca'], ans: 1 },
+          { q: 'Atatürk hangi şehirde doğmuştur?', opts: ['İstanbul', 'Selanik', 'Ankara', 'Trabzon'], ans: 1 },
+          { q: 'Aşağıdakilerden hangisi bir kıta DEĞİLDİR?', opts: ['Asya', 'Avrupa', 'Afrika', 'İzlanda'], ans: 3 },
+          { q: 'Aşağıdakilerden hangisi bir ilimizdir?', opts: ['Bodrum', 'Selçuk', 'Konya', 'Kuşadası'], ans: 2 },
+          { q: 'Demokraside kararlar nasıl alınır?', opts: ['Çokluk oyuyla', 'Tek kişinin kararıyla', 'Kura ile', 'Yazı tura ile'], ans: 0 }
         ],
         tips: ['Güneş doğudan doğar, batıdan batar.', 'Başkentimiz Ankara, kalbimiz Cumhuriyet!', 'Haritaya bakarken önce yönleri kontrol et!', 'Cumhuriyet Bayramı 29 Ekim tarihinde kutlanır!']
       },
       {
-        name: 'İngilizce', from: 'İngilizceden', teacher: 'Ayşe Hoca', color: '#7c3aed', shirt: 0x8b5cf6, hair: 0x261a14,
+        name: 'İngilizce', from: 'İngilizceden', teacher: 'Hasan Hoca', color: '#7c3aed', shirt: 0x8b5cf6, hair: 0x261a14,
         voice: { pitch: 1.28, rate: 1.03, synthBase: 335 },
         notes: [
           '1) Book = Kitap, Notebook = Defter',
@@ -880,11 +964,32 @@
           '3) Colors: Red, Blue, Green, Yellow',
           '4) Thank you! = Teşekkür ederim!'
         ],
-        oral: { q: '"Notebook" kelimesinin Türkçesi nedir?', opts: ['Silgi', 'Defter', 'Tahta', 'Cetvel'], ans: 1 },
+        oralPool: [
+          { q: '"Notebook" kelimesinin Türkçesi nedir?', opts: ['Silgi', 'Defter', 'Tahta', 'Cetvel'], ans: 1 },
+          { q: '"Book" ne demektir?', opts: ['Kitap', 'Kalem', 'Çanta', 'Silgi'], ans: 0 },
+          { q: '"Red" hangi renktir?', opts: ['Mavi', 'Kırmızı', 'Yeşil', 'Sarı'], ans: 1 },
+          { q: '"Teacher" kimdir?', opts: ['Öğrenci', 'Öğretmen', 'Doktor', 'Şoför'], ans: 1 },
+          { q: '"Sit down" ne demektir?', opts: ['Kalk', 'Otur', 'Koş', 'Sus'], ans: 1 },
+          { q: '"Happy" ne demektir?', opts: ['Mutlu', 'Üzgün', 'Kızgın', 'Yorgun'], ans: 0 },
+          { q: '"Sun" nedir?', opts: ['Ay', 'Güneş', 'Bulut', 'Yağmur'], ans: 1 },
+          { q: '"Water" ne demektir?', opts: ['Süt', 'Su', 'Ekmek', 'Çay'], ans: 1 }
+        ],
         exam: [
           { q: '"Good morning" ne demektir?', opts: ['İyi geceler', 'Hoşçakal', 'Günaydın', 'Teşekkürler'], ans: 2 },
           { q: '"Green" hangi renktir?', opts: ['Mavi', 'Kırmızı', 'Yeşil', 'Sarı'], ans: 2 },
-          { q: 'Okul kelimesinin İngilizcesi?', opts: ['School', 'Pencil', 'Window', 'Chair'], ans: 0 }
+          { q: 'Okul kelimesinin İngilizcesi?', opts: ['School', 'Pencil', 'Window', 'Chair'], ans: 0 },
+          { q: '"Thank you" ne demektir?', opts: ['Günaydın', 'Teşekkür ederim', 'Hoşçakal', 'Özür dilerim'], ans: 1 },
+          { q: '"Apple" hangi meyvedir?', opts: ['Armut', 'Elma', 'Portakal', 'Üzüm'], ans: 1 },
+          { q: '"He is my friend" cümlesinin Türkçesi nedir?', opts: ['O benim düşmanımdır', 'O benim arkadaşımdır', 'Ben onun öğretmeniyim', 'O benim kardeşimdir'], ans: 1 },
+          { q: '"Blue" hangi renktir?', opts: ['Mavi', 'Siyah', 'Mor', 'Turuncu'], ans: 0 },
+          { q: '"Cat" ne demektir?', opts: ['Köpek', 'Kedi', 'Kuş', 'Balık'], ans: 1 },
+          { q: '"Goodbye" ne demektir?', opts: ['Merhaba', 'Hoşçakal', 'Günaydın', 'İyi akşamlar'], ans: 1 },
+          { q: '"Pencil" hangi okul malzemesidir?', opts: ['Silgi', 'Kurşun kalem', 'Cetvel', 'Defter'], ans: 1 },
+          { q: '"How are you?" sorusuna doğru cevap hangisidir?', opts: ['I am fine', 'Thank you', 'Good morning', 'My name is Deniz'], ans: 0 },
+          { q: '"Dog" ne demektir?', opts: ['Kedi', 'Kuş', 'Köpek', 'At'], ans: 2 },
+          { q: '"Window" ne demektir?', opts: ['Kapı', 'Pencere', 'Masa', 'Perde'], ans: 1 },
+          { q: '"Good night" ne demektir?', opts: ['Günaydın', 'İyi günler', 'İyi geceler', 'İyi akşamlar'], ans: 2 },
+          { q: 'Hangisi bir renk DEĞİLDİR?', opts: ['Yellow', 'Happy', 'Purple', 'Pink'], ans: 1 }
         ],
         tips: ['School = okul, Teacher = öğretmen, Student = öğrenci!', 'Renkleri tekrar etmeyi unutma!', 'How are you sorusuna I am fine diye cevap verilir!', 'Her gün 5 yeni İngilizce kelime öğrenmeye çalış!']
       }
@@ -1395,6 +1500,37 @@
       boardTex = new THREE.CanvasTexture(boardCanvas);
       const boardMesh = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.2), new THREE.MeshBasicMaterial({ map: boardTex }));
       boardMesh.position.set(0, 1.95, -4.48); schoolGroup.add(boardMesh);
+
+      // 6-C Haftalik Ders Programi tabelasi (okuldaki gercek program)
+      {
+        const ttCanvas = document.createElement('canvas'); ttCanvas.width = 1024; ttCanvas.height = 640;
+        const tc = ttCanvas.getContext('2d');
+        tc.fillStyle = '#ffffff'; tc.fillRect(0, 0, 1024, 640);
+        tc.strokeStyle = '#1e3a8a'; tc.lineWidth = 10; tc.strokeRect(6, 6, 1012, 628);
+        tc.fillStyle = '#1e3a8a'; tc.font = 'bold 46px Fredoka, sans-serif'; tc.textAlign = 'center';
+        tc.fillText('6-C DERS PROGRAMI', 512, 66);
+        const rows = [
+          ['Pazartesi', 'SOS • İSKILLS • MAT • BİLİŞİM • İNGMC • YEMEK • S.ETKİNLİK • MAT'],
+          ['Salı', 'İSKILLS • ISP • BEDEN • STEM • TÜR • YEMEK • TÜR • OB • İNGMC'],
+          ['Çarşamba', 'TÜR • MSH • İNGMC • FEN • FEN • YEMEK • MÜZİK • ALMANCA • MAT'],
+          ['Perşembe', 'TÜR • BEDEN • FSH • İNGMC • YEMEK • İNGMC • SOS'],
+          ['Cuma', 'MAT • FEN • ALMANCA • YEMEK • DİN • İNGMC • ISP']
+        ];
+        rows.forEach((r, i) => {
+          const y = 132 + i * 92;
+          tc.fillStyle = i % 2 ? '#eff6ff' : '#ffffff'; tc.fillRect(24, y - 36, 976, 74);
+          tc.fillStyle = '#be185d'; tc.font = 'bold 25px Nunito, sans-serif'; tc.textAlign = 'left';
+          tc.fillText(r[0], 40, y + 8);
+          tc.fillStyle = '#1e293b'; tc.font = 'bold 21px Nunito, sans-serif';
+          tc.fillText(r[1], 228, y + 8);
+        });
+        tc.fillStyle = '#64748b'; tc.font = 'bold 21px Nunito, sans-serif'; tc.textAlign = 'center';
+        tc.fillText('Sınıf Öğretmeni: Murat Yıldız • Yemek arası 12:50–13:30', 512, 606);
+        const ttTex = new THREE.CanvasTexture(ttCanvas); ttTex.needsUpdate = true;
+        const ttMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 2.31), new THREE.MeshBasicMaterial({ map: ttTex }));
+        ttMesh.position.set(3.3, 2.05, 4.68); ttMesh.rotation.y = Math.PI; schoolGroup.add(ttMesh);
+        makeBox(3.82, 2.43, 0.06, 0x78350f, 3.3, 2.05, 4.73, schoolGroup);
+      }
       updateChalkboardText(['Ders başlamak üzere...']);
 
       // Turkish Flag above board
@@ -1659,7 +1795,7 @@
       cafeteriaGroup.add(cafeteriaTrayObj);
 
       // 6 Friends sitting in cafeteria
-      const cafSpots = [[-5.0, -2.2], [-3.2, -0.2], [3.5, -2.2], [5.0, -0.2], [3.5, 1.8], [5.0, 3.8]];
+      const cafSpots = [[-5.0, -2.2], [-3.2, -0.2], [3.5, -2.2], [5.0, -0.2], [3.5, 1.8], [5.0, 3.8], [-5.0, 3.6], [-3.2, 1.6], [4.0, -3.4], [-4.0, -3.4], [5.2, 5.0]];
       cafSpots.forEach(([fx, fz], i) => {
         const f = FRIENDS[i];
         const o = makeCharacter(f.shirt, f.hair, 0.92, cafeteriaGroup, f.name);
@@ -1757,7 +1893,7 @@
       yardFootball.position.set(13, 0.22, 2.2); yardGroup.add(yardFootball);
 
       // Yard Friends
-      const yardSpots = [[-6.5, 1.5], [-4.5, 4.5], [4.5, 4.5], [6.5, 1.5], [-5.2, -1.5], [5.2, -1.5], [-2.5, 7.5], [2.5, 7.5]];
+      const yardSpots = [[-6.5, 1.5], [-4.5, 4.5], [4.5, 4.5], [6.5, 1.5], [-5.2, -1.5], [5.2, -1.5], [-2.5, 7.5], [2.5, 7.5], [-7.5, 5.5], [7.5, 5.5], [0, 6.2]];
       yardSpots.forEach(([fx, fz], i) => {
         const f = FRIENDS[i];
         const o = makeCharacter(f.shirt, f.hair, 0.94, yardGroup, f.name);
@@ -1849,9 +1985,9 @@
       makeBox(4.0, 0.76, 1.5, 0x92400e, 10, 0.38, -1.2, adminGroup);
       makeBox(1.8, 0.9, 0.7, 0xe2e8f0, 13.5, 0.45, -3.8, adminGroup);
       makeBox(0.32, 0.55, 0.32, 0x94a3b8, 13.5, 1.18, -3.8, adminGroup); // tea urn
-      adminTeacherAObj = makeCharacter(SUBJECTS[0].shirt, SUBJECTS[0].hair, 1.03, adminGroup, 'Ahmet Hoca');
+      adminTeacherAObj = makeCharacter(SUBJECTS[0].shirt, SUBJECTS[0].hair, 1.03, adminGroup, 'Ali Hoca');
       adminTeacherAObj.position.set(8.2, 0, -2.8);
-      adminTeacherBObj = makeCharacter(SUBJECTS[1].shirt, SUBJECTS[1].hair, 1.02, adminGroup, 'Elif Hoca');
+      adminTeacherBObj = makeCharacter(SUBJECTS[1].shirt, SUBJECTS[1].hair, 1.02, adminGroup, 'Çisel Hoca');
       adminTeacherBObj.position.set(11.8, 0, -2.8);
 
       adminGroup.visible = false;
@@ -2166,22 +2302,83 @@
       updateHud();
     }
 
-    function finishLessonAndExam() {
-      if (state.phase !== 'LECTURE') return;
-      state.exam = { idx: 0, score: 0, hintUsed: false, eliminated: [] };
+    // --- Soru havuzu: karistirma torbasi (havuz bitene kadar tekrar yok) + istege bagli yapay zeka ---
+    const questionBags = {};
+    function shuffledCopy(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+    function shuffleOptions(q) {
+      const opts = q.opts.map((txt, i) => ({ txt, correct: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+      return { q: q.q, opts: opts.map((o) => o.txt), ans: opts.findIndex((o) => o.correct) };
+    }
+    function pickFromBag(key, pool, count) {
+      if (!questionBags[key] || questionBags[key].length < count) questionBags[key] = shuffledCopy(pool);
+      return questionBags[key].splice(0, count).map(shuffleOptions);
+    }
+    function pickOralQuestion(subj, subjIdx) {
+      const pool = subj.oralPool && subj.oralPool.length ? subj.oralPool : [subj.oral];
+      return pickFromBag('oral-' + subjIdx, pool, 1)[0];
+    }
+    async function fetchAiExamQuestions(subj) {
+      const cfg = loadAiCfg();
+      if (!cfg.on || !cfg.key) return null;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      const prompt = `Sen bir ortaokul öğretmenisin. ${subj.name} dersi için 6. sınıf seviyesinde 3 farklı çoktan seçmeli sınav sorusu hazırla. SADECE şu JSON formatında cevap ver, başka metin yazma: {"questions":[{"q":"soru metni","opts":["A şıkkı","B şıkkı","C şıkkı","D şıkkı"],"ans":1},{"q":"ikinci soru","opts":["...","...","...","..."],"ans":2},{"q":"üçüncü soru","opts":["...","...","...","..."],"ans":0}]} Her soruda 4 şık olsun, ans doğru şıkkın 0-3 arası indeksi olsun, sorular birbirinden farklı ve yaşa uygun olsun.`;
+      try {
+        let text = '';
+        if (cfg.provider === 'openai') {
+          const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key }, body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'system', content: prompt }], max_tokens: 700, temperature: 0.85 }) });
+          if (!r.ok) throw new Error('ai ' + r.status);
+          const j = await r.json();
+          text = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+        } else {
+          const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key }, body: JSON.stringify({ systemInstruction: { parts: [{ text: prompt }] }, contents: [{ role: 'user', parts: [{ text: 'Soruları hazırla.' }] }], generationConfig: { maxOutputTokens: 700, temperature: 0.85 } }) });
+          if (!r.ok) throw new Error('ai ' + r.status);
+          const j = await r.json();
+          text = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map((pt) => pt.text || '').join('');
+        }
+        const m = String(text).match(/\{[\s\S]*\}/);
+        if (!m) return null;
+        const parsed = JSON.parse(m[0]);
+        const qs = (parsed.questions || [])
+          .filter((x) => x && typeof x.q === 'string' && Array.isArray(x.opts) && x.opts.length === 4 && Number.isInteger(x.ans) && x.ans >= 0 && x.ans < 4)
+          .map((x) => ({ q: String(x.q).slice(0, 220), opts: x.opts.map((o) => String(o).slice(0, 80)), ans: x.ans }));
+        return qs.length >= 1 ? qs.slice(0, 3) : null;
+      } catch (_) { return null; }
+      finally { clearTimeout(timer); }
+    }
+
+    async function finishLessonAndExam() {
+      if (state.phase !== 'LECTURE' || state.examStarting || state.exam) return;
+      state.examStarting = true;
+      const subj = SUBJECTS[state.lessonIdx];
+      let questions = null;
+      if (aiEnabled()) {
+        showToast('🤖 Yapay zekâ sınav sorularını hazırlıyor...', 'info');
+        questions = await fetchAiExamQuestions(subj);
+        if (questions && !questions.length) questions = null;
+      }
+      if (!questions) questions = pickFromBag('exam-' + state.lessonIdx, subj.exam, 3);
+      state.exam = { idx: 0, score: 0, hintUsed: false, eliminated: [], questions };
+      state.examStarting = false;
       state.lessonPaused = true;
       openExamQuestion();
     }
 
     function openExamQuestion() {
       const subj = SUBJECTS[state.lessonIdx];
-      const qObj = subj.exam[state.exam.idx];
+      const qObj = state.exam.questions[state.exam.idx];
       if (!qObj) {
         // Compute lesson grade
         const bonus = Math.min(20, state.notesTaken * 5);
-        const raw = Math.round((state.exam.score / subj.exam.length) * 75 + bonus + (state.notebookChecks[state.lessonIdx] === '++' ? 5 : 0));
+        const raw = Math.round((state.exam.score / state.exam.questions.length) * 75 + bonus + (state.notebookChecks[state.lessonIdx] === '++' ? 5 : 0));
         state.grades[state.lessonIdx] = clamp(raw, 40, 100);
         setModalVisible('exam-modal', false);
+        state.exam = null;
         showToast(`🎓 ${subj.name} yazılı notun: ${state.grades[state.lessonIdx]}!`, 'good');
 
         if (state.lessonIdx === 1) {
@@ -2194,7 +2391,7 @@
         return;
       }
       $('exam-title').textContent = `📝 ${subj.name} Yazılı Sınavı`;
-      $('exam-progress').textContent = `${state.exam.idx + 1}/${subj.exam.length}`;
+      $('exam-progress').textContent = `${state.exam.idx + 1}/${state.exam.questions.length}`;
       $('exam-q').textContent = qObj.q;
       const box = $('exam-opts'); box.innerHTML = '';
       qObj.opts.forEach((opt, i) => {
@@ -2292,21 +2489,22 @@
       state.lessonPaused = true;
       state.oralDone = true;
       const subj = SUBJECTS[state.lessonIdx];
-      $('vol-q').textContent = subj.oral.q;
+      const qObj = pickOralQuestion(subj, state.lessonIdx);
+      $('vol-q').textContent = qObj.q;
       const opts = $('vol-opts'); opts.innerHTML = '';
-      subj.oral.opts.forEach((o, i) => {
+      qObj.opts.forEach((o, i) => {
         const b = document.createElement('button');
         b.type = 'button'; b.textContent = o;
         b.className = 'btn-3d w-full py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-slate-900 text-sm font-black';
         b.addEventListener('click', () => {
           setModalVisible('volunteer-modal', false);
           state.lessonPaused = false;
-          if (i === subj.oral.ans) {
+          if (i === qObj.ans) {
             state.oral += 10; state.focus = clamp(state.focus + 5, 0, 100);
             playCheer(); showToast('🌟 Harika cevap! +10 Sözlü', 'good');
           } else {
             state.oral = Math.max(40, state.oral - 3);
-            playBuzzer(); showToast(`Doğrusu: ${subj.oral.opts[subj.oral.ans]}`, 'warn');
+            playBuzzer(); showToast(`Doğrusu: ${qObj.opts[qObj.ans]}`, 'warn');
           }
           updateHud();
         });
@@ -2894,6 +3092,7 @@
       state.player.x = 0; state.player.z = 2.4; state.camera.yaw = 0; state.camera.pitch = -0.04;
       if (quick) { state.caf.hasTray = false; state.caf.bitesLeft = 0; if (cafeteriaTrayObj) cafeteriaTrayObj.visible = false; }
       playStairStep(false);
+      showToast('🍽️ Bütün 6-C yemekhanede! Herkes tabağını seçiyor.', 'info');
       speakLine('Hasan Usta', `Hoş geldin ${state.playerName}! Gel tepsini seç, afiyet olsun!`, CHEF_PROFILE, null, 'chef', true);
       updateHud();
     }
@@ -3182,7 +3381,7 @@
         speakLine('Müdür Bey', `Hoş geldin ${state.playerName}! Bir şeye mi ihtiyacın var?`, PRINCIPAL_PROFILE, adminPrincipalObj, 'principal', true);
       } else if (room === 'lounge') {
         state.player.x = 10; state.player.z = 1.8; state.camera.yaw = 0; state.camera.pitch = -0.02;
-        speakLine('Elif Hoca', `Hoş geldin ${state.playerName}! Çay ikram edelim mi?`, SUBJECTS[1].voice, adminTeacherBObj, 'teacher', true);
+        speakLine('Çisel Hoca', `Hoş geldin ${state.playerName}! Çay ikram edelim mi?`, SUBJECTS[1].voice, adminTeacherBObj, 'teacher', true);
       } else {
         state.player.x = 0; state.player.z = 2.0; state.camera.yaw = 0; state.camera.pitch = -0.02;
         speakLine('Kemal Abi', `Buyur ${state.playerName}! Solda Müdür Bey, sağda Öğretmenler Odası var.`, RECEPTION_PROFILE, adminReceptionistObj, 'referee', true);
@@ -3237,13 +3436,13 @@
         addBtn('Diğer İdare Odalarına Geç', 'bg-amber-200 text-slate-900', () => setModalVisible('rooms-modal', true));
       } else if (rm === 'lounge') {
         title.textContent = '☕ Öğretmenler Odası';
-        text.textContent = 'Ahmet Hoca ve Elif Hoca sohbet ediyor. Sıcak çay/su ister misin?';
+        text.textContent = 'Ali Hoca ve Çisel Hoca sohbet ediyor. Sıcak çay/su ister misin?';
         addBtn('☕ Sıcak Çay / Su İkramı Al (+10 Odak)', 'bg-emerald-500 text-white', () => {
           if (!state.admin.loungeTeaUsed) { state.admin.loungeTeaUsed = true; state.focus = clamp(state.focus + 10, 0, 100); playWaterDrink(); showToast('☕ Çok iyi geldi! +10 Odak', 'good'); }
           else showToast('☕ Zaten ikramını aldın, iyi dersler!', 'info');
         });
         addBtn('Sınavlar hakkında tüyo sor', 'bg-sky-500 text-white', () => {
-          speakLine('Ahmet Hoca', 'Tahtadaki notları defterine yazan herkes yüksek not alır!', SUBJECTS[0].voice, adminTeacherAObj, 'teacher', true);
+          speakLine('Ali Hoca', 'Tahtadaki notları defterine yazan herkes yüksek not alır!', SUBJECTS[0].voice, adminTeacherAObj, 'teacher', true);
           showToast('📐 Not almak yazılıda büyük avantaj!', 'info');
         });
         addBtn('Diğer İdare Odalarına Geç', 'bg-amber-200 text-slate-900', () => setModalVisible('rooms-modal', true));
@@ -4241,7 +4440,7 @@
       $('ai-provider')?.addEventListener('change', saveAiFromUi);
       $('chk-tts')?.addEventListener('change', (e) => { state.audio.tts = e.target.checked; });
       $('chk-synth')?.addEventListener('change', (e) => { state.audio.synth = e.target.checked; });
-      $('btn-test-voice')?.addEventListener('click', () => { playBell(); speakLine('Ahmet Hoca', 'Ses sistemi harika çalışıyor knk!', SUBJECTS[0].voice, teacherObj, 'teacher', true); });
+      $('btn-test-voice')?.addEventListener('click', () => { playBell(); speakLine('Ali Hoca', 'Ses sistemi harika çalışıyor knk!', SUBJECTS[0].voice, teacherObj, 'teacher', true); });
 
       // Admin Wing buttons
       $('btn-rooms-nav')?.addEventListener('click', () => { hideAllActionModals(); setModalVisible('rooms-modal', true); });
@@ -4379,7 +4578,8 @@
       // Exam hint button
       $('btn-use-hint')?.addEventListener('click', () => {
         if (state.hints <= 0) return;
-        const q = SUBJECTS[state.lessonIdx].exam[state.exam.idx];
+        const q = state.exam && state.exam.questions[state.exam.idx];
+        if (!q) return;
         const wrongs = q.opts.map((_, i) => i).filter((i) => i !== q.ans);
         state.exam.eliminated = wrongs.slice(0, 2);
         state.hints--;
