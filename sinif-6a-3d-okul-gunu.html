@@ -5566,6 +5566,7 @@
         let lastMid = 0, firstSync = true, pendingChat = '', online = false, mpReady = false;
         let pendingHostStart = false, pendingResetStart = false, localSharedStarted = false;
         let lobbyListEl = null, lobbyLinkInput = null, lobbyStartBtn = null, lobbyResetBtn = null;
+        let settingsListEl = null, settingsLinkInput = null, settingsStartBtn = null;
         let roomCode = '6c';
         try { const qRoom = new URLSearchParams(location.search).get('room'); if (qRoom) roomCode = qRoom.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10) || '6c'; } catch (_) {}
 
@@ -5594,6 +5595,7 @@
         panel.append(head, bodyWrap);
         document.body.appendChild(panel);
         buildLobby();
+        buildSettingsMp();
         let collapsed = false;
         head.addEventListener('click', () => { collapsed = !collapsed; bodyWrap.style.display = collapsed ? 'none' : ''; headToggle.textContent = collapsed ? '▸' : '▾'; });
         // Sohbete yazarken oyun tuşları (WASD) çalışmasın:
@@ -5651,8 +5653,9 @@
             online = true; mpReady = true;
             const players = Array.isArray(d.players) ? d.players : [];
             if (lobbyListEl) lobbyListEl.textContent = players.length ? ('🎈 Odada ' + players.length + ' kişi var: ' + players.map((pp) => pp.name).join(', ')) : 'Henüz kimse yok — linki arkadaşına gönder!';
+            if (settingsListEl) settingsListEl.textContent = players.length ? ('🎈 Odada ' + players.length + ' kişi var: ' + players.map((pp) => pp.name).join(', ')) : 'Henüz kimse yok — linki arkadaşına gönder!';
             if (d.roomStartedAt) handleSharedStart(d.roomStartedAt);
-            else if (localSharedStarted) { localSharedStarted = false; if (lobbyStartBtn) lobbyStartBtn.textContent = '🚀 HEP BİRLİKTE BAŞLA!'; if (lobbyResetBtn) lobbyResetBtn.style.display = 'none'; }
+            else if (localSharedStarted) { localSharedStarted = false; if (lobbyStartBtn) lobbyStartBtn.textContent = '🚀 HEP BİRLİKTE BAŞLA!'; if (settingsStartBtn) settingsStartBtn.textContent = '🚀 HEP BİRLİKTE BAŞLA!'; if (lobbyResetBtn) lobbyResetBtn.style.display = 'none'; }
             headTitle.textContent = '👥 Çok oyunculu • ' + players.length + ' oyuncu';
             const seen = new Set();
             for (const p of players) {
@@ -5731,6 +5734,7 @@
         function handleSharedStart(ts) {
           if (lobbyResetBtn) lobbyResetBtn.style.display = '';
           if (lobbyStartBtn) lobbyStartBtn.textContent = '✅ Oyun başladı! İyi eğlenceler 🎉';
+          if (settingsStartBtn) settingsStartBtn.textContent = '✅ Oyun başladı! İyi eğlenceler 🎉';
           if (localSharedStarted) return;
           const menuEl = document.getElementById('menu-screen');
           let menuVisible = false;
@@ -5757,13 +5761,8 @@
           const roomB = el('button', 'padding:8px 12px;border-radius:10px;border:none;background:#7c3aed;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer', '🎲 Yeni Oda Kur');
           roomB.type = 'button';
           roomB.addEventListener('click', () => {
-            roomCode = Math.random().toString(36).slice(2, 6) + Math.random().toString(36).slice(2, 4);
-            try { history.replaceState(null, '', location.pathname + '?room=' + roomCode); } catch (_) {}
-            if (lobbyLinkInput) lobbyLinkInput.value = inviteLink();
-            avatars.forEach((a) => { try { if (typeof schoolGroup !== 'undefined' && schoolGroup) schoolGroup.remove(a.obj); } catch (_) {} });
-            avatars.clear(); knownNames.clear(); lastMid = 0;
+            switchRoom(Math.random().toString(36).slice(2, 6) + Math.random().toString(36).slice(2, 4));
             addLine('🎲 Yeni oda kurdun! Linki arkadaşlarına gönder.', 'color:#7dd3fc;font-style:italic');
-            tick();
           });
           row1.append(lobbyLinkInput, copyB, roomB);
           lobbyListEl = el('div', 'font-size:12.5px;font-weight:800;color:#075985;margin-bottom:10px', 'Odada kimler var bakılıyor…');
@@ -5777,6 +5776,57 @@
           row2.append(lobbyStartBtn, lobbyResetBtn);
           const note = el('div', 'font-size:11.5px;color:#0369a1;margin-top:8px;font-weight:700', 'Arkadaşların linke girince lobide isimleri görünür. "Hep Birlikte Başla"ya basınca oyun herkes için aynı anda başlar!');
           box.append(title, row1, lobbyListEl, row2, note);
+          card.appendChild(box);
+        }
+        function switchRoom(code) {
+          const clean = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10);
+          if (!clean) return false;
+          roomCode = clean;
+          try { history.replaceState(null, '', location.pathname + '?room=' + roomCode); } catch (_) {}
+          if (lobbyLinkInput) lobbyLinkInput.value = inviteLink();
+          if (settingsLinkInput) settingsLinkInput.value = inviteLink();
+          avatars.forEach((a) => { try { if (typeof schoolGroup !== 'undefined' && schoolGroup) schoolGroup.remove(a.obj); } catch (_) {} });
+          avatars.clear(); knownNames.clear(); lastMid = 0; localSharedStarted = false; firstSync = true;
+          addLine('🚪 <b>' + escapeHtml(roomCode) + '</b> odasına girdin!', 'color:#7dd3fc;font-style:italic');
+          tick();
+          return true;
+        }
+        function buildSettingsMp() {
+          const modal = document.getElementById('audio-modal');
+          if (!modal || document.getElementById('mp-settings')) return;
+          const card = modal.querySelector(':scope > div') || modal;
+          const box = el('div', 'margin-top:14px;border-top:2px dashed #38bdf8;padding-top:12px;text-align:left');
+          box.id = 'mp-settings';
+          const title = el('div', 'font-weight:900;font-size:14px;color:#075985;margin-bottom:8px', '👥 Çok Oyunculu (Arkadaşlarınla Oyna)');
+          const rowLink = el('div', 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px');
+          settingsLinkInput = el('input', 'flex:1;min-width:160px;padding:8px 10px;border-radius:10px;border:2px solid #bae6fd;font-size:12px;font-weight:700;color:#0c4a6e;background:#fff');
+          settingsLinkInput.type = 'text'; settingsLinkInput.readOnly = true; settingsLinkInput.value = inviteLink();
+          const copyB = el('button', 'padding:8px 12px;border-radius:10px;border:none;background:#0284c7;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer', '📋 Linki Kopyala');
+          copyB.type = 'button'; copyB.addEventListener('click', copyInviteLink);
+          rowLink.append(settingsLinkInput, copyB);
+          const rowRoom = el('div', 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px');
+          const roomInput = el('input', 'flex:1;min-width:140px;padding:8px 10px;border-radius:10px;border:2px solid #ddd6fe;font-size:12.5px;font-weight:800;color:#4c1d95;background:#fff;text-transform:lowercase');
+          roomInput.type = 'text'; roomInput.placeholder = 'Oda kodu yaz (örn: a1b2)'; roomInput.maxLength = 10;
+          roomInput.addEventListener('keydown', (e) => e.stopPropagation(), true);
+          roomInput.addEventListener('keyup', (e) => e.stopPropagation(), true);
+          const joinB = el('button', 'padding:8px 12px;border-radius:10px;border:none;background:#7c3aed;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer', '🚪 Odaya Gir');
+          joinB.type = 'button';
+          joinB.addEventListener('click', () => {
+            if (switchRoom(roomInput.value)) { try { if (typeof showToast === 'function') showToast('🚪 ' + roomCode + ' odasına girdin!', 'success'); } catch (_) {} }
+            else { try { if (typeof showToast === 'function') showToast('⚠️ Önce bir oda kodu yaz knk!', 'warn'); } catch (_) {} }
+          });
+          const newRoomB = el('button', 'padding:8px 12px;border-radius:10px;border:none;background:#9333ea;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer', '🎲 Yeni Oda Kur');
+          newRoomB.type = 'button';
+          newRoomB.addEventListener('click', () => { switchRoom(Math.random().toString(36).slice(2, 6) + Math.random().toString(36).slice(2, 4)); });
+          rowRoom.append(roomInput, joinB, newRoomB);
+          settingsListEl = el('div', 'font-size:12.5px;font-weight:800;color:#075985;margin-bottom:10px', 'Odada kimler var bakılıyor…');
+          const rowStart = el('div', 'display:flex;gap:6px;flex-wrap:wrap');
+          settingsStartBtn = el('button', 'flex:1;padding:11px 14px;border-radius:12px;border:none;background:#16a34a;color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 4px 0 #14532d', '🚀 HEP BİRLİKTE BAŞLA!');
+          settingsStartBtn.type = 'button';
+          settingsStartBtn.addEventListener('click', () => { pendingHostStart = true; addLine('🚀 Başlatma sinyali gönderildi, herkesin oyunu başlıyor…', 'color:#4ade80;font-style:italic'); tick(); });
+          rowStart.append(settingsStartBtn);
+          const note = el('div', 'font-size:11.5px;color:#0369a1;margin-top:8px;font-weight:700', 'Linki arkadaşına gönder, o da aynı linke girsin. Oda kodunu buraya yazıp Odaya Gir’e basınca aynı odada buluşursunuz. Başla’ya basınca oyun herkes için başlar!');
+          box.append(title, rowLink, rowRoom, settingsListEl, rowStart, note);
           card.appendChild(box);
         }
         setInterval(tick, 450);
