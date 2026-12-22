@@ -2602,9 +2602,8 @@
     }
     function tennisServerIsPlayer(tn) {
       const total = tn.pScore + tn.kScore;
-      const deuce = tn.pScore >= 4 && tn.kScore >= 4;
-      // Kerem baslar; normalde her 2 sayida bir, uzatmada (4-4+) her sayida servis donusur
-      return deuce ? (total % 2 === 1) : (Math.floor(total / 2) % 2 === 1);
+      // Kerem baslar; her 2 sayida bir servis donusur
+      return Math.floor(total / 2) % 2 === 1;
     }
     function tennisResetRally(tn) {
       tn.bouncesOwn = 0; tn.bouncesOpp = 0; tn.crossed = false; tn.bounceIn = false; tn.dead = false;
@@ -2651,15 +2650,17 @@
         };
         showToast(msgs[reason] || 'Kerem sayı aldı!', 'warn');
       }
-      // Mac: ilk 5, en az 2 sayi fark (4-4'te uzatma)
-      if ((tn.pScore >= 5 || tn.kScore >= 5) && Math.abs(tn.pScore - tn.kScore) >= 2) {
+      // Mac: 5 sayiya ulasan direkt kazanir (uzatma yok)
+      if (tn.pScore >= 5 || tn.kScore >= 5) {
         const won = tn.pScore > tn.kScore;
         if (won) { state.hints++; state.focus = clamp(state.focus + 10, 0, 100); showToast('🏆 Tenis şampiyonu! +1 💡 İpucu!', 'good'); }
         else showToast('Güzel maçtı knk! Kerem kazandı.', 'info');
         stopTennis(false);
         return;
       }
-      if (tn.pScore === 4 && tn.kScore === 4) showToast('⏰ Uzatma! 2 sayı farkla kazanılır!', 'info');
+      if (tn.pScore === 4 && tn.kScore === 4) showToast('🔥 4-4! Son sayıyı alan kazanır!', 'info');
+      else if (tn.pScore === 4) showToast('🔥 Maç sayısı sende! Bir sayı daha!', 'info');
+      else if (tn.kScore === 4) showToast('⚠️ Kerem maç sayısında! Dikkat et!', 'info');
       tennisServeSetup(tn);
     }
 
