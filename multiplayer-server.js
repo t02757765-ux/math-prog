@@ -57,6 +57,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/api/state' && req.method === 'POST') {
     readBody(req, (b) => {
       let id = typeof b.id === 'string' && b.id ? b.id : crypto.randomUUID();
+      const isNewPlayer = !players.has(id);
       const chatText = cleanText(b.chat);
       players.set(id, {
         id,
@@ -67,7 +68,9 @@ const server = http.createServer((req, res) => {
         phase: String(b.phase || '').slice(0, 24),
         updated: now,
       });
+      if (isNewPlayer) console.log('[katildi] ' + players.get(id).name + ' — toplam oyuncu: ' + players.size);
       if (chatText) {
+        console.log('[sohbet] ' + players.get(id).name + ': ' + chatText);
         messages.push({ mid: ++midSeq, id, name: players.get(id).name, text: chatText, ts: now });
         while (messages.length > 60) messages.shift();
       }
