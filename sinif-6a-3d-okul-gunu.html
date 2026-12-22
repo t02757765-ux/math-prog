@@ -2299,6 +2299,7 @@
       else startLesson(0);
     }
     function advanceAfterLesson() {
+      state.lessonPaused = false; // sinav sirasinda true yapilan bayrak teneffuste sayaci durdurmasin!
       const slots = WEEK_PROGRAM[state.dayIdx || 0].slots;
       const next = (state.slotIdx || 0) + 1;
       if (next >= slots.length) { startGoToCeremony(); return; }
@@ -2434,6 +2435,7 @@
       showLevelGroup('school');
       resetCameraFov();
       state.phase = 'BREAK';
+      state.lessonPaused = false; // 40sn sayaci her kosulda islesin
       state.inOtherRoom = null;
       if (!preservePos) {
         state.timeLeft = BREAK_DURATION;
@@ -2629,6 +2631,7 @@
         setModalVisible('exam-modal', false);
         state.exam = null;
         showToast(`🎓 ${subj.name} yazılı notun: ${state.grades[state.lessonIdx]}!`, 'good');
+        state.lessonPaused = false;
 
         advanceAfterLesson();
         return;
@@ -3411,6 +3414,7 @@
       stopTennis(true); stopIstiklalMarsi(); hideAllActionModals();
       showLevelGroup('yard'); resetCameraFov();
       state.phase = 'LONG_BREAK';
+      state.lessonPaused = false;
       state.basket.active = false; state.football.active = false;
       if (!preserveTime) { state.timeLeft = LONG_BREAK_DURATION; state.breakWarned = false; playStairStep(true); }
       state.player.x = 0; state.player.z = 6.5; state.camera.yaw = 0; state.camera.pitch = 0;
@@ -5086,7 +5090,7 @@
         if (state.phase === 'TO_CLASS') updateReturnToClassroom(dt, sec);
 
         // Break & Cafeteria & Long Break timers
-        if (state.phase === 'BREAK' && !state.lessonPaused) {
+        if (state.phase === 'BREAK') { // teneffus sayaci: modal/bayrak ne olursa olsun 40sn isler, bitince zil calar
           state.timeLeft -= dt;
           if (!state.boardInviteDone && state.timeLeft <= BREAK_DURATION - 9) {
             state.boardInviteDone = true;
@@ -5108,7 +5112,7 @@
           if (!state.breakWarned && state.timeLeft <= 5) { state.breakWarned = true; showToast('⏱️ Son 5 saniye! Zil çalınca herkes 6-C sınıfına geçecek!', 'warn'); }
           if (state.timeLeft <= 0) startReturnToClassroom(true);
           if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
-        } else if ((state.phase === 'TENNIS' || state.phase === 'BASKETBALL' || state.phase === 'FOOTBALL') && !state.lessonPaused) {
+        } else if (state.phase === 'TENNIS' || state.phase === 'BASKETBALL' || state.phase === 'FOOTBALL') { // oyunlar da 40sn'ye dahil
           // Oyunlar da teneffus suresine dahildir: zil calinca herkes sinifa gecer
           state.timeLeft -= dt;
           if (!state.breakWarned && state.timeLeft <= 5) { state.breakWarned = true; showToast('⏱️ Son 5 saniye! Zil çalınca herkes 6-C sınıfına geçecek!', 'warn'); }
