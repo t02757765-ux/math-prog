@@ -806,7 +806,7 @@
           { q: 'Bir üçgenin iki açısı 50° ve 60° ise üçüncü açı?', opts: ['60°', '70°', '80°', '90°'], ans: 1 },
           { q: '1/2 + 1/4 işleminin sonucu?', opts: ['2/6', '3/4', '2/4', '1'], ans: 1 }
         ],
-        tips: ['İşlem önceliğinde hep parantez içiyle başla!', 'Üçgenin iç açıları daima 180 derece eder.']
+        tips: ['İşlem önceliğinde hep parantez içiyle başla!', 'Üçgenin iç açıları daima 180 derece eder.', 'Kesirlerde paydaları eşitlemek işin yarısıdır!', 'Önce soruyu oku, sonra işlemi yap, aceleye gerek yok!']
       },
       {
         name: 'Türkçe', teacher: 'Elif Hoca', color: '#db2777', shirt: 0xec4899, hair: 0x4a2f1e,
@@ -823,7 +823,7 @@
           { q: '"Yanıt" kelimesinin eş anlamlısı?', opts: ['Soru', 'Cevap', 'Defter', 'Kalem'], ans: 1 },
           { q: 'Özel adlara gelen çekim ekleri neyle ayrılır?', opts: ['Virgül', 'Kesme işareti', 'Nokta', 'Tire'], ans: 1 }
         ],
-        tips: ['Özel adların ilk harfini asla küçük yazma!', 'Sıfatlar ismin önüne gelir ve onu niteler.']
+        tips: ['Özel adların ilk harfini asla küçük yazma!', 'Sıfatlar ismin önüne gelir ve onu niteler.', 'Cümledeki fiili bulursan cümlenin iskeletini çözmüş olursun!', 'Kitap okumak kelime dağarcığını büyütür, her gün biraz oku!']
       },
       {
         name: 'Fen Bilimleri', teacher: 'Selim Hoca', color: '#059669', shirt: 0x10b981, hair: 0x1e293b,
@@ -840,7 +840,7 @@
           { q: 'Dünya’ya en yakın yıldız hangisidir?', opts: ['Ay', 'Güneş', 'Mars', 'Venüs'], ans: 1 },
           { q: 'Aşağıdakilerden hangisi yenilenebilir enerji?', opts: ['Kömür', 'Petrol', 'Rüzgâr', 'Doğalgaz'], ans: 2 }
         ],
-        tips: ['Güneş bir gezegen değil, yıldızdır!', 'Kuvvet dinamometre ile ölçülür, birimi Newton!']
+        tips: ['Güneş bir gezegen değil, yıldızdır!', 'Kuvvet dinamometre ile ölçülür, birimi Newton!', 'Güneş tutulması her ay olmaz, sakın şaşırma!', 'Deney yaparken gözlemlerini not almayı unutma!']
       },
       {
         name: 'Sosyal Bilgiler', teacher: 'Zeynep Hoca', color: '#d97706', shirt: 0xf59e0b, hair: 0x3b2314,
@@ -857,7 +857,7 @@
           { q: 'Kuzeyin tam zıt yönü nedir?', opts: ['Doğu', 'Güney', 'Batı', 'Kuzeydoğu'], ans: 1 },
           { q: 'Cumhuriyetimizin kurucusu kimdir?', opts: ['Fatih', 'Atatürk', 'İnönü', 'Barbaros'], ans: 1 }
         ],
-        tips: ['Güneş doğudan doğar, batıdan batar.', 'Başkentimiz Ankara, kalbimiz Cumhuriyet!']
+        tips: ['Güneş doğudan doğar, batıdan batar.', 'Başkentimiz Ankara, kalbimiz Cumhuriyet!', 'Haritaya bakarken önce yönleri kontrol et!', 'Cumhuriyet Bayramı 29 Ekim tarihinde kutlanır!']
       },
       {
         name: 'İngilizce', teacher: 'Ayşe Hoca', color: '#7c3aed', shirt: 0x8b5cf6, hair: 0x261a14,
@@ -874,22 +874,22 @@
           { q: '"Green" hangi renktir?', opts: ['Mavi', 'Kırmızı', 'Yeşil', 'Sarı'], ans: 2 },
           { q: 'Okul kelimesinin İngilizcesi?', opts: ['School', 'Pencil', 'Window', 'Chair'], ans: 0 }
         ],
-        tips: ['School = okul, Teacher = öğretmen, Student = öğrenci!', 'Renkleri tekrar etmeyi unutma!']
+        tips: ['School = okul, Teacher = öğretmen, Student = öğrenci!', 'Renkleri tekrar etmeyi unutma!', 'How are you sorusuna I am fine diye cevap verilir!', 'Her gün 5 yeni İngilizce kelime öğrenmeye çalış!']
       }
     ];
 
     const FRIENDS = [
-      { id: 'kerem',  name: 'Kerem',  shirt: 0xef4444, hair: 0x2b1d14, desk: [-2.4,  2.2], voice: { pitch: 1.06, rate: 1.06, synthBase: 255 } },
-      { id: 'zeynep', name: 'Zeynep', shirt: 0xec4899, hair: 0x4a2f1e, desk: [ 2.4,  2.2], voice: { pitch: 1.30, rate: 1.05, synthBase: 345 } },
-      { id: 'ege',    name: 'Ege',    shirt: 0x10b981, hair: 0x1e293b, desk: [-2.4,  0.5], voice: { pitch: 1.00, rate: 1.04, synthBase: 235 } },
-      { id: 'ela',    name: 'Ela',    shirt: 0xa855f7, hair: 0x3b2314, desk: [ 2.4,  0.5], voice: { pitch: 1.36, rate: 1.07, synthBase: 375 } },
-      { id: 'mert',   name: 'Mert',   shirt: 0xf59e0b, hair: 0x261a14, desk: [-2.4, -1.2], voice: { pitch: 0.96, rate: 1.03, synthBase: 220 } },
-      { id: 'defne',  name: 'Defne',  shirt: 0x06b6d4, hair: 0x4a2f1e, desk: [ 2.4, -1.2], voice: { pitch: 1.26, rate: 1.04, synthBase: 325 } },
-      { id: 'emir',   name: 'Emir',   shirt: 0x6366f1, hair: 0x1e293b, desk: [-4.1,  2.2], voice: { pitch: 1.02, rate: 1.05, synthBase: 245 } },
-      { id: 'nehir',  name: 'Nehir',  shirt: 0xf43f5e, hair: 0x2c221b, desk: [-4.1,  0.5], voice: { pitch: 1.34, rate: 1.06, synthBase: 360 } },
-      { id: 'can',    name: 'Can',    shirt: 0x14b8a6, hair: 0x2b1d14, desk: null,         voice: { pitch: 1.08, rate: 1.08, synthBase: 265 } },
-      { id: 'bora',   name: 'Bora',   shirt: 0x64748b, hair: 0x111827, desk: null,         voice: { pitch: 0.94, rate: 1.02, synthBase: 210 } },
-      { id: 'ceren',  name: 'Ceren',  shirt: 0xfb7185, hair: 0x3b2314, desk: null,         voice: { pitch: 1.38, rate: 1.08, synthBase: 385 } }
+      { id: 'kerem',  name: 'Kerem',  shirt: 0xef4444, hair: 0x2b1d14, desk: [-2.4,  2.2], voice: { pitch: 1.06, rate: 1.06, synthBase: 255 }, intro: '{player}! Geldin mi knk? Teneffüste tenis maçım var, izleyeceksin değil mi?', greet: ['Naber {player}! İyiyim ya, maç günü gibi enerjiyim!', 'Selam knk! Bende durumlar süper, sen nasılsın?'], examSelf: ['Valla ben notlarımı yazdıysam 90 üstü alırım, kendime güveniyorum!', 'Çalıştım knk, bence sınavdan 85 üstü alırım!'], examPlayer: ['Sen de notlarını yazdıysan 90 üstü alırsın bence, güveniyorum sana!', 'Çalışan alır knk, sen de iyi bir not alırsın!'], play: ['Tenis mi? Hemen gel, seni 5-0 yenmeye hazırım!', 'Maç mı? Ben varım, raketimi kaptım bile!'], food: ['Köfte gününe bayılıyorum knk, iki tabak gömerim!'], idle: ['Bugün koridorda rekor kıracağız, izle beni!', 'Sence bugün hava nasıl olacak, bahçede maç yapılır mı?', 'Geçen maçta son sayıyı nasıl aldığımı gördün mü? Efsaneydi!'] },
+      { id: 'zeynep', name: 'Zeynep', shirt: 0xec4899, hair: 0x4a2f1e, desk: [ 2.4,  2.2], voice: { pitch: 1.30, rate: 1.05, synthBase: 345 }, intro: '{player}, hoş geldin! Defterini düzenledin mi bugün?', greet: ['Merhaba {player}! Ben iyiyim, kitap okuyordum biraz.', 'Selam! Çok iyiyim, sen nasılsın?'], examSelf: ['Ben her gün tekrar ettiğim için sınavdan 90 üstü alırım diye düşünüyorum.', 'Notlarım düzenli, o yüzden sınavda zorlanmam; 90 üstü alırım sanırım.'], examPlayer: ['Sen de her gün biraz tekrar edersen 90 üstü alırsın bence!', 'Notlarını düzenlersen sınavda çok rahat edersin.'], play: ['Maç yapalım, ama önce ödevler bitsin olur mu?', 'Tenis oynayabiliriz, yalnız terlemeyelim çok!'], food: ['Sütlaç benim favorim, sütlaç günü harika oluyor!'], idle: ['Bu hafta yeni bir hikaye kitabı bitirdim, çok güzeldi!', 'Defterimdeki notlar o kadar düzenli ki öğretmen bile beğendi.', 'Kütüphanede ders çalışmak bana çok iyi geliyor.'] },
+      { id: 'ege',    name: 'Ege',    shirt: 0x10b981, hair: 0x1e293b, desk: [-2.4,  0.5], voice: { pitch: 1.00, rate: 1.04, synthBase: 235 }, intro: 'Selam {player}! Sakin sakin konuşalım, ne var ne yok?', greet: ['Selam knk, iyiyim valla. Sen nasılsın?', 'Naber? Ben iyiyim, bugün rahat bir gün geçiyor.'], examSelf: ['Ben sakin sakin çalıştım, sınavdan 80 üstü alırım herhalde.', 'Son tekrarı yaptım, sınavda telaş yapmam diye düşünüyorum.'], examPlayer: ['Sen telaş yapmazsan rahat rahat 85 üstü alırsın bence!', 'Sakin sakin çalışırsan notun yüksek gelir knk.'], play: ['Kaleye geçmemi ister misin? Penaltı kurtarırım!', 'Maç yapalım, kalede ben varım!'], food: ['Çorba günleri en sevdiğim günler, içimi ısıtıyor.'], idle: ['Bugün bulutlar çok güzel görünüyordu marşta, fark ettin mi?', 'Bazen en iyi plan, hiç plan yapmamaktır knk.', 'Akşam eve gidince biraz dinleneceğim, yoruldum bugün.'] },
+      { id: 'ela',    name: 'Ela',    shirt: 0xa855f7, hair: 0x3b2314, desk: [ 2.4,  0.5], voice: { pitch: 1.36, rate: 1.07, synthBase: 375 }, intro: '{player}! Bugün resimde harika bir şey çizdim, göstereyim mi?', greet: ['Selam selam! Ben süperim, resim yapıyordum.', 'Naber {player}! Moralim çok yüksek bugün.'], examSelf: ['Ben notlarımı renkli renkli yazdıkça aklımda kalıyor, 90 üstü alırım!', 'Şarkı söyleyerek çalışırım ben, sınavda da iyi yaparım bence.'], examPlayer: ['Sen de notlarını renkli yazarsan aklında kalır, 90 üstü alırsın!', 'Şarkı gibi tekrar et, sınavda hepsi aklına gelir.'], play: ['Maçtan önce bir şarkı açalım, enerjim yükselsin!', 'Tenis oynarım ama saçım bozulmasın aman!'], food: ['Sütlaç üstü fındıklıysa bayılırım!'], idle: ['Az önce aklıma harika bir resim fikri geldi, eve gidince çizeceğim.', 'Şu şarkıyı dinledin mi? Bugün hep aklımda o var.', 'Renkli kalemlerimle defterimi süslemeyi çok seviyorum.'] },
+      { id: 'mert',   name: 'Mert',   shirt: 0xf59e0b, hair: 0x261a14, desk: [-2.4, -1.2], voice: { pitch: 0.96, rate: 1.03, synthBase: 220 }, intro: '{player}! Bak şimdi sana bir şaka yapacağım, hazır mısın?', greet: ['Naber knk! Şaka gibi iyiyim bugün!', 'Selam! Enerjim tavan, sen nasılsın?'], examSelf: ['Ben çalışırken şarkı açıyorum, sınavdan 85 üstü alırım knk!', 'Notları ezberledim ya, sınavda takır takır yaparım!'], examPlayer: ['Sen de çalıştıysan 90 üstü alırsın, şaka değil ciddi!', 'Ezberlediysen korkma, sınavda hepsini yaparsın!'], play: ['Maç mı? Seni sahada güldüre güldüre yenerim!', 'Hadi kapışalım, kaybeden sütlaç ısmarlasın!'], food: ['Köfte varsa ben ikinci tabağa geçtim bile!'], idle: ['Bugün öyle bir şaka yaptım ki hâlâ gülüyorum.', 'Teneffüste görünmez koltuk şakası yapayım mı?', 'Öğle arası yemek sırasında herkes gülsün istiyorum.'] },
+      { id: 'defne',  name: 'Defne',  shirt: 0x06b6d4, hair: 0x4a2f1e, desk: [ 2.4, -1.2], voice: { pitch: 1.26, rate: 1.04, synthBase: 325 }, intro: '{player}, selam! Bugün programımız çok net, değil mi?', greet: ['Merhaba! Ben iyiyim, her şey planlı gidiyor.', 'Selam {player}, çok iyiyim. Sen nasılsın?'], examSelf: ['Planlı çalıştığım için sınavdan 90 üstü alırım diye hesapladım.', 'Konuları sırayla bitirdim, sınavda eksik kalmaz benden.'], examPlayer: ['Plan yapıp çalışırsan sen de 90 üstü alırsın bence!', 'Konuları sıraya koyarsan sınav çok kolay geçer senin için.'], play: ['Maç takvimi hazır, bugün oynuyoruz değil mi?', 'Tenis antrenmanımı yapmadan duramam, geliyorum!'], food: ['Bugün menü dengeli görünüyor, hepsini yiyeceğim.'], idle: ['Takvimime baktım, bu hafta her şey yolunda görünüyor.', 'Sabah erken kalkmak iyi oluyor, günüm uzun geçiyor.', 'Bugün defterimi kontrol ettim, her sayfa tam.'] },
+      { id: 'emir',   name: 'Emir',   shirt: 0x6366f1, hair: 0x1e293b, desk: [-4.1,  2.2], voice: { pitch: 1.02, rate: 1.05, synthBase: 245 }, intro: '{player}. Selam. Naber?', greet: ['Selam. İyiyim.', 'İyiyim {player}. Sen nasılsın?'], examSelf: ['Çalıştım. 85 üstü alırım sanırım.', 'Notlarım tam. Sınavda zorlanmam.'], examPlayer: ['Sen de çalıştıysan yüksek alırsın.', 'Notların tamsa sorun olmaz senin için.'], play: ['Olur. Oynayalım.', 'Maç yapalım sonra.'], food: ['Köfte iyidir.'], idle: ['Bugün sessiz bir gün oldu.', 'Kitap okumak istiyorum akşam.', 'Erken yatmak en iyisi.'] },
+      { id: 'nehir',  name: 'Nehir',  shirt: 0xf43f5e, hair: 0x2c221b, desk: [-4.1,  0.5], voice: { pitch: 1.34, rate: 1.06, synthBase: 360 }, intro: '{player}! Bugün çok mutluyum, yüzümden belli oluyor mu?', greet: ['Merhaba merhaba! Ben harikayım, sen nasılsın?', 'Selamm! Bugün enerjim hiç bitmiyor!'], examSelf: ['Gülümseyerek çalıştım ben, sınavdan 90 üstü alırım!', 'Notlarımı arkadaşlarıma da anlattım, hepsi aklımda kaldı, 90 alırım!'], examPlayer: ['Gülümseyerek çalışırsan sen de 90 üstü alırsın bence!', 'Arkadaşlarına anlatırsan konular kalıcı olur, yüksek alırsın!'], play: ['Maç yapalım yapalım! Ama kaybedersem üzülmem söz!', 'Tenis zamanı! En mutlu anlarımdan biri!'], food: ['Elma günü en sevdiğim günlerden, çıtır çıtır!'], idle: ['Bugün kuşlar şarkı söylüyor gibiydi, çok güzeldi!', 'Arkadaşlarımla gülmek derslerden bile eğlenceli bazen.', 'Akşam parka gideceğim, havanın güzelliğine bak!'] },
+      { id: 'can',    name: 'Can',    shirt: 0x14b8a6, hair: 0x2b1d14, desk: null,         voice: { pitch: 1.08, rate: 1.08, synthBase: 265 }, intro: '{player}! Yeni bir macera lazım bize bugün!', greet: ['Selam knk! Ben iyiyim, sen nasılsın?', 'Naber! Enerjim yerinde.'], examSelf: ['Ben zor soruları da çözdüm, sınavdan 85 üstü alırım!', 'Gece tekrar yaptım, sınavda yaparım bence.'], examPlayer: ['Sen de gece tekrar yaparsan 90 üstü alırsın!', 'Zor sorulardan kaçma, çözersen notun yükselir.'], play: ['Bahçe maçı yapalım, koşmaya hazırım!', 'Hadi sahaya, en eğlenceli maç bizimki olacak!'], food: ['Makarna günü favorim, tabağım dolar bugün!'], idle: ['Bugün keşfetmek istediğim bir sürü şey var.', 'Kitapçıya gidip yeni defter bakacağım.', 'Akşam erken yatıp dinleneceğim herhalde.'] },
+      { id: 'bora',   name: 'Bora',   shirt: 0x64748b, hair: 0x111827, desk: null,         voice: { pitch: 0.94, rate: 1.02, synthBase: 210 }, intro: '{player}, selam. Bugün hava ders çalışmaya uygun.', greet: ['Selam. İyiyim, sen nasılsın?', 'Merhaba {player}, durumlar iyi.'], examSelf: ['Sessizce çalıştım, sınavdan 90 üstü alırım.', 'Notlarım elimde, sınavda hiç şaşırmam.'], examPlayer: ['Sen de sessizce tekrar edersen 90 üstü alırsın.', 'Notların elindeyse sınav kolay geçer.'], play: ['Maç olur, katılırım.', 'Sahada görüşürüz o zaman.'], food: ['Çorba ve pilav yeter bana.'], idle: ['Bugün kütüphanede sakin sakin çalıştım.', 'Akşam programım belli, erken yatacağım.', 'Defterimdeki sayfaları tek tek kontrol ettim.'] },
+      { id: 'ceren',  name: 'Ceren',  shirt: 0xfb7185, hair: 0x3b2314, desk: null,         voice: { pitch: 1.38, rate: 1.08, synthBase: 385 }, intro: '{player}! Bugün çok güzel bir gün değil mi sence de?', greet: ['Selamm! Ben çok iyiyim, sen nasılsın?', 'Merhaba {player}! Bugün harikayım.'], examSelf: ['Ben grup çalışmasına katıldım, sınavdan 90 üstü alırım!', 'Arkadaşlarla tekrar ettik, hepsi aklımda kaldı.'], examPlayer: ['Grup çalışması yaparsan sen de 90 üstü alırsın bence!', 'Arkadaşlarınla tekrar etmek çok işe yarıyor, dene!'], play: ['Maçta arkadaşlarımla oynamayı seviyorum, geliyorum!', 'Hadi takımlarımızı kuralım, maç başlasın!'], food: ['Sütlaç ve meyve varsa bugün çok mutluyum demektir!'], idle: ['Bugün arkadaşlarımla çok güzel vakit geçirdim.', 'Hafta sonu planı yapalım hep beraber, ne dersin?', 'Gülümsemek bulaşıcıdır bence, bugün herkese gülümsedim.'] }
     ];
 
     const PRINCIPAL_PROFILE = { pitch: 0.78, rate: 0.94, synthBase: 145 };
@@ -999,7 +999,7 @@
       bus: { timeLeft: 90, arrived: false, chatPersonId: 'driver', chatHist: {} },
       bb: { board: [], pieces: [], selected: 0, score: 0, best: 0, combo: 0, over: false, hover: null, lastCleared: new Set() },
 
-      chat: { friendId: 'kerem', teacherHist: [], friendHist: {} },
+      chat: { friendId: 'kerem', teacherHist: [], friendHist: {}, lastReplies: {} },
       boardGame: { mode: 'xox', xox: Array(9).fill(''), turn: 'X', over: false, word: '', guessed: [], wrong: 0, mathRound: 0, mathScore: 0, mathOpp: 0, mathAns: 0 },
       exam: { idx: 0, score: 0, hintUsed: false, eliminated: [] },
       stepDist: 0, lastStairY: 0, stairCooldown: 0,
@@ -3320,6 +3320,34 @@
       updateHud();
     }
 
+    // Sohbet yardimcilari: Turkce-normalize arama + ayni cevabi ust uste vermeme
+    function normChat(s) {
+      return String(s || '').toLocaleLowerCase('tr-TR')
+        .replace(/ı/g, 'i').replace(/ç/g, 'c').replace(/ş/g, 's')
+        .replace(/ğ/g, 'g').replace(/ö/g, 'o').replace(/ü/g, 'u')
+        .replace(/[?!.,;:]/g, ' ');
+    }
+    function pickVariant(lines, key) {
+      const arr = (Array.isArray(lines) ? lines : [lines]).filter(Boolean);
+      if (!arr.length) return '';
+      if (!state.chat.lastReplies) state.chat.lastReplies = {};
+      let pick = arr[Math.floor(Math.random() * arr.length)];
+      if (arr.length > 1 && pick === state.chat.lastReplies[key]) {
+        const alts = arr.filter((x) => x !== state.chat.lastReplies[key]);
+        pick = alts[Math.floor(Math.random() * alts.length)];
+      }
+      state.chat.lastReplies[key] = pick;
+      return pick;
+    }
+    function fillPlayer(s) {
+      return String(s || '').split('{player}').join(state.playerName || 'Deniz');
+    }
+    const CHAT_POOLS = {
+      thanks: ['Rica ederim knk, ne demek!', 'Lafı mı olur, her zaman buradayım!', 'Ne demek, arkadaşlık bunu gerektirir!'],
+      bye: ['Görüşürüz knk, kendine iyi bak!', 'Hoşça kal! Teneffüste yine konuşuruz.', 'İyi günler! Yine gel sohbete.'],
+      examGeneral: ['Bence konuları tekrar eden rahat eder knk.', 'Hocalar genelde önemli yerlerden sorar, son konulara dikkat!', 'Sınav günü sakin olmak en iyisi bence.']
+    };
+
     function openBusChat(personId = null) {
       hideAllActionModals();
       if (personId) state.bus.chatPersonId = personId;
@@ -3344,32 +3372,62 @@
       const hist = state.bus.chatHist[p.id] || (state.bus.chatHist[p.id] = []);
       hist.push({ who: state.playerName, msg, me: true });
       appendChat('bc-log', state.playerName, msg, true);
-      const low = msg.toLowerCase();
-      let reply = 'Valla gün çok güzel geçti! Birazdan eve varıyoruz.';
+      const low = normChat(msg);
+      const has = (...ws) => ws.some((w) => low.includes(w));
+      const key = 'bus-' + p.id;
+      const kid = FRIENDS.find((x) => x.id === p.id);
+      let reply;
       if (p.id === 'driver') {
-        if (low.includes('dk') || low.includes('dakika') || low.includes('ne zaman') || low.includes('kaldı')) {
-          reply = state.bus.arrived ? 'Geldik bile! Çantanı unutma bakalım.' : `Trafik açık, yaklaşık ${Math.max(5, Math.ceil(state.bus.timeLeft))} saniyeye mahalledeyiz!`;
-        } else if (low.includes('müzik') || low.includes('şarkı') || low.includes('radyo')) {
-          reply = 'Hemen nostaljik radyo açayım, keyfiniz yerine gelsin!';
-        } else if (low.includes('block') || low.includes('oyun')) {
-          reply = 'Kemerin takılıyken oyna, başın dönmesin evladım!';
+        const secs = Math.max(5, Math.ceil(state.bus.timeLeft));
+        if (has('dk', 'dakika', 'ne zaman', 'kaldi', 'variriz')) {
+          reply = state.bus.arrived
+            ? pickVariant(['Geldik bile! Çantanı unutma bakalım.', 'Durakta indik sayılır, eşyalarını topla evladım!'], key + '-time')
+            : pickVariant([`Trafik açık, yaklaşık ${secs} saniyeye mahalledeyiz!`, `Az kaldı evladım, ${secs} saniye kadar sürer!`, `Yaklaştık, ${secs} saniyeye evdesin!`], key + '-time');
+        } else if (has('müzik', 'muzik', 'sarki', 'radyo')) {
+          reply = pickVariant(['Hemen nostaljik radyo açayım, keyfiniz yerine gelsin!', 'Radyoyu açıyorum, bakalım ne çalacak!', 'Şarkı servisinize çok yakışır, açtım bile!'], key + '-music');
+        } else if (has('block', 'oyun')) {
+          reply = pickVariant(['Kemerin takılıyken oyna, başın dönmesin evladım!', 'Oyun güzel de durağı kaçırma gençler!', 'Telefonla oyna ama etrafı da izle bakayım.'], key + '-game');
         } else {
-          reply = 'Aferin gençler, okul çıkışı böyle neşeli olun hep!';
+          reply = pickVariant(['Aferin gençler, okul çıkışı böyle neşeli olun hep!', 'Kemerler takılı, muhabbetiniz bol olsun gençler!', 'Yol güzel geçiyor bugün, sevindim size.'], key + '-idle');
         }
       } else if (p.id === 'hostess') {
-        if (low.includes('dk') || low.includes('kaldı')) reply = state.bus.arrived ? 'İnebilirsin canım, iyi akşamlar!' : 'Az kaldı tatlım, biraz daha sabır!';
-        else if (low.includes('block') || low.includes('oyun')) reply = 'Oyuna dalıp durağı kaçırma sakın, ben seslenirim!';
-        else if (low.includes('okul') || low.includes('tören')) reply = 'Törende çok düzenli durdunuz, hepinize bravo!';
-        else reply = 'Su içmek veya dinlenmek istersen haber ver canım.';
-      } else {
-        if (low.includes('block') || low.includes('rekor') || low.includes('oyun')) {
-          reply = `Oha şu an ${state.bb.score} puanda mısın? Benim rekorum ${Math.max(320, state.bb.best + 20)}!`;
-        } else if (low.includes('müzik') || low.includes('şarkı')) {
-          reply = 'Mustafa Abi süper şarkı seçiyor, sesini biraz açsın!';
-        } else if (low.includes('okul') || low.includes('tören') || low.includes('marş')) {
-          reply = 'İstiklal Marşı’nda tüylerim diken diken oldu knk, efsane gündü!';
+        if (has('dk', 'kaldi', 'ne zaman')) {
+          reply = state.bus.arrived
+            ? pickVariant(['İnebilirsin canım, iyi akşamlar!', 'Geldik canım, çantanı almayı unutma!'], key + '-time')
+            : pickVariant(['Az kaldı tatlım, biraz daha sabır!', 'Birazdan mahalledesiniz canım, az sabredin!', 'Yaklaştık, çok az kaldı!'], key + '-time');
+        } else if (has('block', 'oyun')) {
+          reply = pickVariant(['Oyuna dalıp durağı kaçırma sakın, ben seslenirim!', 'Oyna tabii canım, durakta ben haber veririm.', 'Oyun güzel ama kemerin takılı kalsın olur mu?'], key + '-game');
+        } else if (has('okul', 'tören', 'toren')) {
+          reply = pickVariant(['Törende çok düzenli durdunuz, hepinize bravo!', 'Okulda bugün çok güzel bir gün geçirmişsiniz, aferin size!', 'Tören sırası harikaydı, öğretmeniniz de beğenmiştir.'], key + '-school');
         } else {
-          reply = 'Yarın okulda yine tenis ve basketbol kapışalım knk!';
+          reply = pickVariant(['Su içmek veya dinlenmek istersen haber ver canım.', 'Bir şeye ihtiyacın olursa buradayım canım.', 'İyi yolculuklar, rahatına bak tatlım.'], key + '-idle');
+        }
+      } else {
+        if (has('block', 'rekor', 'oyun')) {
+          const rec = Math.max(320, state.bb.best + 20);
+          const sc = state.bb.score;
+          const perKid = {
+            kerem: [`Oha şu an ${sc} puan mı? Benim rekorum ${rec}, kapışalım knk!`, `Benim rekorum ${rec} knk, sen ${sc} puandasın; geçemezsin bence!`],
+            zeynep: [`Ben sakin sakin oynuyorum, senin skorun ${sc} olmuş, güzel gidiyorsun!`, `${sc} puan iyi knk, benim rekorum ${rec}; devam et!`],
+            ege: [`Benim rekoruma ulaşmak zor knk, sen şu an ${sc} puandasın.`, `Skorun ${sc} mi? Rekorum ${rec}, bakalım geçebilecek misin!`],
+            ela: [`Benim rekorum 420! Sen şu an ${sc} puandasın, geçebilecek misin?`, `420 rekorumu kırmak zor knk, skorun ${sc} şimdiden söyleyeyim!`]
+          };
+          reply = pickVariant(perKid[p.id] || (kid ? kid.play : null) || ['Oyun oynuyorum knk, skorlar uçuşuyor!'], key + '-block');
+        } else if (has('müzik', 'muzik', 'sarki')) {
+          reply = pickVariant(['Mustafa Abi süper şarkı seçiyor, sesi biraz açsın!', 'Radyodaki şarkı çok güzel değil mi knk?', 'Şu şarkıyı duydun mu? Serviste harika gidiyor!'], key + '-music');
+        } else if (has('okul', 'tören', 'toren', 'marş', 'mars')) {
+          const perKid = {
+            kerem: ['Marşta bayrağa bakarken tüylerim diken diken oldu knk, efsane gündü!', 'Tören çok güzeldi, bugün unutulmaz knk!'],
+            zeynep: ['Törende çok güzel durduk değil mi? Ben çok beğendim.', 'Marşımızı söylerken gurur duydum, çok güzeldi.'],
+            ege: ['İstiklal Marşı töreni efsaneydi bugün, hâlâ aklımda!', 'Bayrak töreni çok etkileyiciydi, unutamam.'],
+            ela: ['Marşta sesimiz çok güzel yankılandı, bayıldım!', 'Tören günü en sevdiğim anlardan biriydi.']
+          };
+          reply = pickVariant(perKid[p.id] || ['Tören bugün efsaneydi knk!'], key + '-school');
+        } else if (has('sinav', 'yazili', 'kac alir', 'ne alir')) {
+          const aboutPlayer = has('kac alirim', 'ne alirim', 'alir miyim', 'benim notum');
+          reply = fillPlayer(pickVariant(aboutPlayer ? (kid && kid.examPlayer) : (kid && kid.examSelf), key + '-exam')) || pickVariant(CHAT_POOLS.examGeneral, key + '-exam');
+        } else {
+          reply = fillPlayer(pickVariant(kid ? kid.idle : null, key + '-idle')) || pickVariant(CHAT_POOLS.examGeneral, key + '-idle');
         }
       }
       hist.push({ who: p.name, msg: reply, me: false });
@@ -3397,15 +3455,33 @@
     function handleTeacherSend(msg) {
       const s = SUBJECTS[state.lessonIdx];
       appendChat('tc-log', state.playerName, msg, true);
-      const low = msg.toLowerCase();
-      let reply = s.tips[Math.floor(Math.random() * s.tips.length)];
-      if (low.includes('revir') || low.includes('burkul') || low.includes('bileğ') || low.includes('hasta') || low.includes('izin')) {
-        reply = `Tabii ${state.playerName}, hemen üst kattaki revire çıkabilirsin!`;
+      const low = normChat(msg);
+      const has = (...ws) => ws.some((w) => low.includes(w));
+      const key = 'teacher-' + s.teacher;
+      const player = state.playerName || 'Deniz';
+      const nextTip = () => pickVariant(s.tips, key + '-tip');
+      let reply;
+      if (has('revir', 'burkul', 'bileg', 'hasta', 'izin')) {
+        reply = pickVariant([`Tabii ${player}, hemen üst kattaki revire çıkabilirsin. Geçmiş olsun!`, `Elbette ${player}, revire gitmen için izin veriyorum. Kendine dikkat et.`], key + '-revir');
         setTimeout(() => { setModalVisible('teacher-chat-panel', false); startGoToUpstairs(); }, 900);
-      } else if (low.includes('ipucu') || low.includes('yazılı') || low.includes('sınav')) {
-        reply = `Yazılı için notlarını tekrar et: ${s.tips[0]}`;
-      } else if (low.includes('özet')) {
-        reply = s.notes.join(' | ');
+      } else if (has('kac alir', 'ne alir', 'alir miyim', 'notum')) {
+        const tip = nextTip();
+        reply = pickVariant([`${player}, dersleri takip edip notlarını tekrar edersen yüksek bir not alırsın. İpucu: ${tip}`, `Çalışman güzel gidiyor ${player}, böyle devam edersen notun yüksek olur. Şunu da unutma: ${tip}`], key + '-grade');
+      } else if (has('ipucu', 'yazili', 'sinav')) {
+        reply = pickVariant(['Sınav için şunu unutma: ', 'Yazılıda dikkat etmen gereken: ', 'Sınav ipucu gelsin: ', 'Bunu bilirsen sınavda rahat edersin: '], key + '-examintro') + nextTip();
+      } else if (has('ozet')) {
+        reply = pickVariant(['Tabii, kısaca özetleyeyim: ', 'Özet şöyle: ', 'En önemli yerler şunlar: '], key + '-summary') + s.notes.join(' | ');
+      } else if (has('anlamadim', 'zorlan', 'yapamadim', 'takildim', 'bilmiyorum')) {
+        const note = pickVariant(s.notes, key + '-note');
+        reply = pickVariant([`Sorun değil ${player}, temelden gidelim: ${note}`, `Birlikte bakalım ${player}, bu maddeyi anlaman yeterli: ${note}`, `Adım adım ilerleyelim: ${note} Bunu kavraysan gerisi gelir.`], key + '-help');
+      } else if (has('merhaba', 'selam', 'gunaydin', 'nasilsiniz', 'iyi gunler')) {
+        reply = pickVariant([`Merhaba ${player}, ${s.name} dersine hoş geldin!`, `Günaydın ${player}, dinliyorum. Sorun nedir?`, `Selam ${player}, ${s.name} dersiyle ilgili sorununu bekliyorum.`], key + '-greet');
+      } else if (has('tesekkur', 'sagol')) {
+        reply = pickVariant([`Rica ederim ${player}. Çalışmaya devam!`, `Ne demek ${player}, her zaman sorabilirsin.`], key + '-thanks');
+      } else if (has('gorusuruz', 'hosca kal')) {
+        reply = pickVariant([`Görüşürüz ${player}, derslerde başarılar!`, `Hoşça kal ${player}, kendine iyi bak!`], key + '-bye');
+      } else {
+        reply = nextTip();
       }
       appendChat('tc-log', s.teacher, reply, false);
       speakLine(s.teacher, reply, s.voice, teacherObj, 'teacher', true);
@@ -3416,14 +3492,14 @@
       const f = FRIENDS.find((x) => x.id === state.chat.friendId) || FRIENDS[0];
       $('sc-title').textContent = `🗣️ ${f.name} ile Konuş`;
       const row = $('sc-friends'); row.innerHTML = '';
-      FRIENDS.slice(0, 8).forEach((fr) => {
+      FRIENDS.forEach((fr) => {
         const b = document.createElement('button'); b.type = 'button'; b.textContent = fr.name;
         b.className = `px-2.5 py-1 rounded-xl text-[11px] font-black whitespace-nowrap ${fr.id === f.id ? 'bg-violet-600 text-white' : 'bg-violet-100 text-violet-900'}`;
         b.addEventListener('click', () => openStudentChat(fr.id));
         row.appendChild(b);
       });
       $('sc-log').innerHTML = '';
-      if (!state.chat.friendHist[f.id]) state.chat.friendHist[f.id] = [{ who: f.name, msg: `Selam ${state.playerName}! Naber knk?`, me: false }];
+      if (!state.chat.friendHist[f.id]) state.chat.friendHist[f.id] = [{ who: f.name, msg: fillPlayer(f.intro || `Selam ${state.playerName}! Naber knk?`), me: false }];
       state.chat.friendHist[f.id].forEach((m) => appendChat('sc-log', m.who, m.msg, m.me));
       setModalVisible('student-chat-panel', true);
     }
@@ -3432,11 +3508,33 @@
       const hist = state.chat.friendHist[f.id] || (state.chat.friendHist[f.id] = []);
       hist.push({ who: state.playerName, msg, me: true });
       appendChat('sc-log', state.playerName, msg, true);
-      const low = msg.toLowerCase();
-      let reply = 'Harika knk! Teneffüste hem tenis hem tahta oyunu yaparız!';
-      if (low.includes('sınav') || low.includes('yazılı')) reply = 'Valla notları yazdıysan 90 üstü gelir bence!';
-      else if (low.includes('tenis') || low.includes('basket') || low.includes('maç')) reply = 'Hadi hemen kapışalım knk, hazırım!';
-      else if (low.includes('yemek')) reply = 'Bugün köfte ve sütlaç efsane görünüyor!';
+      const low = normChat(msg);
+      const has = (...ws) => ws.some((w) => low.includes(w));
+      const key = 'friend-' + f.id;
+      let reply;
+      const examTopic = has('sinav', 'yazili', 'kac alir', 'ne alir', 'notun', 'notum', 'alir miyim');
+      if (examTopic) {
+        // Kimin notu soruluyor? "sen/kaç alırsın" -> arkadas kendisi hakkinda, "ben/kaç alırım" -> senin hakkinda cevap verir
+        const aboutPlayer = has('kac alirim', 'ne alirim', 'alir miyim', 'benim notum', 'notum kac', 'benim sinavim', 'basarir miyim') || (low.includes('ben') && low.includes('kac alir'));
+        const aboutSelf = has('kac alirsin', 'ne alirsin', 'alirsin', 'sen kac', 'sen ne', 'senin notun', 'senin sinavin') || (has('sen', 'senin') && has('sinav', 'not'));
+        if (aboutPlayer) reply = fillPlayer(pickVariant(f.examPlayer, key + '-examPlayer'));
+        else if (aboutSelf) reply = fillPlayer(pickVariant(f.examSelf, key + '-examSelf'));
+        else reply = pickVariant(CHAT_POOLS.examGeneral, key + '-examGeneral');
+      } else if (has('adin ne', 'ismin ne', 'kimsin', 'adini')) {
+        reply = pickVariant([`Ben ${f.name}!`, `Benim adım ${f.name}, ${state.playerName} ile aynı sınıftayız!`], key + '-name');
+      } else if (has('selam', 'merhaba', 'naber', 'nasilsin', 'nasil gidiyor', 'gunaydin', 'iyi gunler')) {
+        reply = fillPlayer(pickVariant(f.greet, key + '-greet'));
+      } else if (has('tesekkur', 'sagol', 'eyvallah')) {
+        reply = pickVariant(CHAT_POOLS.thanks, key + '-thanks');
+      } else if (has('gorusuruz', 'hosca kal', 'bay bay', 'iyi aksamlar', 'gule gule')) {
+        reply = pickVariant(CHAT_POOLS.bye, key + '-bye');
+      } else if (has('tenis', 'basket', 'futbol', 'kapisalim', 'voleybol') || /(^|\s)mac(\s|$)/.test(low)) {
+        reply = fillPlayer(pickVariant(f.play, key + '-play'));
+      } else if (has('yemek', 'kofte', 'sutlac', 'corba', 'ayran', 'elma', 'menu', 'acim', 'aciktim', 'kantin')) {
+        reply = fillPlayer(pickVariant(f.food, key + '-food'));
+      } else {
+        reply = fillPlayer(pickVariant(f.idle, key + '-idle'));
+      }
       hist.push({ who: f.name, msg: reply, me: false });
       appendChat('sc-log', f.name, reply, false);
       speakLine(f.name, reply, f.voice, schoolFriends[f.id] || yardFriends[f.id], 'student', true);
