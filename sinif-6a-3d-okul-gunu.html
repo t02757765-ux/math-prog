@@ -2559,15 +2559,104 @@
       if (b.vy < need) b.vy = Math.min(4.6, need);
     }
 
-    // Topun targetX noktasina vardigindaki z konumu (yan duvar sektirmeleri katlanarak)
+    // Topun targetX noktasina vardigindaki z konumu (duvar sekmesi yok — disari cikabilir)
     function predictTennisZ(b, targetX) {
       if (b.vx <= 0 || targetX <= b.x) return b.z;
       const tt = (targetX - b.x) / b.vx;
-      const lo = -0.5, hi = 2.3, w = hi - lo;
-      let z = b.z + b.vz * tt;
-      z = (((z - lo) % (2 * w)) + 2 * w) % (2 * w) + lo;
-      return z > hi ? 2 * hi - z : z;
+      return clamp(b.z + b.vz * tt, -0.7, 2.5);
     }
+    // --- Masa tenisi kurallari: yukseklik siniri, sekme, file, disari, cift sekme, servis donusu ---
+    const TENNIS = { g: 5.8, floorY: 0.14, netX: 11, netTopY: 0.9, ceilY: 3.45, apexMax: 2.65, courtP: [7.4, 11], courtK: [11, 14.6], courtZ: [-0.6, 2.4] };
+
+    function capTennisVy(b) {
+      const m = Math.sqrt(2 * TENNIS.g * Math.max(0.05, TENNIS.apexMax - b.y));
+      if (b.vy > m) b.vy = m;
+    }
+    // Vurusun ilk sekmesi hedef noktaya dussun + fileyi assın + tavan siniri (hiz da ayarlanir, lob gerekirse)
+    function aimTennisShot(b, targetLandX) {
+      if (Math.abs(b.vx) < 0.1) return;
+      const dir = b.vx >= 0 ? 1 : -1;
+      const vyMax = Math.sqrt(2 * TENNIS.g * Math.max(0.05, TENNIS.apexMax - b.y));
+      const tLand = (targetLandX - b.x) / b.vx;
+      let vy = tLand > 0.05 ? (TENNIS.floorY - b.y + 2.9 * tLand * tLand) / tLand : b.vy;
+      // vx yeniden hesaplaninca file gecisi degisir; 2-3 turda vy/vx'i yerine oturt
+      for (let iter = 0; iter < 3; iter++) {
+        const ttNet = Math.abs(TENNIS.netX - b.x) / Math.max(0.1, Math.abs(b.vx));
+        const netVy = ttNet > 0.03 ? (1.02 - b.y + 2.9 * ttNet * ttNet) / ttNet : vy;
+        if (vy < netVy) vy = Math.min(netVy, vyMax);
+        const disc = vy * vy + 4 * 2.9 * Math.max(0, b.y - TENNIS.floorY);
+        const tHit = (vy + Math.sqrt(disc)) / (2 * 2.9);
+        if (tHit <= 0.05) break;
+        const newVx = dir * Math.abs((targetLandX - b.x) / tHit);
+        if (Math.abs(newVx - b.vx) < 0.01) { b.vx = newVx; break; }
+        b.vx = newVx;
+      }
+      if (vy > vyMax) vy = vyMax;
+      b.vy = vy;
+    }
+    function tennisServerIsPlayer(tn) {
+      const total = tn.pScore + tn.kScore;
+      const deuce = tn.pScore >= 4 && tn.kScore >= 4;
+      // Kerem baslar; normalde her 2 sayida bir, uzatmada (4-4+) her sayida servis donusur
+      return deuce ? (total % 2 === 1) : (Math.floor(total / 2) % 2 === 1);
+    }
+    function tennisResetRally(tn) {
+      tn.bouncesOwn = 0; tn.bouncesOpp = 0; tn.crossed = false; tn.bounceIn = false; tn.dead = false;
+    }
+    function tennisServeSetup(tn) {
+      const b = tn.ball;
+      // Masa tenisi servisi: top once servis atanin sahasina sekip sonra fileyi asip rakip sahaya duser
+      if (tennisServerIsPlayer(tn)) {
+        b.x = 8.6; b.y = 2.04; b.z = clamp(tn.playerZ, -0.4, 2.2);
+        b.vx = 2.6; b.vy = -2.35; b.vz = (Math.random() - 0.5) * 0.3;
+        tn.lastHit = 'player';
+      } else {
+        const kz = tennisKeremObj ? tennisKeremObj.position.z : 0.9;
+        b.x = 13.4; b.y = 2.04; b.z = clamp(kz, -0.4, 2.2);
+        b.vx = -2.6; b.vy = -2.35; b.vz = (Math.random() - 0.5) * 0.3;
+        tn.lastHit = 'kerem';
+      }
+      tn.rally = 0; tn.cooldown = 0; tn.react = 0; tn.swingP = 0; tn.swingK = 0; tn.keremAttempted = false;
+      tn.servePhase = true;
+      tennisResetRally(tn);
+    }
+    function awardTennisPoint(tn, winner, reason) {
+      if (tn.dead) return;
+      tn.dead = true;
+      if (winner === 'player') {
+        tn.pScore++; playCheer();
+        const msgs = {
+          in: "🎾 Sayı senin! Top Kerem'in sahasına değdi!",
+          out: '🎾 Kerem dışarı attı! Sayı senin!',
+          net: '🎾 Kerem fileye taktı! Sayı senin!',
+          doubleOwn: '🎾 Kerem topu kendi sahasında sektirdi! Sayı senin!',
+          ceiling: '🎾 Kerem topu tavana uçurdu! Sayı senin!'
+        };
+        showToast(msgs[reason] || '🎾 Sayı senin!', 'good');
+        tn.cheerQueue.push(['Harika sayı knk!', 'İşte bu! Sayı senin!', 'Kerem yetişemedi knk!'][Math.floor(Math.random() * 3)]);
+      } else {
+        tn.kScore++; playBuzzer();
+        const msgs = {
+          in: 'Kerem sayı aldı! Top senin sahana değdi.',
+          out: 'Dışarı attın! Kerem sayı aldı.',
+          net: 'Fileye taktın! Kerem sayı aldı.',
+          doubleOwn: 'Top kendi sahanda iki kez sekti! Kerem sayı aldı.',
+          ceiling: 'Top çok yükseğe gitti (tavan)! Kerem sayı aldı.'
+        };
+        showToast(msgs[reason] || 'Kerem sayı aldı!', 'warn');
+      }
+      // Mac: ilk 5, en az 2 sayi fark (4-4'te uzatma)
+      if ((tn.pScore >= 5 || tn.kScore >= 5) && Math.abs(tn.pScore - tn.kScore) >= 2) {
+        const won = tn.pScore > tn.kScore;
+        if (won) { state.hints++; state.focus = clamp(state.focus + 10, 0, 100); showToast('🏆 Tenis şampiyonu! +1 💡 İpucu!', 'good'); }
+        else showToast('Güzel maçtı knk! Kerem kazandı.', 'info');
+        stopTennis(false);
+        return;
+      }
+      if (tn.pScore === 4 && tn.kScore === 4) showToast('⏰ Uzatma! 2 sayı farkla kazanılır!', 'info');
+      tennisServeSetup(tn);
+    }
+
     function startTennis() {
       if (state.phase !== 'BREAK') return;
       hideAllActionModals();
@@ -2578,8 +2667,10 @@
         swingP: 0, swingK: 0, react: 0, keremAttempted: false,
         // Ilk servis Kerem'den sana gelir (eskiden top senden Kerem'e kaciyordu, ilk vurus sacmaligi)
         ball: { x: 13.2, y: 1.0, z: 0.9, vx: -3.9, vy: 2.3, vz: 0 },
-        lastHit: 'kerem', cooldown: 0, cheerQueue: [], cheerTimer: 0
+        lastHit: 'kerem', cooldown: 0, cheerQueue: [], cheerTimer: 0,
+        servePhase: true, crossed: false, bounceIn: false, bouncesOwn: 0, bouncesOpp: 0, dead: false
       };
+      tennisServeSetup(state.tennis); // ilk servis Kerem'den, masa tenisi kurallarina gore
       if (tennisBallMesh) tennisBallMesh.visible = true;
       if (tennisPlayerObj) { tennisPlayerObj.visible = true; tennisPlayerObj.position.set(8.2, 0, 0.9); }
       if (tennisKeremObj) tennisKeremObj.visible = true;
@@ -2623,8 +2714,9 @@
         b.vx = 4.4 + Math.random() * 1.1 + boost;
         b.vy = 2.2 + Math.random() * 0.5;
         b.vz = offset * 2.9 + (Math.random() - 0.5) * 0.55;
-        ensureTennisClearsNet(b);
+        aimTennisShot(b, 12.7 + Math.random() * 1.6); // ilk sekme rakip sahada (kenar vurusu: yon yine koseye)
         tn.lastHit = 'player'; tn.cooldown = 0.22; tn.rally++; tn.swingP = 1;
+        tn.servePhase = false; tennisResetRally(tn);
         tn.react = 0.15; tn.keremAttempted = false;
         playRacket();
       }
@@ -2641,17 +2733,57 @@
 
       const b = tn.ball;
       const prevX = b.x;
-      b.vy -= 5.8 * dt;
+      b.vy -= TENNIS.g * dt;
       b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
-      if (b.y < 0.14) { b.y = 0.14; b.vy = Math.abs(b.vy) * 0.72; }
-      if (b.z < -0.5) { b.z = -0.5; b.vz = Math.abs(b.vz); }
-      if (b.z > 2.3) { b.z = 2.3; b.vz = -Math.abs(b.vz); }
 
-      // File: dusuk giden top fileye takilir
-      if (((prevX < 11 && b.x >= 11) || (prevX > 11 && b.x <= 11)) && b.y < 0.95) {
-        b.x = prevX < 11 ? 10.94 : 11.06;
-        b.vx = -b.vx * 0.32; b.vz *= 0.35; if (b.vy < 0.8) b.vy = 0.8;
-        playRacket(); showToast('🥎 Top fileye takıldı!', 'warn');
+      // Yukseklik siniri: top tavana (3.45m) degerise vuran oyuncu sayiyi kaybeder
+      if (!tn.dead && b.y > TENNIS.ceilY) {
+        b.y = TENNIS.ceilY;
+        awardTennisPoint(tn, tn.lastHit === 'player' ? 'kerem' : 'player', 'ceiling');
+      }
+
+      // File gecisi: dusuk top fileye takilir (serviste "let": servis tekrarlanir, sayi yok)
+      if (!tn.dead && ((prevX < TENNIS.netX && b.x >= TENNIS.netX) || (prevX > TENNIS.netX && b.x <= TENNIS.netX))) {
+        if (b.y < TENNIS.netTopY) {
+          playRacket();
+          if (tn.servePhase && !tn.bounceIn) {
+            showToast('🥎 Let! Servis fileye değdi, tekrar atılıyor.', 'info');
+            tennisServeSetup(tn);
+          } else {
+            awardTennisPoint(tn, tn.lastHit === 'player' ? 'kerem' : 'player', 'net');
+          }
+        } else {
+          tn.crossed = true;
+        }
+      }
+
+      // Zemin sekmesi + masa tenisi sekme kurallari
+      if (!tn.dead && b.y < TENNIS.floorY) {
+        b.y = TENNIS.floorY;
+        const impact = b.vy < -0.55;
+        b.vy = Math.abs(b.vy) * 0.72;
+        if (impact) {
+          const onPlayerSide = b.x < TENNIS.netX;
+          const inZ = b.z >= TENNIS.courtZ[0] && b.z <= TENNIS.courtZ[1];
+          const inCourt = inZ && (onPlayerSide ? (b.x >= TENNIS.courtP[0]) : (b.x <= TENNIS.courtK[1]));
+          const hitterIsPlayer = tn.lastHit === 'player';
+          const ownSide = hitterIsPlayer ? onPlayerSide : !onPlayerSide;
+          if (ownSide) {
+            if (tn.crossed && !tn.bounceIn) {
+              awardTennisPoint(tn, hitterIsPlayer ? 'kerem' : 'player', 'out'); // fileyi asti ama kendi sahasina dustu
+            } else {
+              tn.bouncesOwn++;
+              if (tn.bouncesOwn >= 2) awardTennisPoint(tn, hitterIsPlayer ? 'kerem' : 'player', 'doubleOwn');
+            }
+          } else if (tn.bounceIn) {
+            awardTennisPoint(tn, tn.lastHit, 'in'); // rakip sahada ikinci sekme: vuran sayiyi alir
+          } else if (inCourt) {
+            tn.bounceIn = true; tn.bouncesOpp = 1;
+            if (tn.servePhase) tn.servePhase = false;
+          } else {
+            awardTennisPoint(tn, hitterIsPlayer ? 'kerem' : 'player', 'out'); // rakip tarafta saha disi sekme
+          }
+        }
       }
 
       // Sen: mavi karakterin playerZ ile birlikte hareket eder (eskiden sahnede yoktun!)
@@ -2693,30 +2825,20 @@
             const tt = Math.max(0.5, (b.x - 8.4) / Math.abs(b.vx));
             b.vz = clamp((corner - b.z) / tt, -2.4, 2.4);
             b.vy = 2.25 + Math.random() * 0.5;
-            ensureTennisClearsNet(b);
+            if (Math.random() < 0.72) aimTennisShot(b, 7.6 + Math.random() * 1.5);
+            else { ensureTennisClearsNet(b); capTennisVy(b); }
             tn.lastHit = 'kerem'; tn.rally++; playRacket();
+            tn.servePhase = false; tennisResetRally(tn);
           }
         }
       }
 
-      // Scoring (servis her sayida yon degistirir)
-      if (b.x < 7.0 || b.x > 15.05) {
-        if (b.x > 15.05) { tn.pScore++; playCheer(); showToast('🎾 Sayı senin! Alkış!', 'good'); tn.cheerQueue.push('Harika sayı knk!'); }
-        else { tn.kScore++; playBuzzer(); showToast('Kerem sayı aldı!', 'warn'); }
-        if (tn.pScore >= 5 || tn.kScore >= 5) {
-          const won = tn.pScore >= 5;
-          if (won) { state.hints++; state.focus = clamp(state.focus + 10, 0, 100); showToast('🏆 Tenis şampiyonu! +1 💡 İpucu!', 'good'); }
-          else showToast('Güzel maçtı knk! Kerem kazandı.', 'info');
-          stopTennis(false); return;
-        }
-        tn.rally = 0; tn.cooldown = 0; tn.react = 0; tn.swingP = 0; tn.swingK = 0; tn.keremAttempted = false;
-        tn.serveDir = -(tn.serveDir || -1);
-        if (tn.serveDir > 0) {
-          b.x = 8.6; b.y = 1.0; b.z = tn.playerZ; b.vx = 3.9; b.vy = 2.3; b.vz = 0; tn.lastHit = 'player';
-        } else {
-          b.x = 13.2; b.y = 1.0; b.z = clamp(0.9 + (Math.random() - 0.5) * 0.9, -0.3, 2.1);
-          b.vx = -3.9; b.vy = 2.3; b.vz = (Math.random() - 0.5) * 0.7; tn.lastHit = 'kerem';
-        }
+      // Ucus disi: top sekmeden son cizginin otesine / yan disari giderse vuran sayiyi kaybeder
+      if (!tn.dead && tn.crossed && !tn.bounceIn) {
+        const hitterIsPlayer = tn.lastHit === 'player';
+        const flewLong = hitterIsPlayer ? (b.x > 15.3) : (b.x < 6.7);
+        const flewWide = (b.z < -1.5 || b.z > 3.3) && (hitterIsPlayer ? b.x > 12 : b.x < 10);
+        if (flewLong || flewWide) awardTennisPoint(tn, hitterIsPlayer ? 'kerem' : 'player', 'out');
       }
 
       if (tennisBallMesh) tennisBallMesh.position.set(b.x, b.y, b.z);
@@ -2733,7 +2855,7 @@
       camera.lookAt(11.0, 0.72, 0.85);
       $('sports-title').textContent = '🎾 Koridor Tenisi (Sen vs Kerem)';
       $('sports-score').textContent = `${tn.pScore} - ${tn.kScore}`;
-      $('sports-sub').textContent = 'A/D ile yerini al, Space/VUR ile vur! Topun kenarına vurursan köşeye gider.';
+      $('sports-sub').textContent = `A/D ile yerini al, Space/VUR ile vur! 🎾 Servis: ${tennisServerIsPlayer(tn) ? 'Sen' : 'Kerem'} • Top rakip sahaya sekmeli — dışarı giderse sayı rakibe!`;
       $('meter-wrap')?.classList.add('hidden');
     }
 
