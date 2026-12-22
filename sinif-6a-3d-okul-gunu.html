@@ -882,7 +882,7 @@
       },
       {
         name: 'Fen Bilimleri', from: 'Fen dersinden', teacher: 'Ayla Hoca', color: '#059669', shirt: 0x10b981, hair: 0x1e293b,
-        voice: { pitch: 0.86, rate: 0.96, synthBase: 175 },
+        voice: { pitch: 1.32, rate: 1.02, synthBase: 350 },
         notes: [
           '1) Güneş: En yakın ısı ve ışık yıldızımız',
           '2) Madde Halleri: Katı, Sıvı, Gaz',
@@ -958,7 +958,7 @@
       },
       {
         name: 'İngilizce', from: 'İngilizceden', teacher: 'Şenben Hoca', color: '#7c3aed', shirt: 0x8b5cf6, hair: 0x261a14,
-        voice: { pitch: 1.28, rate: 1.03, synthBase: 335 },
+        voice: { pitch: 1.35, rate: 1.04, synthBase: 360 },
         notes: [
           '1) Book = Kitap, Notebook = Defter',
           '2) Good morning = Günaydın',
@@ -998,17 +998,17 @@
 
     // Haftalik ders programi (okuldaki gercek program — 6-C, gun gun ilerler)
     const ACTIVITIES = {
-      iskills: { name: 'İSKILLS', teacher: 'Doğal Hoca', shirt: 0xf97316, hair: 0x2b1d14, voice: { pitch: 1.12, rate: 1.06, synthBase: 275 }, notes: ["1) Reading: 'The quick brown fox jumps over the lazy dog.'", "2) Listen & repeat: 'I can speak English clearly.'", "3) Pronunciation: th — think, thanks, three, Thursday", "4) Repeat loudly: 'She sells seashells by the seashore.'"], intro: 'Hello 6-C! Welcome to İSKILLS! Today we read, listen and practice pronunciation. Listen carefully — I will speak English all lesson!' },
+      iskills: { name: 'İSKILLS', teacher: 'Doğal Hoca', shirt: 0xf97316, hair: 0x2b1d14, voice: { pitch: 0.92, rate: 1.03, synthBase: 205 }, notes: ["1) Reading: 'The quick brown fox jumps over the lazy dog.'", "2) Listen & repeat: 'I can speak English clearly.'", "3) Pronunciation: th — think, thanks, three, Thursday", "4) Repeat loudly: 'She sells seashells by the seashore.'"], intro: 'Hello 6-C! Welcome to İSKILLS! Today we read, listen and practice pronunciation. Listen carefully — I will speak English all lesson!' },
       bilisim: { name: 'Bilişim', teacher: 'Ebru Hoca', shirt: 0x06b6d4, hair: 0x4a2f1e, voice: { pitch: 1.22, rate: 1.05, synthBase: 320 }, notes: ['1) Bilgisayar: Veri işleyen makine', '2) Donanım: Görünen parçalar', '3) Yazılım: Programlar', '4) İnternet güvenliği çok önemli'], intro: 'Bilişim Kulübü dersindeyiz! Yemekhanenin yanındaki Bilişim Odasında bilgisayarlar dünyasını keşfediyoruz.' },
       etkinlik: { name: 'S. Etkinlik', teacher: 'Murat Hoca', shirt: 0x78350f, hair: 0x3b2314, voice: { pitch: 1.18, rate: 1.00, synthBase: 285 }, notes: ['1) Kulüp çalışmaları', '2) Sosyal sorumluluk projeleri', '3) Sanat ve spor etkinlikleri', '4) Sınıfça güzel bir proje'], intro: 'Etkinlik saatindeyiz! Sınıfça harika bir proje yapacağız.' },
-      isp: { name: 'ISP', teacher: 'Veda Hoca', shirt: 0x14b8a6, hair: 0x2b1d14, voice: { pitch: 1.15, rate: 1.04, synthBase: 295 }, notes: ['1) ISP: Uluslararası program', '2) Araştırma becerileri', '3) Sunum hazırlama', '4) Takım projeleri'], intro: 'ISP dersinde birlikte araştırıp sunum hazırlayacağız!' },
+      isp: { name: 'İspanyolca', teacher: 'Veda Hoca', shirt: 0x14b8a6, hair: 0x2b1d14, voice: { pitch: 1.32, rate: 1.05, synthBase: 345 }, notes: ['1) ¡Hola! = Merhaba', '2) Gracias = Teşekkürler', '3) Colores: rojo, azul, verde, amarillo', '4) Números: uno, dos, tres, cuatro'], intro: '¡Hola, 6-C! Bienvenidos a la clase de español. Hoy aprendemos palabras nuevas.' },
       beden: { name: 'Beden Eğitimi', teacher: 'Hüseyin Hoca', shirt: 0xdc2626, hair: 0x1e293b, voice: { pitch: 0.98, rate: 1.08, synthBase: 230 }, notes: ['1) Isınma hareketleri önemli', '2) Takım oyunları', '3) Sağlıklı yaşam', '4) Fair play (adillik)'], intro: 'Hadi bakalım! Beden dersindeyiz: yağmur yağarsa -2 kattaki salona, yağmazsa bahçeye çıkıyoruz!' },
       stem: { name: 'STEM', teacher: 'Ebru Hoca', shirt: 0x0ea5e9, hair: 0x4a2f1e, voice: { pitch: 1.22, rate: 1.05, synthBase: 320 }, notes: ['1) Fen + Teknoloji + Mühendislik + Matematik', '2) Köprü tasarımı projesi', '3) Deneyerek öğrenme', '4) Problem çözme adımları'], intro: 'STEM dersinde Bilişim Odasında kendi köprümüzü tasarlıyoruz!' },
-      msh: { name: 'MSH', teacher: 'Şirin Hoca', shirt: 0xec4899, hair: 0x2b1d14, voice: { pitch: 1.26, rate: 1.03, synthBase: 325 }, notes: ['1) MSH = Matematik Sınav Hazırlık', '2) Soru bankasındaki matematik sorularını çözüyoruz', '3) Yanlış yapmaktan korkma, beraber çözeceğiz', '4) Sınav günü taktiklerini konuşuyoruz'], intro: 'MSH dersindeyiz! Bugün matematik soru bankasından sorular çözüp sınava hazırlanacağız.' },
+      msh: { name: 'MSH', teacher: 'Şirin Hoca', shirt: 0xec4899, hair: 0x2b1d14, voice: { pitch: 1.34, rate: 1.04, synthBase: 355 }, notes: ['1) MSH = Matematik Sınav Hazırlık', '2) Soru bankasındaki matematik sorularını çözüyoruz', '3) Yanlış yapmaktan korkma, beraber çözeceğiz', '4) Sınav günü taktiklerini konuşuyoruz'], intro: 'MSH dersindeyiz! Bugün matematik soru bankasından sorular çözüp sınava hazırlanacağız.' },
       muzik: { name: 'Müzik-Resim', teacher: 'Emrah Hoca', shirt: 0xa855f7, hair: 0x3b2314, voice: { pitch: 1.05, rate: 1.02, synthBase: 250 }, notes: ['1) Ritim çalışmaları', '2) Nota değerleri', '3) Renkler ve desenler', '4) Duygularımızı resmedelim'], intro: 'Müzik-Resim dersinde hem çalıp hem çizeceğiz!' },
-      almanca: { name: 'Almanca', teacher: 'Neslihan Hoca', shirt: 0xf59e0b, hair: 0x261a14, voice: { pitch: 1.20, rate: 1.00, synthBase: 300 }, notes: ['1) Guten Tag = Günaydın', '2) Danke = Teşekkürler', '3) Farben: Rot, Blau, Grün', '4) Zahlen: Eins, Zwei, Drei'], intro: 'Almanca dersine hoş geldiniz! Guten Tag!' },
+      almanca: { name: 'Almanca', teacher: 'Neslihan Hoca', shirt: 0xf59e0b, hair: 0x261a14, voice: { pitch: 1.30, rate: 1.03, synthBase: 340 }, notes: ['1) Guten Tag = Günaydın', '2) Danke = Teşekkürler', '3) Farben: Rot, Blau, Grün', '4) Zahlen: Eins, Zwei, Drei'], intro: 'Guten Tag, 6-C! Herzlich willkommen zum Deutschunterricht! Heute lernen wir Deutschland und die deutsche Sprache kennen.' },
       ob: { name: 'OB', teacher: 'Adem Hoca', shirt: 0x6366f1, hair: 0x1e293b, voice: { pitch: 1.00, rate: 1.02, synthBase: 240 }, notes: ['1) OB: Kütüphane saati — kitap okuyoruz', '2) Sessizce okuma zamanı', '3) Sevdiğin kitaptan arkadaşına bahset', '4) Okuma listene yeni kitaplar ekle'], intro: 'OB dersinde kütüphaneye gidiyoruz! Yukarıda, revirin yanındaki kütüphanede kitap okuyacağız.' },
-      fsh: { name: 'FSH', teacher: 'Ayla Hoca', shirt: 0x10b981, hair: 0x1e293b, voice: { pitch: 0.86, rate: 0.96, synthBase: 175 }, notes: ['1) FSH = Fen Sınav Hazırlık', '2) Soru bankasındaki fen sorularını çözüyoruz', '3) Deney sorularına özellikle dikkat', '4) Beraber tekrar edip sınava hazır olacağız'], intro: 'FSH dersindeyiz! Fen soru bankasından sorular çözerek sınava hazırlanıyoruz!' },
+      fsh: { name: 'FSH', teacher: 'Ayla Hoca', shirt: 0x10b981, hair: 0x1e293b, voice: { pitch: 1.32, rate: 1.02, synthBase: 350 }, notes: ['1) FSH = Fen Sınav Hazırlık', '2) Soru bankasındaki fen sorularını çözüyoruz', '3) Deney sorularına özellikle dikkat', '4) Beraber tekrar edip sınava hazır olacağız'], intro: 'FSH dersindeyiz! Fen soru bankasından sorular çözerek sınava hazırlanıyoruz!' },
       din: { name: 'Din Kültürü', teacher: 'Fatma Hoca', shirt: 0x78716c, hair: 0x3b2314, voice: { pitch: 1.24, rate: 1.00, sansBase: 310, synthBase: 310 }, notes: ['1) Sevgi ve saygı', '2) Yardımlaşma güzeldir', '3) Doğruluk ve dürüstlük', '4) Çevreye özen gösterelim'], intro: 'Din Kültürü dersinde değerlerimizi konuşuyoruz.' }
     };
     const WEEK_PROGRAM = [
@@ -1466,7 +1466,7 @@
       tc.strokeStyle = '#1e3a8a'; tc.lineWidth = 10; tc.strokeRect(6, 6, 1012, 628);
       tc.fillStyle = '#1e3a8a'; tc.font = 'bold 46px Fredoka, sans-serif'; tc.textAlign = 'center';
       tc.fillText('6-C DERS PROGRAMI', 512, 66);
-      const abbr = { 'Matematik': 'MAT', 'Türkçe': 'TÜR', 'Fen Bilimleri': 'FEN', 'Sosyal Bilgiler': 'SOS', 'İngilizce': 'İNGMC', 'Beden Eğitimi': 'BEDEN', 'Müzik-Resim': 'MÜZ-RES', 'Din Kültürü': 'DİN', 'S. Etkinlik': 'S.ETKİNLİK' };
+      const abbr = { 'Matematik': 'MAT', 'Türkçe': 'TÜR', 'Fen Bilimleri': 'FEN', 'Sosyal Bilgiler': 'SOS', 'İngilizce': 'İNGMC', 'Beden Eğitimi': 'BEDEN', 'Müzik-Resim': 'MÜZ-RES', 'Din Kültürü': 'DİN', 'S. Etkinlik': 'S.ETKİNLİK', 'İspanyolca': 'İSP' };
       WEEK_PROGRAM.forEach((d, i) => {
         const y = 132 + i * 92;
         const today = i === dayIdx;
@@ -2517,7 +2517,8 @@
       else if (loc === 'library') showToast('📚 Yukarı kat, revirin yanındaki kütüphanedeyiz — kitap okuyoruz!', 'info');
       else if (loc === 'gym') showToast('🌧️ Yağmur yağıyor! Beden -2. kattaki Spor Salonunda. WASD ile salonda yürü!', 'warn');
       playBell();
-      const voiceForLine = key === 'iskills' ? { ...act.voice, lang: 'en-US' } : act.voice;
+      const langByKey = { iskills: 'en-US', isp: 'es-ES', almanca: 'de-DE' };
+      const voiceForLine = langByKey[key] ? { ...act.voice, lang: langByKey[key] } : act.voice;
       speakLine(act.teacher, act.intro, voiceForLine, teacherFor, 'teacher', true);
       if (loc === 'yard') {
         updateTimetableBoard();
@@ -2588,7 +2589,8 @@
       updateChalkboardText(['Ders başladı! Tahtadaki notları defterine al (E).']);
       playBell();
       const introText = state.lessonIdx === 4 ? 'Hello 6-C! Welcome to English! Dear friends from 6-A and 6-B, welcome to our class!' : `Günaydın 6-C! ${subj.name} dersimiz başladı. Notları kaçırmayın!`;
-      speakLine(subj.teacher, introText, subj.voice, teacherObj, 'teacher', true);
+      const voiceForIntro = state.lessonIdx === 4 ? { ...subj.voice, lang: 'en-US' } : subj.voice;
+      speakLine(subj.teacher, introText, voiceForIntro, teacherObj, 'teacher', true);
       updateTimetableBoard();
       updateHud();
     }
