@@ -978,7 +978,8 @@
       water: { filled: false, drinks: 0 },
 
       tennis: {
-        active: false, pScore: 0, kScore: 0, playerZ: 0.9,
+        active: false, pScore: 0, kScore: 0, playerZ: 0.9, serveDir: -1, rally: 0,
+        swingP: 0, swingK: 0, react: 0, keremAttempted: false,
         ball: { x: 11.0, y: 1.0, z: 0.9, vx: 0, vy: 0, vz: 0 },
         lastHit: null, cooldown: 0, cheerQueue: [], cheerTimer: 0
       },
@@ -1196,6 +1197,7 @@
     let eastStairSignMesh = null, flagClothMesh = null, ceremonyFlagMesh = null;
     let cafeteriaTrayObj = null, yardKeeperObj = null, yardBasketBall = null, yardFootball = null;
     let tennisBallMesh = null, tennisKeremObj = null, tennisRefObj = null, tennisSpecObjs = [];
+    let tennisPlayerObj = null, tennisPlayerRacket = null, tennisKeremRacket = null;
     let schoolFriends = {}, yardFriends = {}, cafFriends = {}, waterBubbles = [], treesToSway = [];
     let adminPrincipalObj = null, adminReceptionistObj = null, adminTeacherAObj = null, adminTeacherBObj = null;
     let otherRoomStudents = [];
@@ -1518,6 +1520,13 @@
 
       tennisKeremObj = makeCharacter(0xef4444, 0x2b1d14, 0.92, schoolGroup, 'Kerem');
       tennisKeremObj.position.set(14.0, 0, 0.9); tennisKeremObj.rotation.y = -Math.PI / 2; tennisKeremObj.visible = false;
+      tennisKeremRacket = makeTennisRacket(tennisKeremObj);
+
+      // Oyuncunun kendisi (sen): eskiden tenis sahnesinde karakter yoktu, sadece playerZ vardi!
+      tennisPlayerObj = makeCharacter(0x2563eb, 0x2c221b, 0.95, schoolGroup, 'Sen');
+      tennisPlayerObj.position.set(8.2, 0, 0.9); tennisPlayerObj.rotation.y = Math.PI / 2; tennisPlayerObj.visible = false;
+      if (tennisPlayerObj.userData.ring) tennisPlayerObj.userData.ring.material.opacity = 0.85;
+      tennisPlayerRacket = makeTennisRacket(tennisPlayerObj);
 
       tennisRefObj = makeCharacter(0x0f172a, 0x64748b, 1.02, schoolGroup, 'Nöbetçi Hoca');
       tennisRefObj.position.set(11.0, 0, -1.35); tennisRefObj.visible = false;
@@ -2460,17 +2469,52 @@
     }
 
     // ---- Corridor Mini-Tennis (Fixed Indoor Camera!) ----
+    function makeTennisRacket(parent) {
+      const g = new THREE.Group();
+      const handle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.36, 0.05), new THREE.MeshLambertMaterial({ color: 0x92400e }));
+      handle.position.y = 0.05; g.add(handle);
+      const head = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.03, 8, 20), new THREE.MeshLambertMaterial({ color: 0xf8fafc }));
+      head.position.y = 0.38; g.add(head);
+      const strings = new THREE.Mesh(new THREE.CircleGeometry(0.155, 16), new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
+      strings.position.y = 0.38; g.add(strings);
+      g.position.set(0.40, 0.98, 0.16);
+      g.rotation.z = -0.35;
+      if (parent) parent.add(g);
+      return g;
+    }
+
+    // Vurulan topun fileye takilmadan gecmesini garantile: file yuksekligine gore vy'yi ayarla
+    function ensureTennisClearsNet(b) {
+      const dist = Math.abs(11 - b.x);
+      if (dist < 0.05) return;
+      const tt = dist / Math.max(0.1, Math.abs(b.vx));
+      const need = (1.08 - b.y + 2.9 * tt * tt) / tt; // yercekimi 5.8: y = y0 + vy*t - 2.9*t^2
+      if (b.vy < need) b.vy = Math.min(4.6, need);
+    }
+
+    // Topun targetX noktasina vardigindaki z konumu (yan duvar sektirmeleri katlanarak)
+    function predictTennisZ(b, targetX) {
+      if (b.vx <= 0 || targetX <= b.x) return b.z;
+      const tt = (targetX - b.x) / b.vx;
+      const lo = -0.5, hi = 2.3, w = hi - lo;
+      let z = b.z + b.vz * tt;
+      z = (((z - lo) % (2 * w)) + 2 * w) % (2 * w) + lo;
+      return z > hi ? 2 * hi - z : z;
+    }
     function startTennis() {
       if (state.phase !== 'BREAK') return;
       hideAllActionModals();
       showLevelGroup('school');
       state.phase = 'TENNIS';
       state.tennis = {
-        active: true, pScore: 0, kScore: 0, playerZ: 0.9,
-        ball: { x: 8.6, y: 1.0, z: 0.9, vx: 3.6, vy: 2.2, vz: 0 },
-        lastHit: 'player', cooldown: 0, cheerQueue: [], cheerTimer: 0
+        active: true, pScore: 0, kScore: 0, playerZ: 0.9, serveDir: -1, rally: 0,
+        swingP: 0, swingK: 0, react: 0, keremAttempted: false,
+        // Ilk servis Kerem'den sana gelir (eskiden top senden Kerem'e kaciyordu, ilk vurus sacmaligi)
+        ball: { x: 13.2, y: 1.0, z: 0.9, vx: -3.9, vy: 2.3, vz: 0 },
+        lastHit: 'kerem', cooldown: 0, cheerQueue: [], cheerTimer: 0
       };
       if (tennisBallMesh) tennisBallMesh.visible = true;
+      if (tennisPlayerObj) { tennisPlayerObj.visible = true; tennisPlayerObj.position.set(8.2, 0, 0.9); }
       if (tennisKeremObj) tennisKeremObj.visible = true;
       if (tennisRefObj) tennisRefObj.visible = true;
       tennisSpecObjs.forEach((o) => { o.visible = true; });
@@ -2488,6 +2532,7 @@
       if (!state.tennis.active && state.phase !== 'TENNIS') return;
       state.tennis.active = false;
       if (tennisBallMesh) tennisBallMesh.visible = false;
+      if (tennisPlayerObj) tennisPlayerObj.visible = false;
       if (tennisKeremObj) tennisKeremObj.visible = false;
       if (tennisRefObj) tennisRefObj.visible = false;
       tennisSpecObjs.forEach((o) => { o.visible = false; });
@@ -2500,13 +2545,20 @@
     }
 
     function tennisHit() {
-      if (!state.tennis.active) return;
-      const b = state.tennis.ball;
-      if (b.x < 10.6 && Math.abs(b.z - state.tennis.playerZ) < 1.35) {
-        b.vx = 4.2 + Math.random() * 1.4;
-        b.vy = 2.1 + Math.random() * 0.5;
-        b.vz = (b.z - state.tennis.playerZ) * 1.2 + (Math.random() - 0.5) * 1.0;
-        state.tennis.lastHit = 'player';
+      const tn = state.tennis;
+      if (!tn.active || tn.cooldown > 0) return;
+      const b = tn.ball;
+      // Sadece Kerem'den gelen topa vurabilirsin (ayni topa space spam'i ile ust uste vurma exploit'i yok)
+      if (tn.lastHit !== 'kerem' || b.vx > 0) return;
+      if (b.x <= 9.9 && b.x >= 7.4 && b.y < 2.05 && Math.abs(b.z - tn.playerZ) <= 0.98) {
+        const offset = b.z - tn.playerZ; // kenarina vurursan top kose yapar, tam ortasindan vurursan duz gider
+        const boost = Math.min(0.9, tn.rally * 0.06);
+        b.vx = 4.4 + Math.random() * 1.1 + boost;
+        b.vy = 2.2 + Math.random() * 0.5;
+        b.vz = offset * 2.9 + (Math.random() - 0.5) * 0.55;
+        ensureTennisClearsNet(b);
+        tn.lastHit = 'player'; tn.cooldown = 0.22; tn.rally++; tn.swingP = 1;
+        tn.react = 0.15; tn.keremAttempted = false;
         playRacket();
       }
     }
@@ -2514,28 +2566,75 @@
     function updateTennis(dt) {
       const tn = state.tennis;
       if (!tn.active) return;
-      if (keys.KeyA || keys.ArrowLeft) tn.playerZ = clamp(tn.playerZ - 4.0 * dt, -0.45, 2.25);
-      if (keys.KeyD || keys.ArrowRight) tn.playerZ = clamp(tn.playerZ + 4.0 * dt, -0.45, 2.25);
+      if (tn.cooldown > 0) tn.cooldown -= dt;
+      const leftKey = keys.KeyA || keys.ArrowLeft;
+      const rightKey = keys.KeyD || keys.ArrowRight;
+      if (leftKey) tn.playerZ = clamp(tn.playerZ - 4.0 * dt, -0.45, 2.25);
+      if (rightKey) tn.playerZ = clamp(tn.playerZ + 4.0 * dt, -0.45, 2.25);
 
       const b = tn.ball;
+      const prevX = b.x;
       b.vy -= 5.8 * dt;
       b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
       if (b.y < 0.14) { b.y = 0.14; b.vy = Math.abs(b.vy) * 0.72; }
       if (b.z < -0.5) { b.z = -0.5; b.vz = Math.abs(b.vz); }
       if (b.z > 2.3) { b.z = 2.3; b.vz = -Math.abs(b.vz); }
 
-      // Kerem AI
+      // File: dusuk giden top fileye takilir
+      if (((prevX < 11 && b.x >= 11) || (prevX > 11 && b.x <= 11)) && b.y < 0.95) {
+        b.x = prevX < 11 ? 10.94 : 11.06;
+        b.vx = -b.vx * 0.32; b.vz *= 0.35; if (b.vy < 0.8) b.vy = 0.8;
+        playRacket(); showToast('🥎 Top fileye takıldı!', 'warn');
+      }
+
+      // Sen: mavi karakterin playerZ ile birlikte hareket eder (eskiden sahnede yoktun!)
+      if (tennisPlayerObj) {
+        const moving = leftKey || rightKey;
+        tennisPlayerObj.position.set(8.2, moving ? Math.abs(Math.sin(performance.now() * 0.012)) * 0.05 : 0, tn.playerZ);
+      }
+      // Raket sallama animasyonlari
+      tn.swingP = Math.max(0, (tn.swingP || 0) - dt * 3.0);
+      tn.swingK = Math.max(0, (tn.swingK || 0) - dt * 3.0);
+      if (tennisPlayerRacket) tennisPlayerRacket.rotation.x = -1.15 * tn.swingP;
+      if (tennisKeremRacket) tennisKeremRacket.rotation.x = -1.15 * tn.swingK;
+
+      // Kerem AI: eskiden topu telepart gibi her an saniyede takip edip %100 vuruyordu,
+      // o yuzden sayi almak imkansizdi. Artik: gecikmeli tepki, sinirli kosu hizi,
+      // gelis noktasini tahmin eder ama yetisemezse / uzanirsa kacirir.
       if (tennisKeremObj) {
-        tennisKeremObj.position.z = lerp(tennisKeremObj.position.z, b.z, 3.8 * dt);
-        if (b.x > 13.4 && b.vx > 0 && Math.abs(tennisKeremObj.position.z - b.z) < 0.85) {
-          b.vx = -4.1 - Math.random() * 1.1; b.vy = 2.3; b.vz = (Math.random() - 0.5) * 1.8;
-          tn.lastHit = 'kerem'; playRacket();
+        const incoming = tn.lastHit === 'player' && b.vx > 0;
+        let targetZ = 0.9;
+        if (incoming) {
+          if (tn.react > 0) tn.react -= dt;
+          else targetZ = predictTennisZ(b, 13.3);
+        }
+        const kSpeed = incoming ? clamp(2.2 + Math.min(0.7, tn.rally * 0.05) + (tn.kScore > tn.pScore ? 0.3 : -0.15), 2.05, 3.2) : 2.8;
+        const kz = tennisKeremObj.position.z;
+        const step = clamp(targetZ - kz, -kSpeed * dt, kSpeed * dt);
+        tennisKeremObj.position.z = kz + step;
+
+        if (incoming && !tn.keremAttempted && b.x >= 13.35 && b.y < 2.2) {
+          tn.keremAttempted = true;
+          tn.swingK = 1;
+          const dist = Math.abs(tennisKeremObj.position.z - b.z);
+          const pReturn = dist <= 0.35 ? (tn.rally > 8 ? 0.92 : 0.97) : dist <= 0.6 ? (tn.rally > 10 ? 0.86 : 0.92) : dist <= 0.85 ? 0.82 : 0;
+          if (pReturn > 0 && Math.random() < pReturn) {
+            const boost = Math.min(0.7, tn.rally * 0.05);
+            b.vx = -(4.05 + Math.random() * 1.0 + boost);
+            // Kerem, senden uzak koseye nişan alır (bazen o da kacırır, bazen sen yakalarsın)
+            const corner = (tn.playerZ <= 0.9 ? 2.0 : -0.2) + (Math.random() - 0.5) * 0.45;
+            const tt = Math.max(0.5, (b.x - 8.4) / Math.abs(b.vx));
+            b.vz = clamp((corner - b.z) / tt, -2.4, 2.4);
+            b.vy = 2.25 + Math.random() * 0.5;
+            ensureTennisClearsNet(b);
+            tn.lastHit = 'kerem'; tn.rally++; playRacket();
+          }
         }
       }
 
-      // Scoring
-      if (b.x < 7.0 || b.x > 15.0) {
-        if (b.x > 15.0) { tn.pScore++; playCheer(); showToast('🎾 Sayı senin! Alkış!', 'good'); tn.cheerQueue.push('Harika sayı knk!'); }
+      // Scoring (servis her sayida yon degistirir)
+      if (b.x < 7.0 || b.x > 15.05) {
+        if (b.x > 15.05) { tn.pScore++; playCheer(); showToast('🎾 Sayı senin! Alkış!', 'good'); tn.cheerQueue.push('Harika sayı knk!'); }
         else { tn.kScore++; playBuzzer(); showToast('Kerem sayı aldı!', 'warn'); }
         if (tn.pScore >= 5 || tn.kScore >= 5) {
           const won = tn.pScore >= 5;
@@ -2543,7 +2642,14 @@
           else showToast('Güzel maçtı knk! Kerem kazandı.', 'info');
           stopTennis(false); return;
         }
-        b.x = 8.4; b.y = 1.0; b.z = tn.playerZ; b.vx = 3.8; b.vy = 2.3; b.vz = 0;
+        tn.rally = 0; tn.cooldown = 0; tn.react = 0; tn.swingP = 0; tn.swingK = 0; tn.keremAttempted = false;
+        tn.serveDir = -(tn.serveDir || -1);
+        if (tn.serveDir > 0) {
+          b.x = 8.6; b.y = 1.0; b.z = tn.playerZ; b.vx = 3.9; b.vy = 2.3; b.vz = 0; tn.lastHit = 'player';
+        } else {
+          b.x = 13.2; b.y = 1.0; b.z = clamp(0.9 + (Math.random() - 0.5) * 0.9, -0.3, 2.1);
+          b.vx = -3.9; b.vy = 2.3; b.vz = (Math.random() - 0.5) * 0.7; tn.lastHit = 'kerem';
+        }
       }
 
       if (tennisBallMesh) tennisBallMesh.position.set(b.x, b.y, b.z);
@@ -2560,7 +2666,7 @@
       camera.lookAt(11.0, 0.72, 0.85);
       $('sports-title').textContent = '🎾 Koridor Tenisi (Sen vs Kerem)';
       $('sports-score').textContent = `${tn.pScore} - ${tn.kScore}`;
-      $('sports-sub').textContent = 'A/D veya Sol/Sağ butonla hizala, Space/VUR ile gönder!';
+      $('sports-sub').textContent = 'A/D ile yerini al, Space/VUR ile vur! Topun kenarına vurursan köşeye gider.';
       $('meter-wrap')?.classList.add('hidden');
     }
 
