@@ -1519,12 +1519,30 @@
       for (let i = 0; i < 12; i++) {
         makeBox(0.48, 0.28, 2.0, i % 2 === 0 ? 0x94a3b8 : 0xcbd5e1, 22.74 + i * 0.45, -0.14 - i * 0.24, 1.9, schoolGroup);
       }
-      makeBox(5.6, 0.08, 0.08, 0x475569, 25.3, -0.5, 0.92, schoolGroup).rotation.z = -0.49;
-      makeBox(5.6, 0.08, 0.08, 0x475569, 25.3, -0.5, 2.88, schoolGroup).rotation.z = -0.49;
+      makeBox(5.6, 0.08, 0.08, 0x475569, 25.3, -0.5, 1.02, schoolGroup).rotation.z = -0.49;
+      makeBox(5.6, 0.08, 0.08, 0x475569, 25.3, -0.5, 2.78, schoolGroup).rotation.z = -0.49;
+      // Trabzan dikmeleri (basamaktan trabzana)
+      for (let k = 0; k < 4; k++) {
+        const px2 = 23.4 + k * 1.45;
+        const si = Math.max(0, Math.min(11, Math.round((px2 - 22.74) / 0.45)));
+        const stepTop = -si * 0.24;
+        const railY = -0.5 + (25.3 - px2) * Math.tan(0.49);
+        const ph = Math.max(0.2, railY - stepTop);
+        makeBox(0.09, ph, 0.09, 0x475569, px2, stepTop + ph / 2, 1.02, schoolGroup);
+        makeBox(0.09, ph, 0.09, 0x475569, px2, stepTop + ph / 2, 2.78, schoolGroup);
+      }
       // Merdiven kovası kapatıldı: yan duvarlar + tavan (gökyüzü boşlukları giderildi)
       makeBox(5.9, 7.0, 0.2, 0xf1f5f9, 25.35, 0.6, 0.82, schoolGroup);
       makeBox(5.9, 7.0, 0.2, 0xf1f5f9, 25.35, 0.6, 2.98, schoolGroup);
       makeBox(5.9, 0.15, 2.4, 0xf8fafc, 25.35, 3.85, 1.9, schoolGroup);
+      // Merdiven sonu: YEMEKHANE kapisi (isikli giris — bosluk yok)
+      makeBox(0.2, 6.9, 0.43, 0xf1f5f9, 28.2, 0.45, 0.935, schoolGroup);
+      makeBox(0.2, 6.9, 0.43, 0xf1f5f9, 28.2, 0.45, 2.865, schoolGroup);
+      makeBox(0.2, 2.65, 1.5, 0xf1f5f9, 28.2, 2.52, 1.9, schoolGroup);
+      const eastEndGlow = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 7), new THREE.MeshBasicMaterial({ color: 0xffe9c9, side: THREE.DoubleSide }));
+      eastEndGlow.position.set(29.4, 0.6, 1.9); eastEndGlow.rotation.y = -Math.PI / 2; schoolGroup.add(eastEndGlow);
+      const eastEndSign = makePlaquePlane('↓ YEMEKHANE', 2.0, 0.44, '#1e3a8a', '#fef08a');
+      eastEndSign.position.set(28.05, 2.05, 1.9); eastEndSign.rotation.y = -Math.PI / 2; schoolGroup.add(eastEndSign);
 
       // South Ascending Stairs (10 steps UP to Upper Floor Infirmary)
       const upSign = makePlaquePlane('↑ ÜST KAT • REVİR', 2.4, 0.5, '#be123c', '#ffffff');
@@ -1538,6 +1556,14 @@
       makeBox(0.2, 6.4, 4.9, 0xf1f5f9, 11.42, 2.6, 7.95, schoolGroup);
       makeBox(0.2, 6.4, 4.9, 0xf1f5f9, 13.58, 2.6, 7.95, schoolGroup);
       makeBox(2.4, 0.15, 4.9, 0xf8fafc, 12.5, 4.35, 7.95, schoolGroup);
+      // Merdiven sonu: REVIR kapisi (isikli giris — bosluk yok)
+      makeBox(0.58, 5.5, 0.2, 0xf1f5f9, 11.61, 2.1, 10.45, schoolGroup);
+      makeBox(0.58, 5.5, 0.2, 0xf1f5f9, 13.39, 2.1, 10.45, schoolGroup);
+      makeBox(1.2, 1.0, 0.2, 0xf1f5f9, 12.5, 4.35, 10.45, schoolGroup);
+      const southEndGlow = new THREE.Mesh(new THREE.PlaneGeometry(5, 6.5), new THREE.MeshBasicMaterial({ color: 0xe0f2fe, side: THREE.DoubleSide }));
+      southEndGlow.position.set(12.5, 1.9, 11.4); southEndGlow.rotation.y = Math.PI; schoolGroup.add(southEndGlow);
+      const southEndSign = makePlaquePlane('↑ REVİR', 1.6, 0.4, '#be123c', '#ffffff');
+      southEndSign.position.set(12.5, 3.35, 10.32); southEndSign.rotation.y = Math.PI; schoolGroup.add(southEndSign);
 
       // 3 Working Water Dispensers in Main Corridor
       makeWaterDispenser(6.4, -1.65, 0, schoolGroup, 'cor-1');
