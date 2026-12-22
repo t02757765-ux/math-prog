@@ -237,7 +237,7 @@
       <button id="btn-board-game" type="button" class="btn-3d bg-amber-400 text-slate-900 px-3 py-2 rounded-2xl text-xs font-black">🖍️ Tahta Oyunu (O)</button>
       <button id="btn-friend-chat-b" type="button" class="btn-3d bg-violet-500 text-white px-3 py-2 rounded-2xl text-xs font-black">🗣️ Arkadaş (K)</button>
       <button id="btn-req-infirmary-b" type="button" class="btn-3d bg-rose-500 text-white px-3 py-2 rounded-2xl text-xs font-black">🙏 Revir (R)</button>
-      <button id="btn-next-lesson" type="button" class="btn-3d bg-indigo-600 text-white px-3 py-2 rounded-2xl text-xs font-black">🔔 Derse Gir</button>
+      <button id="btn-next-lesson" type="button" class="btn-3d bg-indigo-600 text-white px-3 py-2 rounded-2xl text-xs font-black">🔔 Sınıfa Dön & Derse Gir</button>
     </div>
 
     <!-- Tennis Controls -->
@@ -263,7 +263,7 @@
       <button id="btn-visit-ceremony" type="button" class="btn-3d bg-red-600 text-white px-3 py-2 rounded-2xl text-xs font-black">🇹🇷 Tören Alanı (M)</button>
       <button id="btn-yard-friend" type="button" class="btn-3d bg-violet-500 text-white px-3 py-2 rounded-2xl text-xs font-black">🗣️ Arkadaş (K)</button>
       <button id="btn-yard-infirmary" type="button" class="btn-3d bg-rose-500 text-white px-3 py-2 rounded-2xl text-xs font-black">🙏 Revir (R)</button>
-      <button id="btn-yard-finish" type="button" class="btn-3d bg-indigo-600 text-white px-3 py-2 rounded-2xl text-xs font-black">🔔 3. Derse Gir</button>
+      <button id="btn-yard-finish" type="button" class="btn-3d bg-indigo-600 text-white px-3 py-2 rounded-2xl text-xs font-black">🔔 Sınıfa Dön & Derse Gir</button>
     </div>
 
     <!-- Basketball Controls -->
@@ -1053,7 +1053,7 @@
     const LESSON_DURATION = 60;
     const BREAK_DURATION = 40;
     const CAFETERIA_DURATION = 50;
-    const LONG_BREAK_DURATION = 75;
+    const LONG_BREAK_DURATION = 40; // teneffus her yerde 40 saniye
 
     const CAFETERIA_MENUS = {
       main: [
@@ -1069,6 +1069,11 @@
         { id: 'sutlac', label: 'Fırın Sütlaç (+💡)', color: 0xfef3c7, bonus: true }
       ]
     };
+
+    // Herkesin 6-C'deki sirasi: Can/Bora/Ceren dogu sutununda (4.1) oturur
+    const CLASS_SEAT_FALLBACK = { can: [4.1, 2.2], bora: [4.1, 0.5], ceren: [4.1, -1.2] };
+    // Teneffuste herkesin koridordaki durus noktasi (11 arkadas)
+    const BREAK_SPOTS = { kerem: [8.0, -1.0], zeynep: [9.3, 4.4], ege: [12.6, -1.0], ela: [14.1, 4.4], mert: [15.5, -1.0], defne: [16.8, 4.4], emir: [10.6, 4.4], nehir: [13.9, -1.0], can: [18.3, 4.4], bora: [19.6, -1.0], ceren: [7.0, 4.4] };
 
     const WORD_LIST = ['DEFTER', 'TAHTA', 'KALEM', 'OKUL', 'BAHÇE', 'BAŞARI', 'TENİS', 'KÜTÜPHANE', 'ÖĞRETMEN', 'MÜDÜR'];
 
@@ -1105,6 +1110,8 @@
       boardInviteDone: false,
       boardRewardUsed: false,
       boardInviteFriend: 'Kerem',
+      breakWarned: false,
+      toClass: null, // sinifa donus yuruyusu (TO_CLASS fazi)
 
       player: { x: 0, z: 2.55, speed: 4.3 },
       camera: { yaw: 0, pitch: -0.05 },
@@ -1616,10 +1623,10 @@
       makeBox(0.32, 0.03, 0.24, 0x38bdf8, 0.1, 0.765, 2.15, schoolGroup);
 
       FRIENDS.forEach((f) => {
-        if (!f.desk) return;
-        makeDeskAndChair(f.desk[0], f.desk[1], schoolGroup);
+        const seat = classSeatOf(f);
+        makeDeskAndChair(seat[0], seat[1], schoolGroup);
         const obj = makeCharacter(f.shirt, f.hair, 0.92, schoolGroup, f.name);
-        obj.position.set(f.desk[0], 0, f.desk[1] + 0.48);
+        obj.position.set(seat[0], 0, seat[1] + 0.48);
         obj.rotation.y = Math.PI;
         schoolFriends[f.id] = obj;
       });
@@ -2222,6 +2229,7 @@
       clearInjury(true);
       state.phase = 'MENU';
       showLevelGroup('school');
+      seatFriendsInClassroom();
       setModalVisible('menu-screen', true);
       setModalVisible('report-modal', false);
       $('hud-top')?.classList.add('hidden');
@@ -2236,6 +2244,8 @@
       state.lessonIdx = 0;
       state.dayIdx = 0;
       state.slotIdx = 0;
+      state.toClass = null;
+      state.breakWarned = false;
       state.activity = null;
       state.activityKey = null;
       state.exam = null;
@@ -2327,6 +2337,7 @@
         teacherObj.rotation.y = 0;
         teacherObj.visible = true;
       }
+      seatFriendsInClassroom();
       state.player.x = 0; state.player.z = 2.55;
       state.camera.yaw = 0; state.camera.pitch = -0.04;
       updateChalkboardText(['Ders başladı! Tahtadaki notları defterine al (E).'], `${act.name} — ${act.teacher}`);
@@ -2384,6 +2395,7 @@
         teacherObj.rotation.y = 0;
       }
 
+      seatFriendsInClassroom();
       state.player.x = 0; state.player.z = 2.55;
       state.camera.yaw = 0; state.camera.pitch = -0.04;
       updateChalkboardText(['Ders başladı! Tahtadaki notları defterine al (E).']);
@@ -2430,8 +2442,10 @@
         state.player.x = 7.2; state.player.z = 2.6;
         state.camera.yaw = -Math.PI / 2; state.camera.pitch = -0.02;
         playBell();
-        showToast('🔔 Teneffüs! Koridor, Su Sebili, Tenis, 6-A / 6-B / 5-A ve Tahta Oyunu hazır!', 'good');
+        state.breakWarned = false;
+        showToast('🔔 Teneffüs! 40 saniyen var: Koridor, Su Sebili, Tenis, 6-A / 6-B / 5-A ve Tahta Oyunu hazır! Süre bitince zil çalacak, herkes 6-C sınıfına geçip yerine oturacak.', 'good');
       }
+      placeFriendsForBreak();
       state.isSeated = false;
       state.principal.active = false;
       if (principalObj) principalObj.visible = false;
@@ -2439,6 +2453,93 @@
       updateHud();
       const nx = slotLabel(currentSlot());
       if (nx && $('hud-teacher')) $('hud-teacher').textContent = `Sıradaki ders: ${nx}`;
+    }
+
+    // --- Teneffus sonu: herkes sinifa gecer, yerine oturur, sonra ders baslar ---
+    function classSeatOf(f) { return f.desk || CLASS_SEAT_FALLBACK[f.id] || [0, 2.2]; }
+    function seatPosOf(f) { const s = classSeatOf(f); return { x: s[0], z: s[1] + 0.48 }; }
+    function seatFriendsInClassroom() {
+      FRIENDS.forEach((f) => {
+        const o = schoolFriends[f.id]; if (!o) return;
+        const sp = seatPosOf(f);
+        o.visible = true; o.position.set(sp.x, 0, sp.z); o.rotation.y = Math.PI;
+      });
+    }
+    function placeFriendsForBreak() {
+      FRIENDS.forEach((f) => {
+        const o = schoolFriends[f.id]; if (!o) return;
+        const s = BREAK_SPOTS[f.id] || [8.5, 1.7];
+        o.visible = true; o.position.set(s[0], 0, s[1]);
+        o.rotation.y = s[1] < 1.7 ? 0 : Math.PI;
+      });
+    }
+    // Yuru yolu: koridor -> 6-C kapisi (disari/ici) -> sira. Sinif icindeyse dogrudan sira.
+    function returnPathPoint(a, p) {
+      const pts = a.inside ? [[a.sx, a.sz], [a.tx, a.tz]] : [[a.sx, a.sz], [6.3, 1.6], [4.6, 1.6], [a.tx, a.tz]];
+      let total = 0; const segs = [];
+      for (let i = 1; i < pts.length; i++) { const len = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(len); total += len; }
+      if (total < 0.001) return { x: a.tx, z: a.tz, rotY: Math.PI, moving: false };
+      let d = clamp(p, 0, 1) * total;
+      for (let i = 0; i < segs.length; i++) {
+        if (d <= segs[i] || i === segs.length - 1) {
+          const tt = segs[i] < 0.001 ? 1 : clamp(d / segs[i], 0, 1);
+          const dx = pts[i + 1][0] - pts[i][0], dz = pts[i + 1][1] - pts[i][1];
+          return { x: lerp(pts[i][0], pts[i + 1][0], tt), z: lerp(pts[i][1], pts[i + 1][1], tt), rotY: p >= 1 ? Math.PI : Math.atan2(dx, dz), moving: p > 0 && p < 1 && (Math.abs(dx) > 0.001 || Math.abs(dz) > 0.001) };
+        }
+        d -= segs[i];
+      }
+      return { x: a.tx, z: a.tz, rotY: Math.PI, moving: false };
+    }
+    function startReturnToClassroom(fromYard = false) {
+      if (state.phase === 'TO_CLASS') return;
+      stopTennis(true); stopIstiklalMarsi(); hideAllActionModals();
+      state.basket.active = false; state.football.active = false;
+      showLevelGroup('school'); resetCameraFov();
+      const actors = [];
+      FRIENDS.forEach((f, i) => {
+        const o = schoolFriends[f.id]; if (!o) return;
+        const spot = BREAK_SPOTS[f.id] || [8.5, 1.7];
+        const sx = fromYard ? spot[0] : o.position.x;
+        const sz = fromYard ? spot[1] : o.position.z;
+        const seat = seatPosOf(f);
+        o.visible = true; o.position.set(sx, 0, sz);
+        actors.push({ obj: o, sx, sz, tx: seat.x, tz: seat.z, inside: sx < 5.4, delay: i * 0.05 });
+      });
+      let psx = state.player.x, psz = state.player.z;
+      if (fromYard) { psx = 8.2; psz = 2.6; }
+      else if (psx > 5.4 && (psz < -2.1 || psz > 5.5 || psx >= 15.8)) { psx = 7.2; psz = 2.6; } // baska sinif/merdivendeysen koridora gel
+      state.toClass = { t: 0, dur: fromYard ? 4.2 : 3.6, actors, playerActor: { sx: psx, sz: psz, tx: 0, tz: 2.55, inside: psx < 5.4, delay: 0 } };
+      state.phase = 'TO_CLASS';
+      state.isSeated = false; state.lessonPaused = false; state.inOtherRoom = null;
+      state.player.x = psx; state.player.z = psz;
+      state.camera.pitch = -0.02;
+      if (teacherObj) { teacherObj.visible = true; teacherObj.position.set(0, 0, -3.35); teacherObj.rotation.y = 0; }
+      playBell();
+      const nx = slotLabel(currentSlot());
+      showToast(fromYard ? `🔔 Teneffüs bitti! Herkes bahçeden 6-C sınıfına geçiyor... Sıradaki ders: ${nx}` : `🔔 Teneffüs bitti! Herkes sınıfa geçiyor ve yerine oturuyor... Sıradaki ders: ${nx}`, 'good');
+      updateHud();
+    }
+    function finishReturnToClassroom() {
+      if (state.toClass) state.toClass.actors.forEach((a) => { a.obj.position.set(a.tx, 0, a.tz); a.obj.rotation.y = Math.PI; a.obj.visible = true; });
+      state.toClass = null;
+      state.player.x = 0; state.player.z = 2.55; state.camera.yaw = 0; state.camera.pitch = -0.04;
+      state.isSeated = true;
+      startCurrentSlot();
+    }
+    function updateReturnToClassroom(dt, sec) {
+      const tc = state.toClass; if (!tc) return;
+      tc.t += dt;
+      const span = Math.max(0.1, tc.dur - 0.55);
+      tc.actors.forEach((a, i) => {
+        const p = clamp((tc.t - a.delay) / span, 0, 1);
+        const pt = returnPathPoint(a, p);
+        a.obj.position.set(pt.x, pt.moving ? Math.abs(Math.sin(sec * 10 + i)) * 0.05 : 0, pt.z);
+        a.obj.rotation.y = pt.rotY;
+      });
+      const ppt = returnPathPoint(tc.playerActor, clamp(tc.t / span, 0, 1));
+      state.player.x = ppt.x; state.player.z = ppt.z;
+      if (ppt.moving) state.camera.yaw = Math.atan2(-Math.sin(ppt.rotY), -Math.cos(ppt.rotY));
+      if (tc.t >= tc.dur) finishReturnToClassroom();
     }
 
     // --- Soru havuzu: karistirma torbasi (havuz bitene kadar tekrar yok) + istege bagli yapay zeka ---
@@ -3036,6 +3137,7 @@
       if (tennisKeremObj) tennisKeremObj.visible = true;
       if (tennisRefObj) tennisRefObj.visible = true;
       tennisSpecObjs.forEach((o) => { o.visible = true; });
+      Object.values(schoolFriends).forEach((o) => { if (o) o.visible = false; }); // koridor arkadaslari mac aninda gizli (seyirciler ayri)
       // Widen FOV slightly on narrow mobile screens so entire court fits indoors!
       const aspect = window.innerWidth / Math.max(1, window.innerHeight);
       camera.fov = aspect < 0.85 ? 88 : (aspect < 1.2 ? 76 : 64);
@@ -3058,6 +3160,7 @@
       if (!silent) {
         state.phase = 'BREAK';
         state.player.x = 7.0; state.player.z = 2.6; state.camera.yaw = -Math.PI / 2; state.camera.pitch = -0.02;
+        placeFriendsForBreak();
         updateHud();
       }
     }
@@ -3220,7 +3323,7 @@
       camera.lookAt(11.0, 0.72, 0.85);
       $('sports-title').textContent = '🎾 Koridor Tenisi (Sen vs Kerem)';
       $('sports-score').textContent = `${tn.pScore} - ${tn.kScore}`;
-      $('sports-sub').textContent = `A/D ile yerini al, Space/VUR ile vur! 🎾 Servis: ${tennisServerIsPlayer(tn) ? 'Sen' : 'Kerem'} • Top rakip sahaya sekmeli — dışarı giderse sayı rakibe!`;
+      $('sports-sub').textContent = `A/D ile yerini al, Space/VUR ile vur! 🎾 Servis: ${tennisServerIsPlayer(tn) ? 'Sen' : 'Kerem'} • ⏱️ Teneffüs bitimine: ${Math.max(0, Math.ceil(state.timeLeft))}s — bitince herkes sınıfa!`;
       $('meter-wrap')?.classList.add('hidden');
     }
 
@@ -3309,7 +3412,7 @@
       showLevelGroup('yard'); resetCameraFov();
       state.phase = 'LONG_BREAK';
       state.basket.active = false; state.football.active = false;
-      if (!preserveTime) { state.timeLeft = LONG_BREAK_DURATION; playStairStep(true); }
+      if (!preserveTime) { state.timeLeft = LONG_BREAK_DURATION; state.breakWarned = false; playStairStep(true); }
       state.player.x = 0; state.player.z = 6.5; state.camera.yaw = 0; state.camera.pitch = 0;
       $('sports-hud')?.classList.add('hidden');
       updateHud();
@@ -4316,7 +4419,8 @@
       const subj = SUBJECTS[state.lessonIdx] || SUBJECTS[0];
       const names = {
         LECTURE: [state.activity ? `${WEEK_PROGRAM[state.dayIdx || 0].day} • ${state.activity.name}` : `${WEEK_PROGRAM[state.dayIdx || 0].day} • ${subj.name}`, state.activity ? state.activity.teacher : subj.teacher],
-        BREAK: ['Teneffüs • Koridor & 6-C', 'Su • Tenis • 6-A/6-B/5-A • Tahta'],
+        BREAK: ['Teneffüs • Koridor & 6-C', '40 saniye • Su • Tenis • 6-A/6-B/5-A • Tahta'],
+        TO_CLASS: ['🔔 Sınıfa Dönüş • Zil Çaldı', 'Herkes 6-C’ye geçiyor ve yerine oturuyor...'],
         TENNIS: ['🎾 Koridor Tenisi', 'Sen vs Kerem (İlk 5!)'],
         TO_CAFETERIA: ['↓ Yemekhaneye İn', 'Doğu Merdiveni (E)'],
         CAFETERIA: ['🍽️ Yemekhane • Öğle Arası', 'Aşçı Hasan Usta'],
@@ -4635,7 +4739,7 @@
       $('tab-xox')?.addEventListener('click', () => switchBoardTab('xox'));
       $('tab-word')?.addEventListener('click', () => switchBoardTab('word'));
       $('tab-math')?.addEventListener('click', () => switchBoardTab('math'));
-      $('btn-next-lesson')?.addEventListener('click', () => startCurrentSlot());
+      $('btn-next-lesson')?.addEventListener('click', () => startReturnToClassroom(false));
 
       // Tennis touch buttons
       $('btn-tennis-hit')?.addEventListener('click', tennisHit);
@@ -4667,7 +4771,7 @@
       $('btn-fb-right')?.addEventListener('click', () => kickFootball(1));
       $('btn-fb-exit')?.addEventListener('click', () => startLongBreak(true));
       $('btn-visit-ceremony')?.addEventListener('click', () => startCeremony(true));
-      $('btn-yard-finish')?.addEventListener('click', () => startCurrentSlot());
+      $('btn-yard-finish')?.addEventListener('click', () => startReturnToClassroom(true));
 
       // Upstairs Infirmary buttons
       $('btn-infirmary-treat')?.addEventListener('click', openInfirmaryModal);
@@ -4899,6 +5003,7 @@
         if (clockHourHand) clockHourHand.rotation.z = -sec * 0.015;
         treesToSway.forEach((t, i) => { t.rotation.z = Math.sin(sec * 1.1 + i) * 0.04; });
         waterBubbles.forEach((b, i) => { b.position.y = 1.06 + ((sec * 0.35 + i * 0.3) % 0.45); });
+        if (state.phase === 'BREAK') Object.values(schoolFriends).forEach((o, i) => { if (o && o.visible) o.position.y = Math.abs(Math.sin(sec * 2.2 + i * 1.27)) * 0.03; });
 
         // Flag rising & wave in Ceremony
         if (ceremonyFlagMesh) {
@@ -4908,7 +5013,7 @@
 
         // Hinged 6-C door swing
         if (classDoorPivot) {
-          const wantOpen = state.phase === 'BREAK' || state.phase === 'TO_CAFETERIA' || state.phase === 'TO_UPSTAIRS' || state.phase === 'TO_CEREMONY' || state.principal.active;
+          const wantOpen = state.phase === 'BREAK' || state.phase === 'TO_CLASS' || state.phase === 'TO_CAFETERIA' || state.phase === 'TO_UPSTAIRS' || state.phase === 'TO_CEREMONY' || state.principal.active;
           classDoorPivot.rotation.y = lerp(classDoorPivot.rotation.y, wantOpen ? -1.4 : 0, dt * 4.5);
         }
 
@@ -4977,6 +5082,9 @@
           }
         }
 
+        // Sinifa donus yuruyusu animasyonu
+        if (state.phase === 'TO_CLASS') updateReturnToClassroom(dt, sec);
+
         // Break & Cafeteria & Long Break timers
         if (state.phase === 'BREAK' && !state.lessonPaused) {
           state.timeLeft -= dt;
@@ -4988,7 +5096,8 @@
             $('board-invite-banner')?.classList.remove('hidden');
             speakLine(fr.name, `Knk gel tahtada kendi aramızda oyun oynayalım!`, fr.voice, schoolFriends[fr.id], 'student', false);
           }
-          if (state.timeLeft <= 0) startCurrentSlot();
+          if (!state.breakWarned && state.timeLeft <= 5) { state.breakWarned = true; showToast('⏱️ Son 5 saniye! Zil çalınca herkes 6-C sınıfına geçecek!', 'warn'); }
+          if (state.timeLeft <= 0) startReturnToClassroom(false);
           if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
         } else if (state.phase === 'CAFETERIA') {
           state.timeLeft -= dt;
@@ -4996,7 +5105,14 @@
           if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
         } else if (state.phase === 'LONG_BREAK') {
           state.timeLeft -= dt;
-          if (state.timeLeft <= 0) startCurrentSlot();
+          if (!state.breakWarned && state.timeLeft <= 5) { state.breakWarned = true; showToast('⏱️ Son 5 saniye! Zil çalınca herkes 6-C sınıfına geçecek!', 'warn'); }
+          if (state.timeLeft <= 0) startReturnToClassroom(true);
+          if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
+        } else if ((state.phase === 'TENNIS' || state.phase === 'BASKETBALL' || state.phase === 'FOOTBALL') && !state.lessonPaused) {
+          // Oyunlar da teneffus suresine dahildir: zil calinca herkes sinifa gecer
+          state.timeLeft -= dt;
+          if (!state.breakWarned && state.timeLeft <= 5) { state.breakWarned = true; showToast('⏱️ Son 5 saniye! Zil çalınca herkes 6-C sınıfına geçecek!', 'warn'); }
+          if (state.timeLeft <= 0) startReturnToClassroom(state.phase !== 'TENNIS');
           if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
         } else if (state.phase === 'BUS') {
           // Scroll sunset street scenery toward +Z (bus moves forward along -Z)
@@ -5090,6 +5206,9 @@
         } else if (state.phase === 'BUS') {
           const bob = Math.sin(sec * 7.2) * 0.014;
           camera.position.set(state.player.x, 1.50 + bob, state.player.z);
+          camera.rotation.set(state.camera.pitch, state.camera.yaw, 0);
+        } else if (state.phase === 'TO_CLASS') {
+          camera.position.set(state.player.x, 1.62, state.player.z);
           camera.rotation.set(state.camera.pitch, state.camera.yaw, 0);
         } else if (state.phase === 'LECTURE') {
           camera.position.set(state.player.x, 1.42, state.player.z);
