@@ -22,6 +22,10 @@ const players = new Map(); // id -> {id,name,x,z,yaw,phase,updated}
 const messages = [];       // {mid, id, name, text, ts}
 let midSeq = 0;
 
+const rooms = new Map(); // room -> { startedAt } (lobide "Hep Birlikte Basla" zamani)
+function sanitizeRoom(v) {
+  return String(v || '6c').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10) || '6c';
+}
 function cleanName(v) {
   return String(v || 'Oyuncu').replace(/[<>]/g, '').trim().slice(0, 24) || 'Oyuncu';
 }
@@ -30,10 +34,19 @@ function cleanText(v) {
 }
 function prune(now) {
   for (const [id, p] of players) if (now - p.updated > STALE_MS) players.delete(id);
+  for (const room of [...rooms.keys()]) {
+    if (![...players.values()].some((p) => p.room === room)) rooms.delete(room);
+  }
   while (messages.length > 60) messages.shift();
 }
-function publicPlayers() {
-  return [...players.values()].map((p) => ({ id: p.id, name: p.name, x: p.x, z: p.z, yaw: p.yaw, phase: p.phase }));
+function publicPlayers(room) {
+  return [...players.values()]
+    .filter((p) => !room || p.room === room)
+    .map((p) => ({ id: p.id, name: p.name, x: p.x, z: p.z, yaw: p.yaw, phase: p.phase }));
+}
+function roomStartedAt(room) {
+  const r = rooms.get(room);
+  return r && r.startedAt ? r.startedAt : 0;
 }
 function sendJson(res, obj) {
   const body = JSON.stringify(obj);
@@ -57,10 +70,12 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/api/state' && req.method === 'POST') {
     readBody(req, (b) => {
       let id = typeof b.id === 'string' && b.id ? b.id : crypto.randomUUID();
+      const room = sanitizeRoom(b.room);
       const isNewPlayer = !players.has(id);
       const chatText = cleanText(b.chat);
       players.set(id, {
         id,
+        room,
         name: cleanName(b.name),
         x: Number.isFinite(+b.x) ? +b.x : 0,
         z: Number.isFinite(+b.z) ? +b.z : 0,
@@ -68,25 +83,34 @@ const server = http.createServer((req, res) => {
         phase: String(b.phase || '').slice(0, 24),
         updated: now,
       });
-      if (isNewPlayer) console.log('[katildi] ' + players.get(id).name + ' — toplam oyuncu: ' + players.size);
+      if (isNewPlayer) console.log('[katildi] ' + players.get(id).name + ' (oda ' + room + ') — toplam oyuncu: ' + players.size);
+      if (b.hostStart) {
+        const r = rooms.get(room) || { startedAt: 0 };
+        if (!r.startedAt) { r.startedAt = now; console.log('[baslat] oda ' + room + ' baslatildi'); }
+        rooms.set(room, r);
+      }
+      if (b.resetStart) { rooms.set(room, { startedAt: 0 }); console.log('[lobisifirla] oda ' + room); }
       if (chatText) {
-        console.log('[sohbet] ' + players.get(id).name + ': ' + chatText);
-        messages.push({ mid: ++midSeq, id, name: players.get(id).name, text: chatText, ts: now });
+        console.log('[sohbet] ' + players.get(id).name + ' (oda ' + room + '): ' + chatText);
+        messages.push({ mid: ++midSeq, id, room, name: players.get(id).name, text: chatText, ts: now });
         while (messages.length > 60) messages.shift();
       }
       const since = Number.isFinite(+b.since) ? +b.since : 0;
       sendJson(res, {
         id,
-        players: publicPlayers(),
-        messages: messages.filter((m) => m.mid > since),
+        room,
+        roomStartedAt: roomStartedAt(room),
+        players: publicPlayers(room),
+        messages: messages.filter((m) => m.room === room && m.mid > since),
         serverTime: now,
       });
     });
     return;
   }
   if (url.pathname === '/api/players' && req.method === 'GET') {
+    const room = sanitizeRoom(url.searchParams.get('room'));
     const since = Number.isFinite(+url.searchParams.get('since')) ? +url.searchParams.get('since') : 0;
-    sendJson(res, { players: publicPlayers(), messages: messages.filter((m) => m.mid > since), serverTime: now });
+    sendJson(res, { room, roomStartedAt: roomStartedAt(room), players: publicPlayers(room), messages: messages.filter((m) => m.room === room && m.mid > since), serverTime: now });
     return;
   }
 

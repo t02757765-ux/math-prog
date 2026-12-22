@@ -5564,6 +5564,10 @@
         const avatars = new Map(); // id -> {obj, tx, tz, tyaw, phase}
         const knownNames = new Map();
         let lastMid = 0, firstSync = true, pendingChat = '', online = false, mpReady = false;
+        let pendingHostStart = false, pendingResetStart = false, localSharedStarted = false;
+        let lobbyListEl = null, lobbyLinkInput = null, lobbyStartBtn = null, lobbyResetBtn = null;
+        let roomCode = '6c';
+        try { const qRoom = new URLSearchParams(location.search).get('room'); if (qRoom) roomCode = qRoom.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10) || '6c'; } catch (_) {}
 
         function el(tag, css, html) {
           const d = document.createElement(tag);
@@ -5575,7 +5579,10 @@
         const head = el('div', 'display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:rgba(56,189,248,.22);font-weight:800;font-size:13px;cursor:pointer');
         const headTitle = el('span', '', '👥 Çok oyunculu: bağlanıyor…');
         const headToggle = el('span', '', '▾');
-        head.append(headTitle, headToggle);
+        const copyBtn = el('span', 'margin-left:8px;cursor:pointer;background:rgba(2,132,199,.9);padding:2px 9px;border-radius:999px;font-size:11px', '🔗 Linki Kopyala');
+        copyBtn.title = 'Davet linkini kopyala';
+        copyBtn.addEventListener('click', (e) => { e.stopPropagation(); copyInviteLink(); });
+        head.append(headTitle, copyBtn, headToggle);
         const bodyWrap = el('div', '');
         const msgs = el('div', 'height:130px;overflow-y:auto;padding:8px 10px;font-size:12.5px;line-height:1.45;display:flex;flex-direction:column;gap:3px');
         const row = el('div', 'display:flex;gap:6px;padding:7px;border-top:1px solid rgba(255,255,255,.15)');
@@ -5586,6 +5593,7 @@
         bodyWrap.append(msgs, row);
         panel.append(head, bodyWrap);
         document.body.appendChild(panel);
+        buildLobby();
         let collapsed = false;
         head.addEventListener('click', () => { collapsed = !collapsed; bodyWrap.style.display = collapsed ? 'none' : ''; headToggle.textContent = collapsed ? '▸' : '▾'; });
         // Sohbete yazarken oyun tuşları (WASD) çalışmasın:
@@ -5633,12 +5641,18 @@
               since: lastMid,
             };
             if (pendingChat) { body.chat = pendingChat; pendingChat = ''; }
+            body.room = roomCode;
+            if (pendingHostStart) { body.hostStart = 1; pendingHostStart = false; }
+            if (pendingResetStart) { body.resetStart = 1; pendingResetStart = false; }
             const r = await fetch('/api/state?t=' + Date.now(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
             if (!r.ok) throw new Error('mp');
             const d = await r.json();
             if (d.id) mpId = d.id;
             online = true; mpReady = true;
             const players = Array.isArray(d.players) ? d.players : [];
+            if (lobbyListEl) lobbyListEl.textContent = players.length ? ('🎈 Odada ' + players.length + ' kişi var: ' + players.map((pp) => pp.name).join(', ')) : 'Henüz kimse yok — linki arkadaşına gönder!';
+            if (d.roomStartedAt) handleSharedStart(d.roomStartedAt);
+            else if (localSharedStarted) { localSharedStarted = false; if (lobbyStartBtn) lobbyStartBtn.textContent = '🚀 HEP BİRLİKTE BAŞLA!'; if (lobbyResetBtn) lobbyResetBtn.style.display = 'none'; }
             headTitle.textContent = '👥 Çok oyunculu • ' + players.length + ' oyuncu';
             const seen = new Set();
             for (const p of players) {
@@ -5699,6 +5713,72 @@
             o.rotation.y = a.tyaw || 0;
           }
         }, 60);
+        function inviteLink() {
+          try { return location.origin + location.pathname + '?room=' + roomCode; } catch (_) { return location.href.split('?')[0] + '?room=' + roomCode; }
+        }
+        function fallbackCopy(text, done) {
+          try {
+            const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+          } catch (_) {}
+        }
+        function copyInviteLink() {
+          const link = inviteLink();
+          const done = () => { try { if (typeof showToast === 'function') showToast('🔗 Davet linki kopyalandı! Arkadaşlarına gönder.', 'success'); } catch (_) {} };
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(link).then(done).catch(() => fallbackCopy(link, done)); }
+          else fallbackCopy(link, done);
+        }
+        function handleSharedStart(ts) {
+          if (lobbyResetBtn) lobbyResetBtn.style.display = '';
+          if (lobbyStartBtn) lobbyStartBtn.textContent = '✅ Oyun başladı! İyi eğlenceler 🎉';
+          if (localSharedStarted) return;
+          const menuEl = document.getElementById('menu-screen');
+          let menuVisible = false;
+          try { menuVisible = !!menuEl && !menuEl.classList.contains('hidden') && getComputedStyle(menuEl).display !== 'none'; } catch (_) {}
+          localSharedStarted = true;
+          if (!menuVisible) return; // zaten oyunun icindesin
+          try { if (typeof showToast === 'function') showToast('🚀 Oyun herkes için başladı! İyi dersler 🎉', 'success'); } catch (_) {}
+          try { if (typeof startGame === 'function') startGame(); } catch (_) {
+            try { document.getElementById('btn-start-full')?.click(); } catch (_) {}
+          }
+        }
+        function buildLobby() {
+          const menu = document.getElementById('menu-screen');
+          if (!menu || document.getElementById('mp-lobby')) return;
+          const card = menu.querySelector(':scope > div') || menu;
+          const box = el('div', 'margin-top:14px;border:2px dashed #38bdf8;border-radius:16px;padding:12px;background:rgba(224,242,254,.6);text-align:left');
+          box.id = 'mp-lobby';
+          const title = el('div', 'font-weight:900;font-size:14px;color:#075985;margin-bottom:8px', '👥 Arkadaşlarınla Oyna (Çok Oyunculu Lobi)');
+          const row1 = el('div', 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px');
+          lobbyLinkInput = el('input', 'flex:1;min-width:170px;padding:8px 10px;border-radius:10px;border:2px solid #bae6fd;font-size:12px;font-weight:700;color:#0c4a6e;background:#fff');
+          lobbyLinkInput.type = 'text'; lobbyLinkInput.readOnly = true; lobbyLinkInput.value = inviteLink();
+          const copyB = el('button', 'padding:8px 12px;border-radius:10px;border:none;background:#0284c7;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer', '📋 Linki Kopyala');
+          copyB.type = 'button'; copyB.addEventListener('click', copyInviteLink);
+          const roomB = el('button', 'padding:8px 12px;border-radius:10px;border:none;background:#7c3aed;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer', '🎲 Yeni Oda Kur');
+          roomB.type = 'button';
+          roomB.addEventListener('click', () => {
+            roomCode = Math.random().toString(36).slice(2, 6) + Math.random().toString(36).slice(2, 4);
+            try { history.replaceState(null, '', location.pathname + '?room=' + roomCode); } catch (_) {}
+            if (lobbyLinkInput) lobbyLinkInput.value = inviteLink();
+            avatars.forEach((a) => { try { if (typeof schoolGroup !== 'undefined' && schoolGroup) schoolGroup.remove(a.obj); } catch (_) {} });
+            avatars.clear(); knownNames.clear(); lastMid = 0;
+            addLine('🎲 Yeni oda kurdun! Linki arkadaşlarına gönder.', 'color:#7dd3fc;font-style:italic');
+            tick();
+          });
+          row1.append(lobbyLinkInput, copyB, roomB);
+          lobbyListEl = el('div', 'font-size:12.5px;font-weight:800;color:#075985;margin-bottom:10px', 'Odada kimler var bakılıyor…');
+          const row2 = el('div', 'display:flex;gap:6px;flex-wrap:wrap');
+          lobbyStartBtn = el('button', 'flex:1;padding:11px 14px;border-radius:12px;border:none;background:#16a34a;color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 4px 0 #14532d', '🚀 HEP BİRLİKTE BAŞLA!');
+          lobbyStartBtn.type = 'button';
+          lobbyStartBtn.addEventListener('click', () => { pendingHostStart = true; addLine('🚀 Başlatma sinyali gönderildi, herkesin oyunu başlıyor…', 'color:#4ade80;font-style:italic'); tick(); });
+          lobbyResetBtn = el('button', 'padding:11px 12px;border-radius:12px;border:none;background:#f59e0b;color:#fff;font-weight:900;font-size:13px;cursor:pointer', '🔄 Lobiyi Sıfırla');
+          lobbyResetBtn.type = 'button'; lobbyResetBtn.style.display = 'none';
+          lobbyResetBtn.addEventListener('click', () => { pendingResetStart = true; tick(); });
+          row2.append(lobbyStartBtn, lobbyResetBtn);
+          const note = el('div', 'font-size:11.5px;color:#0369a1;margin-top:8px;font-weight:700', 'Arkadaşların linke girince lobide isimleri görünür. "Hep Birlikte Başla"ya basınca oyun herkes için aynı anda başlar!');
+          box.append(title, row1, lobbyListEl, row2, note);
+          card.appendChild(box);
+        }
         setInterval(tick, 450);
         setTimeout(tick, 600);
       } catch (err) {
