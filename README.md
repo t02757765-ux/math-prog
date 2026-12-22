@@ -308,3 +308,18 @@ ODEs** (`dcoz(turev(turev(y)) + y = 0, y)`), special functions
 (`gamma`, `lambertW`), **3D plots** (`yuzeyKaydet`, `nokta3dKaydet`),
 `histogram`, regression (`enKucukKareler`, `korelasyon`, `interpolasyon`).
 Guide: [docs/birimler-ve-teoremler.md](docs/birimler-ve-teoremler.md).
+
+
+## 👥 Çok Oyunculu
+
+Oyunu arkadaşlarınla birlikte, aynı 3D okulda oynamak için:
+
+```
+node multiplayer-server.js
+```
+
+Sunucu oyunu ve canlı oyuncu/sohbet API'sini aynı adrese (varsayılan: http://localhost:8080) sunar.
+Arkadaşların aynı linki açınca okulda birbirinizi görür, birlikte dolaşır ve oyun içi sohbetten yazışırsınız.
+Sunucu çalışmıyorsa (ör. dosya doğrudan açılırsa) oyun tek oyunculu olarak aynen devam eder.
+
+Not: İnternetten oynamak için sunucuyu herkesten erişilebilir bir adrese (ör. Arena önizlemesi veya kendi barındırman) açman gerekir.

@@ -1,0 +1,8 @@
+{
+  "name": "sinif-6c-okul-gunu",
+  "private": true,
+  "description": "6-C 3D Okul Günü oyunu (çok oyunculu sunucu dahil)",
+  "scripts": {
+    "start": "node multiplayer-server.js"
+  }
+}
