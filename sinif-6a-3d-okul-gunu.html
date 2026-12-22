@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sınıf 6-A — 3D interaktif okul günü oyunu: dersler, yemekhane, bahçe, revir, idare katı ve tören." />
+  <meta name="description" content="Sınıf 6-C — 3D interaktif okul günü oyunu: dersler, yemekhane, bahçe, revir, idare katı ve tören." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏫</text></svg>" />
-  <title>Sınıf 6-A — 3D Okul Günü</title>
+  <title>Sınıf 6-C — 3D Okul Günü</title>
   <!--
-    Sınıf 6-A — 3D Okul Günü (düzenlenmiş sürüm)
+    Sınıf 6-C — 3D Okul Günü (düzenlenmiş sürüm)
     Yapılanlar: antivirüs artıklarının temizlenmesi, görünür başlatma hatası,
     mobil D-Pad düzeltmesi, takılı tuş + Türkçe ses düzeltmeleri. Oyun mantığı korundu.
   -->
@@ -324,7 +324,7 @@
       <div class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-black mb-2">
         🏫 3D İnteraktif Okul Simülatörü
       </div>
-      <h1 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">Sınıf 6-A</h1>
+      <h1 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">Sınıf 6-C</h1>
       <p class="text-xs sm:text-sm font-bold text-slate-600 mt-1">60s Dersler • Yemekhane • Bahçe & Spor • Su Sebili • Revir • İdare Katı • İstiklal Marşı</p>
       <div id="init-error" class="hidden mt-3 text-left bg-rose-50 border-2 border-rose-300 text-rose-900 rounded-2xl p-3 text-xs font-bold" role="alert">
         <div class="font-black">⚠️ Oyun başlatılamadı</div>
@@ -705,7 +705,7 @@
     <div class="glass rounded-3xl p-5 sm:p-6 w-full max-w-lg modal-pop my-auto">
       <div class="text-center mb-3">
         <div class="text-xs font-black text-indigo-700 uppercase tracking-widest">T.C. Örnek İlköğretim Okulu</div>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">🎓 E-Karne • Sınıf 6-A</h2>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">🎓 E-Karne • Sınıf 6-C</h2>
         <div id="rep-student" class="text-sm font-extrabold text-slate-600 mt-0.5"></div>
       </div>
       <div id="rep-rows" class="space-y-1.5 mb-3"></div>
@@ -915,10 +915,10 @@
     const BUS_PEOPLE = [
       { id: 'driver', name: 'Mustafa Abi', role: 'Şoför', voice: BUS_DRIVER_PROFILE, intro: 'Atlayın gençler, kemerleri bağlayın! Yola çıktık!' },
       { id: 'hostess', name: 'Fatma Abla', role: 'Hostes', voice: BUS_HOSTESS_PROFILE, intro: 'İyi yolculuklar canım! Çantalarınızı koltuğun yanına alın.' },
-      { id: 'kerem', name: 'Kerem', role: '6-A', voice: FRIENDS[0].voice, intro: 'Knk telefonunda Block Blast var mı? Kapışalım!' },
-      { id: 'zeynep', name: 'Zeynep', role: '6-A', voice: FRIENDS[1].voice, intro: 'Gün batımı çok güzel görünüyor pencereden!' },
-      { id: 'ege', name: 'Ege', role: '6-A', voice: FRIENDS[2].voice, intro: 'İstiklal Marşı töreni efsaneydi bugün!' },
-      { id: 'ela', name: 'Ela', role: '6-A', voice: FRIENDS[3].voice, intro: 'Benim Block Blast rekorum 420, geçebilecek misin?' }
+      { id: 'kerem', name: 'Kerem', role: '6-C', voice: FRIENDS[0].voice, intro: 'Knk telefonunda Block Blast var mı? Kapışalım!' },
+      { id: 'zeynep', name: 'Zeynep', role: '6-C', voice: FRIENDS[1].voice, intro: 'Gün batımı çok güzel görünüyor pencereden!' },
+      { id: 'ege', name: 'Ege', role: '6-C', voice: FRIENDS[2].voice, intro: 'İstiklal Marşı töreni efsaneydi bugün!' },
+      { id: 'ela', name: 'Ela', role: '6-C', voice: FRIENDS[3].voice, intro: 'Benim Block Blast rekorum 420, geçebilecek misin?' }
     ];
 
     const LESSON_DURATION = 60;
@@ -1347,26 +1347,26 @@
     }
 
     // -----------------------------------------------------------------
-    // 6. BUILD SCHOOL 6-A, WIDE CORRIDOR, 6-B, 5-A, TENNIS & STAIRS
+    // 6. BUILD SCHOOL 6-C, WIDE CORRIDOR, 6-A, 5-A, TENNIS & STAIRS
     // -----------------------------------------------------------------
     function buildSchoolAndCorridor() {
       schoolGroup = new THREE.Group(); scene.add(schoolGroup);
 
-      // 6-A Classroom Floor & Ceiling
+      // 6-C Classroom Floor & Ceiling
       makeBox(11.0, 0.1, 9.6, 0xd4a373, 0, -0.05, 0.1, schoolGroup);
       makeBox(11.0, 0.12, 9.6, 0xf8fafc, 0, 3.76, 0.1, schoolGroup);
-      // 6-A Walls (North, South, West)
+      // 6-C Walls (North, South, West)
       makeBox(11.0, 3.7, 0.2, 0xfef3c7, 0, 1.85, -4.6, schoolGroup);
       makeBox(11.0, 3.7, 0.2, 0xfef3c7, 0, 1.85, 4.8, schoolGroup);
       makeBox(0.2, 3.7, 9.6, 0xfef3c7, -5.5, 1.85, 0.1, schoolGroup);
-      // 6-A East Wall with doorway (z: 0.7..2.5)
+      // 6-C East Wall with doorway (z: 0.7..2.5)
       makeBox(0.2, 3.7, 5.4, 0xfef3c7, 5.5, 1.85, -2.0, schoolGroup);
       makeBox(0.2, 3.7, 3.2, 0xfef3c7, 5.5, 1.85, 4.1, schoolGroup); // z: 2.5..5.7 — koridor güney duvarına uzatıldı (köşe deliği kapatıldı)
       makeBox(0.2, 1.2, 1.8, 0xfef3c7, 5.5, 3.1, 1.6, schoolGroup);
-      const sign6A = makePlaquePlane('6-A', 1.2, 0.4, '#1e3a8a', '#ffffff');
-      sign6A.position.set(5.65, 2.75, 1.6); sign6A.rotation.y = Math.PI / 2; schoolGroup.add(sign6A);
+      const sign6C = makePlaquePlane('6-C', 1.2, 0.4, '#1e3a8a', '#ffffff');
+      sign6C.position.set(5.65, 2.75, 1.6); sign6C.rotation.y = Math.PI / 2; schoolGroup.add(sign6C);
 
-      // Hinged door of 6-A
+      // Hinged door of 6-C
       classDoorPivot = new THREE.Group(); classDoorPivot.position.set(5.5, 0, 0.7);
       makeBox(0.1, 2.45, 1.75, 0x92400e, 0, 1.22, 0.875, classDoorPivot);
       makeBox(0.16, 0.08, 0.08, 0xfacc15, -0.08, 1.05, 1.55, classDoorPivot);
@@ -1379,7 +1379,7 @@
         wPane.position.set(-5.39, 1.9, wz); wPane.rotation.y = Math.PI / 2; schoolGroup.add(wPane);
         makeBox(0.12, 1.72, 0.08, 0x78350f, -5.36, 1.9, wz, schoolGroup);
       });
-      // Outside yard grass & swaying trees visible from 6-A windows
+      // Outside yard grass & swaying trees visible from 6-C windows
       makeBox(22, 0.1, 22, 0x4ade80, -16.5, -0.08, 0, schoolGroup);
       [-5, -1, 3.5].forEach((tz) => {
         const tree = new THREE.Group(); tree.position.set(-10.5, 0, tz);
@@ -1450,7 +1450,7 @@
       // ---- MAIN CORRIDOR (x: 5.5..22.5, z: -2.1..5.6) ----
       makeBox(17.0, 0.1, 7.7, 0xe2e8f0, 14.0, -0.05, 1.75, schoolGroup);
       makeBox(17.0, 0.12, 7.7, 0xf8fafc, 14.0, 3.76, 1.75, schoolGroup);
-      // North wall with doorway for 6-B (x: 17.5..19.3)
+      // North wall with doorway for 6-A (x: 17.5..19.3)
       makeBox(12.0, 3.7, 0.2, 0xf1f5f9, 11.5, 1.85, -2.1, schoolGroup);
       makeBox(3.2, 3.7, 0.2, 0xf1f5f9, 20.9, 1.85, -2.1, schoolGroup);
       makeBox(1.8, 1.2, 0.2, 0xf1f5f9, 18.4, 3.1, -2.1, schoolGroup);
@@ -1466,20 +1466,20 @@
       const corEastTop = makeBox(0.2, 1.0, 2.0, 0xf1f5f9, 22.5, 3.2, 1.9, schoolGroup);
       void corEastN; void corEastS; void corEastTop;
 
-      // 6-B Classroom Interior (x: 15.8..21.0, z: -6.8..-2.1)
+      // 6-A Classroom Interior (x: 15.8..21.0, z: -6.8..-2.1)
       makeBox(5.2, 0.1, 4.7, 0xd4a373, 18.4, -0.05, -4.45, schoolGroup);
       makeBox(5.2, 0.12, 4.7, 0xf8fafc, 18.4, 3.76, -4.45, schoolGroup); // tavan (önceden açıktı)
       makeBox(5.2, 3.7, 0.2, 0xdbeafe, 18.4, 1.85, -6.8, schoolGroup);
       makeBox(0.2, 3.7, 4.7, 0xdbeafe, 15.8, 1.85, -4.45, schoolGroup);
       makeBox(0.2, 3.7, 4.7, 0xdbeafe, 21.0, 1.85, -4.45, schoolGroup);
-      const s6B = makePlaquePlane('6-B SINIFI', 1.8, 0.42, '#1d4ed8', '#ffffff');
-      s6B.position.set(18.4, 2.85, -1.98); schoolGroup.add(s6B);
+      const s6A = makePlaquePlane('6-A SINIFI', 1.8, 0.42, '#1d4ed8', '#ffffff');
+      s6A.position.set(18.4, 2.85, -1.98); schoolGroup.add(s6A);
       makeBox(2.6, 1.2, 0.08, 0x1d4d3a, 18.4, 1.9, -6.66, schoolGroup);
       makeDeskAndChair(17.1, -4.4, schoolGroup); makeDeskAndChair(19.6, -4.4, schoolGroup);
-      const st6bA = makeCharacter(0x0284c7, 0x2c221b, 0.9, schoolGroup, '6-B Mertcan'); st6bA.position.set(17.1, 0, -3.9); st6bA.rotation.y = Math.PI;
-      const st6bB = makeCharacter(0xf472b6, 0x4a2f1e, 0.9, schoolGroup, '6-B İrem'); st6bB.position.set(19.6, 0, -3.9); st6bB.rotation.y = Math.PI;
-      otherRoomStudents.push({ room: '6-B', name: 'Mertcan', obj: st6bA, profile: { pitch: 1.04, rate: 1.08, synthBase: 250 } });
-      otherRoomStudents.push({ room: '6-B', name: 'İrem', obj: st6bB, profile: { pitch: 1.32, rate: 1.05, synthBase: 355 } });
+      const st6aA = makeCharacter(0x0284c7, 0x2c221b, 0.9, schoolGroup, '6-A Mertcan'); st6aA.position.set(17.1, 0, -3.9); st6aA.rotation.y = Math.PI;
+      const st6aB = makeCharacter(0xf472b6, 0x4a2f1e, 0.9, schoolGroup, '6-A İrem'); st6aB.position.set(19.6, 0, -3.9); st6aB.rotation.y = Math.PI;
+      otherRoomStudents.push({ room: '6-A', name: 'Mertcan', obj: st6aA, profile: { pitch: 1.04, rate: 1.08, synthBase: 250 } });
+      otherRoomStudents.push({ room: '6-A', name: 'İrem', obj: st6aB, profile: { pitch: 1.32, rate: 1.05, synthBase: 355 } });
 
       // 5-A Classroom Interior (x: 15.8..21.0, z: 5.6..10.3)
       makeBox(5.2, 0.1, 4.7, 0xd4a373, 18.4, -0.05, 7.95, schoolGroup);
@@ -1648,7 +1648,7 @@
       makeBox(10, 0.04, 34, 0xcbd5e1, 0, 0.02, 0, yardGroup);
       // School facade
       makeBox(48.4, 9, 2, 0xfef3c7, 0, 4.5, -18, yardGroup); // yan çitlere kadar uzatıldı (köşe boşlukları giderildi)
-      const schoolBanner = makePlaquePlane('ÖRNEK İLKÖĞRETİM OKULU • 6-A BAHÇESİ', 8.0, 1.1, '#1e3a8a', '#fef08a');
+      const schoolBanner = makePlaquePlane('ÖRNEK İLKÖĞRETİM OKULU • 6-C BAHÇESİ', 8.0, 1.1, '#1e3a8a', '#fef08a');
       schoolBanner.position.set(0, 6.2, -16.95); yardGroup.add(schoolBanner);
 
       // Perimeter Fences & Trees
@@ -1888,7 +1888,7 @@
         new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.12, side: THREE.DoubleSide })
       );
       ws.position.set(0, 1.68, -5.28); busGroup.add(ws);
-      const busBanner = makePlaquePlane('OKUL SERVİSİ • 6-A', 2.4, 0.36, '#1e3a8a', '#facc15', 'bold 40px Fredoka, sans-serif');
+      const busBanner = makePlaquePlane('OKUL SERVİSİ • 6-C', 2.4, 0.36, '#1e3a8a', '#facc15', 'bold 40px Fredoka, sans-serif');
       busBanner.position.set(0, 2.42, -5.12); busGroup.add(busBanner);
 
       // Rear wall with window
@@ -2074,7 +2074,7 @@
       state.camera.yaw = 0; state.camera.pitch = -0.04;
       updateChalkboardText(['Ders başladı! Tahtadaki notları defterine al (E).']);
       playBell();
-      speakLine(subj.teacher, `Günaydın 6-A! ${subj.name} dersimiz başladı. Notları kaçırmayın!`, subj.voice, teacherObj, 'teacher', true);
+      speakLine(subj.teacher, `Günaydın 6-C! ${subj.name} dersimiz başladı. Notları kaçırmayın!`, subj.voice, teacherObj, 'teacher', true);
       updateHud();
     }
 
@@ -2114,7 +2114,7 @@
         state.player.x = 7.2; state.player.z = 2.6;
         state.camera.yaw = -Math.PI / 2; state.camera.pitch = -0.02;
         playBell();
-        showToast('🔔 Teneffüs! Koridor, Su Sebili, Tenis, 6-B / 5-A ve Tahta Oyunu hazır!', 'good');
+        showToast('🔔 Teneffüs! Koridor, Su Sebili, Tenis, 6-A / 5-A ve Tahta Oyunu hazır!', 'good');
       }
       state.isSeated = false;
       state.principal.active = false;
@@ -2294,12 +2294,12 @@
     function startPrincipalVisitInClass() {
       state.principalDone = true;
       state.lessonPaused = true;
-      state.principal = { active: true, phase: 'walkIn', timer: 0, targetX: 2.1, targetZ: -1.8, warnedCount: state.principal.warnedCount, room: '6-A' };
+      state.principal = { active: true, phase: 'walkIn', timer: 0, targetX: 2.1, targetZ: -1.8, warnedCount: state.principal.warnedCount, room: '6-C' };
       if (principalObj) { principalObj.visible = true; principalObj.position.set(6.4, 0, 1.6); }
-      speakLine('Müdür Bey', 'Tık tık! Kolay gelsin 6-A! Ders nasıl gidiyor?', PRINCIPAL_PROFILE, principalObj, 'principal', true);
+      speakLine('Müdür Bey', 'Tık tık! Kolay gelsin 6-C! Ders nasıl gidiyor?', PRINCIPAL_PROFILE, principalObj, 'principal', true);
     }
 
-    function openPrincipalModal(mode = 'visit', roomName = '6-B') {
+    function openPrincipalModal(mode = 'visit', roomName = '6-A') {
       const opts = $('pr-opts'); opts.innerHTML = '';
       if (mode === 'warn') {
         state.principal.warnedCount++;
@@ -3495,7 +3495,7 @@
     }
     function friendPersona(f) {
       const grades = SUBJECTS.map((s, i) => `${s.name}: ${(f.g || [])[i] != null ? f.g[i] : '-'}`).join(', ');
-      return { name: f.name, prompt: `Sen ${f.name} adında, 6-A sınıfında okuyan ${f.age || 12} yaşında bir öğrencisin. Oyuncunun adı ${state.playerName || 'Deniz'} ve en yakın arkadaşın. Kişiliğin: ${f.intro || ''} Bazen şunları söylersin: ${(f.idle || []).join(' ')} Ders notların: ${grades}. Kısa, samimi ve doğal Türkçe ile 1-2 cümle cevap ver. Soru senin notunla ilgiliyse yukarıdaki notlarını kullan ve kendin hakkında konuş. Soru oyuncunun notuyla ilgiliyse onun hakkında konuş. Kötü söz söyleme, emin değilsen dürüst ol ama sohbeti sürdür.` };
+      return { name: f.name, prompt: `Sen ${f.name} adında, 6-C sınıfında okuyan ${f.age || 12} yaşında bir öğrencisin. Oyuncunun adı ${state.playerName || 'Deniz'} ve en yakın arkadaşın. Kişiliğin: ${f.intro || ''} Bazen şunları söylersin: ${(f.idle || []).join(' ')} Ders notların: ${grades}. Kısa, samimi ve doğal Türkçe ile 1-2 cümle cevap ver. Soru senin notunla ilgiliyse yukarıdaki notlarını kullan ve kendin hakkında konuş. Soru oyuncunun notuyla ilgiliyse onun hakkında konuş. Kötü söz söyleme, emin değilsen dürüst ol ama sohbeti sürdür.` };
     }
     function teacherPersona(s) {
       return { name: s.teacher, prompt: `Sen ${s.name} öğretmeni ${s.teacher}sun. Öğrencin ${state.playerName || 'Deniz'} sana soru soruyor. Kısa, kibar ve yol gösterici Türkçe ile 1-2 cümle cevap ver. Ders konuları: ${s.notes.join(' | ')} Öğrenciye ismiyle hitap edebilirsin. Kötü söz söyleme.` };
@@ -3784,7 +3784,7 @@
       const subj = SUBJECTS[state.lessonIdx] || SUBJECTS[0];
       const names = {
         LECTURE: [`${state.lessonIdx + 1}. Ders • ${subj.name}`, subj.teacher],
-        BREAK: ['Teneffüs • Koridor & 6-A', 'Su • Tenis • 6-B/5-A • Tahta'],
+        BREAK: ['Teneffüs • Koridor & 6-C', 'Su • Tenis • 6-A/5-A • Tahta'],
         TENNIS: ['🎾 Koridor Tenisi', 'Sen vs Kerem (İlk 5!)'],
         TO_CAFETERIA: ['↓ Yemekhaneye İn', 'Doğu Merdiveni (E)'],
         CAFETERIA: ['🍽️ Yemekhane • Öğle Arası', 'Aşçı Hasan Usta'],
@@ -3802,7 +3802,7 @@
           'İdare Katı (İstediğin Zaman!)'
         ]
       };
-      const [h1, h2] = names[p] || ['Sınıf 6-A', ''];
+      const [h1, h2] = names[p] || ['Sınıf 6-C', ''];
       if ($('hud-phase')) $('hud-phase').textContent = h1;
       if ($('hud-teacher')) $('hud-teacher').textContent = h2;
       if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
@@ -4245,9 +4245,9 @@
 
       const p = state.phase;
       if (p === 'BREAK' || p === 'TO_CAFETERIA' || p === 'TO_UPSTAIRS' || p === 'TO_CEREMONY') {
-        // Check 6-A vs Corridor vs 6-B vs 5-A vs Stairs
-        const in6ADoor = nz >= 0.8 && nz <= 2.4 && nx >= 4.7 && nx <= 6.2;
-        const in6BDoor = nx >= 17.6 && nx <= 19.2 && nz >= -2.5 && nz <= -1.2;
+        // Check 6-C vs Corridor vs 6-A vs 5-A vs Stairs
+        const in6CDoor = nz >= 0.8 && nz <= 2.4 && nx >= 4.7 && nx <= 6.2;
+        const in6ADoor = nx >= 17.6 && nx <= 19.2 && nz >= -2.5 && nz <= -1.2;
         const in5ADoor = nx >= 17.6 && nx <= 19.2 && nz >= 4.8 && nz <= 6.1;
         const inEastStair = nz >= 1.0 && nz <= 2.8 && nx >= 22.0;
         const inSouthStair = nx >= 11.6 && nx <= 13.4 && nz >= 4.9;
@@ -4264,22 +4264,22 @@
           nx = clamp(nx, 11.75, 13.25); nz = clamp(nz, 4.9, 9.8);
           if (state.stairCooldown <= 0) { playStairStep(true); state.stairCooldown = 0.28; }
           if (nz > 9.1) { startInfirmaryFloor(); return; }
-        } else if (in6ADoor || in6BDoor || in5ADoor) {
+        } else if (in6CDoor || in6ADoor || in5ADoor) {
           // free doorway transition
         } else if (nx < 5.4) {
           nx = clamp(nx, -5.0, 5.1); nz = clamp(nz, -4.1, 4.3);
         } else if (nz < -2.0) {
           nx = clamp(nx, 16.2, 20.6); nz = clamp(nz, -6.3, -2.1);
-          if (state.otherRoomWarnCooldown <= 0 && state.inOtherRoom !== '6-B') {
-            state.inOtherRoom = '6-B';
-            speakLine('6-B Mertcan', 'Aaa 6-A’dan biri sınıfımıza girdi!', otherRoomStudents[0].profile, otherRoomStudents[0].obj, 'student', true);
-            setTimeout(() => openPrincipalModal('warn', '6-B'), 750);
+          if (state.otherRoomWarnCooldown <= 0 && state.inOtherRoom !== '6-A') {
+            state.inOtherRoom = '6-A';
+            speakLine('6-A Mertcan', 'Aaa 6-C’den biri sınıfımıza girdi!', otherRoomStudents[0].profile, otherRoomStudents[0].obj, 'student', true);
+            setTimeout(() => openPrincipalModal('warn', '6-A'), 750);
           }
         } else if (nz > 5.5) {
           nx = clamp(nx, 16.2, 20.6); nz = clamp(nz, 5.6, 9.9);
           if (state.otherRoomWarnCooldown <= 0 && state.inOtherRoom !== '5-A') {
             state.inOtherRoom = '5-A';
-            speakLine('5-A Ali', 'Hocam 6-A’lı biri geldi!', otherRoomStudents[2].profile, otherRoomStudents[2].obj, 'student', true);
+            speakLine('5-A Ali', 'Hocam 6-C’li biri geldi!', otherRoomStudents[2].profile, otherRoomStudents[2].obj, 'student', true);
             setTimeout(() => openPrincipalModal('warn', '5-A'), 750);
           }
         } else {
@@ -4364,7 +4364,7 @@
           ceremonyFlagMesh.rotation.y = Math.sin(sec * 3.0) * 0.12;
         }
 
-        // Hinged 6-A door swing
+        // Hinged 6-C door swing
         if (classDoorPivot) {
           const wantOpen = state.phase === 'BREAK' || state.phase === 'TO_CAFETERIA' || state.phase === 'TO_UPSTAIRS' || state.phase === 'TO_CEREMONY' || state.principal.active;
           classDoorPivot.rotation.y = lerp(classDoorPivot.rotation.y, wantOpen ? -1.4 : 0, dt * 4.5);
@@ -4420,7 +4420,7 @@
         }
 
         // Principal surprise visit walk
-        if (state.principal.active && principalObj && state.principal.room === '6-A') {
+        if (state.principal.active && principalObj && state.principal.room === '6-C') {
           if (state.principal.phase === 'walkIn') {
             principalObj.position.x = lerp(principalObj.position.x, state.principal.targetX, dt * 2.0);
             principalObj.position.z = lerp(principalObj.position.z, state.principal.targetZ, dt * 2.0);
