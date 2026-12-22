@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sınıf 6-A — 3D interaktif okul günü oyunu: dersler, yemekhane, bahçe, revir, idare katı ve tören." />
+  <meta name="description" content="Sınıf 6-C — 3D interaktif okul günü oyunu: dersler, yemekhane, bahçe, revir, idare katı ve tören." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏫</text></svg>" />
-  <title>Sınıf 6-A — 3D Okul Günü</title>
+  <title>Sınıf 6-C — 3D Okul Günü</title>
   <!--
-    Sınıf 6-A — 3D Okul Günü (düzenlenmiş sürüm)
+    Sınıf 6-C — 3D Okul Günü (düzenlenmiş sürüm)
     Yapılanlar: antivirüs artıklarının temizlenmesi, görünür başlatma hatası,
     mobil D-Pad düzeltmesi, takılı tuş + Türkçe ses düzeltmeleri. Oyun mantığı korundu.
   -->
@@ -143,7 +143,7 @@
     <div class="glass rounded-2xl px-3 py-1.5 flex items-center gap-2 sm:gap-3 pointer-events-auto">
       <div class="leading-tight">
         <div id="hud-phase" class="font-display font-bold text-slate-800 text-xs sm:text-sm">1. Ders • Matematik</div>
-        <div id="hud-teacher" class="text-[11px] font-bold text-slate-500">Ahmet Hoca</div>
+        <div id="hud-teacher" class="text-[11px] font-bold text-slate-500">Ali Hoca</div>
       </div>
       <div id="hud-timer" class="font-display font-bold bg-indigo-600 text-white px-2.5 py-1 rounded-xl text-xs sm:text-sm min-w-[48px] text-center">60s</div>
       <div id="injury-badge" class="hidden bg-rose-600 text-white text-[11px] font-black px-2 py-1 rounded-xl animate-pulse">🤕 Sakatlık</div>
@@ -237,7 +237,7 @@
       <button id="btn-board-game" type="button" class="btn-3d bg-amber-400 text-slate-900 px-3 py-2 rounded-2xl text-xs font-black">🖍️ Tahta Oyunu (O)</button>
       <button id="btn-friend-chat-b" type="button" class="btn-3d bg-violet-500 text-white px-3 py-2 rounded-2xl text-xs font-black">🗣️ Arkadaş (K)</button>
       <button id="btn-req-infirmary-b" type="button" class="btn-3d bg-rose-500 text-white px-3 py-2 rounded-2xl text-xs font-black">🙏 Revir (R)</button>
-      <button id="btn-next-lesson" type="button" class="btn-3d bg-indigo-600 text-white px-3 py-2 rounded-2xl text-xs font-black">🔔 Derse Gir</button>
+      <button id="btn-next-lesson" type="button" class="btn-3d bg-indigo-600 text-white px-3 py-2 rounded-2xl text-xs font-black">🔔 Sınıfa Dön & Derse Gir</button>
     </div>
 
     <!-- Tennis Controls -->
@@ -263,7 +263,7 @@
       <button id="btn-visit-ceremony" type="button" class="btn-3d bg-red-600 text-white px-3 py-2 rounded-2xl text-xs font-black">🇹🇷 Tören Alanı (M)</button>
       <button id="btn-yard-friend" type="button" class="btn-3d bg-violet-500 text-white px-3 py-2 rounded-2xl text-xs font-black">🗣️ Arkadaş (K)</button>
       <button id="btn-yard-infirmary" type="button" class="btn-3d bg-rose-500 text-white px-3 py-2 rounded-2xl text-xs font-black">🙏 Revir (R)</button>
-      <button id="btn-yard-finish" type="button" class="btn-3d bg-indigo-600 text-white px-3 py-2 rounded-2xl text-xs font-black">🔔 3. Derse Gir</button>
+      <button id="btn-yard-finish" type="button" class="btn-3d bg-indigo-600 text-white px-3 py-2 rounded-2xl text-xs font-black">🔔 Sınıfa Dön & Derse Gir</button>
     </div>
 
     <!-- Basketball Controls -->
@@ -306,6 +306,7 @@
       <button id="btn-bus-phone" type="button" class="btn-3d bg-indigo-600 text-white px-4 py-2 rounded-2xl text-xs font-black">📱 Telefon: Block Blast (P)</button>
       <button id="btn-bus-chat" type="button" class="btn-3d bg-amber-400 text-slate-900 px-4 py-2 rounded-2xl text-xs font-black">🗣️ Serviste Sohbet (K)</button>
       <button id="btn-bus-report" type="button" class="btn-3d bg-emerald-500 text-white px-4 py-2 rounded-2xl text-xs font-black">🎓 Eve Var & E-Karne</button>
+      <button id="btn-next-day" type="button" class="hidden btn-3d bg-orange-500 text-white px-4 py-2 rounded-2xl text-xs font-black">🌅 Ertesi Gün Okula Git</button>
     </div>
 
     <!-- Admin Wing Controls -->
@@ -324,7 +325,7 @@
       <div class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-black mb-2">
         🏫 3D İnteraktif Okul Simülatörü
       </div>
-      <h1 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">Sınıf 6-A</h1>
+      <h1 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">Sınıf 6-C</h1>
       <p class="text-xs sm:text-sm font-bold text-slate-600 mt-1">60s Dersler • Yemekhane • Bahçe & Spor • Su Sebili • Revir • İdare Katı • İstiklal Marşı</p>
       <div id="init-error" class="hidden mt-3 text-left bg-rose-50 border-2 border-rose-300 text-rose-900 rounded-2xl p-3 text-xs font-bold" role="alert">
         <div class="font-black">⚠️ Oyun başlatılamadı</div>
@@ -499,7 +500,7 @@
   <!-- Volunteer / Oral Question Modal -->
   <div id="volunteer-modal" class="hidden fixed inset-0 z-[72] flex items-center justify-center p-3 bg-slate-900/60 backdrop-blur-sm">
     <div class="glass rounded-3xl p-5 w-full max-w-md modal-pop">
-      <h3 class="font-display font-bold text-lg text-amber-600 mb-1">✋ Sözlü Sorusu!</h3>
+      <h3 id="vol-title" class="font-display font-bold text-lg text-amber-600 mb-1">✋ Sözlü Sorusu!</h3>
       <p id="vol-q" class="text-sm font-extrabold text-slate-800 mb-3"></p>
       <div id="vol-opts" class="space-y-2"></div>
     </div>
@@ -705,7 +706,7 @@
     <div class="glass rounded-3xl p-5 sm:p-6 w-full max-w-lg modal-pop my-auto">
       <div class="text-center mb-3">
         <div class="text-xs font-black text-indigo-700 uppercase tracking-widest">T.C. Örnek İlköğretim Okulu</div>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">🎓 E-Karne • Sınıf 6-A</h2>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">🎓 E-Karne • Sınıf 6-C</h2>
         <div id="rep-student" class="text-sm font-extrabold text-slate-600 mt-0.5"></div>
       </div>
       <div id="rep-rows" class="space-y-1.5 mb-3"></div>
@@ -804,7 +805,7 @@
     // -----------------------------------------------------------------
     const SUBJECTS = [
       {
-        name: 'Matematik', from: 'Matematikten', teacher: 'Ahmet Hoca', color: '#2563eb', shirt: 0x3b82f6, hair: 0x2c221b,
+        name: 'Matematik', from: 'Matematikten', teacher: 'Ali Hoca', color: '#2563eb', shirt: 0x3b82f6, hair: 0x2c221b,
         voice: { pitch: 0.90, rate: 1.00, synthBase: 195 },
         notes: [
           '1) Üslü Sayılar: a² = a × a',
@@ -812,94 +813,222 @@
           '3) Üçgen İç Açıları Toplamı = 180°',
           '4) Kesir Toplama: Paydaları Eşitle!'
         ],
-        oral: { q: '3 × (4 + 2) işleminin sonucu kaçtır?', opts: ['14', '18', '12', '24'], ans: 1 },
+        oralPool: [
+          { q: '3 × (4 + 2) işleminin sonucu kaçtır?', opts: ['14', '18', '12', '24'], ans: 1 },
+          { q: '36 sayısının karekökü kaçtır?', opts: ['6', '8', '12', '18'], ans: 0 },
+          { q: 'Hangi kesir 1/2 ile denktir?', opts: ['1/3', '2/4', '3/5', '5/8'], ans: 1 },
+          { q: '%50 ne demektir?', opts: ['Yarım', 'Çeyrek', 'Üçte bir', 'Onda bir'], ans: 0 },
+          { q: 'En büyük asal rakam hangisidir?', opts: ['2', '3', '5', '7'], ans: 3 },
+          { q: '72 ÷ 8 işleminin sonucu kaçtır?', opts: ['7', '8', '9', '12'], ans: 2 },
+          { q: '(-3) × (-4) işleminin sonucu kaçtır?', opts: ['-12', '12', '-7', '7'], ans: 1 },
+          { q: '1 saat 15 dakika kaç dakikadır?', opts: ['65', '70', '75', '85'], ans: 2 }
+        ],
         exam: [
           { q: '2³ + 4 değeri kaçtır?', opts: ['10', '12', '14', '8'], ans: 1 },
           { q: 'Bir üçgenin iki açısı 50° ve 60° ise üçüncü açı?', opts: ['60°', '70°', '80°', '90°'], ans: 1 },
-          { q: '1/2 + 1/4 işleminin sonucu?', opts: ['2/6', '3/4', '2/4', '1'], ans: 1 }
+          { q: '1/2 + 1/4 işleminin sonucu?', opts: ['2/6', '3/4', '2/4', '1'], ans: 1 },
+          { q: '5² − 3² işleminin sonucu kaçtır?', opts: ['16', '18', '22', '24'], ans: 0 },
+          { q: '120 sayısının %25’i kaçtır?', opts: ['20', '30', '40', '50'], ans: 1 },
+          { q: 'Aşağıdakilerden hangisi asal sayıdır?', opts: ['21', '29', '33', '39'], ans: 1 },
+          { q: 'Bir kenarı 9 cm olan karenin çevresi kaç cm’dir?', opts: ['18', '27', '36', '81'], ans: 2 },
+          { q: '(-5) + 8 işleminin sonucu kaçtır?', opts: ['3', '-3', '13', '-13'], ans: 0 },
+          { q: '144 sayısının karekökü kaçtır?', opts: ['12', '14', '16', '11'], ans: 0 },
+          { q: 'Kenarları 6 cm ve 4 cm olan dikdörtgenin alanı kaç cm²’dir?', opts: ['10', '20', '24', '48'], ans: 2 },
+          { q: '2x + 6 = 14 denkleminde x kaçtır?', opts: ['3', '4', '5', '2'], ans: 1 },
+          { q: 'Dar açı kaç dereceden küçüktür?', opts: ['90°', '180°', '360°', '45°'], ans: 0 },
+          { q: '7, 14, 21, ... örüntüsünün 10. terimi kaçtır?', opts: ['63', '70', '77', '84'], ans: 1 },
+          { q: 'Bir bütünün 3/4’ü ile 1/2’si arasındaki fark kaçtır?', opts: ['1/4', '1/8', '2/4', '1/2'], ans: 0 },
+          { q: '3/5 kesrinin ondalık karşılığı kaçtır?', opts: ['0,35', '0,6', '0,75', '1,6'], ans: 1 }
         ],
         tips: ['İşlem önceliğinde hep parantez içiyle başla!', 'Üçgenin iç açıları daima 180 derece eder.', 'Kesirlerde paydaları eşitlemek işin yarısıdır!', 'Önce soruyu oku, sonra işlemi yap, aceleye gerek yok!']
       },
       {
-        name: 'Türkçe', from: 'Türkçeden', teacher: 'Elif Hoca', color: '#db2777', shirt: 0xec4899, hair: 0x4a2f1e,
-        voice: { pitch: 1.24, rate: 1.04, synthBase: 310 },
+        name: 'Türkçe', from: 'Türkçeden', teacher: 'Çisel Hoca', color: '#db2777', shirt: 0xec4899, hair: 0x4a2f1e,
+        voice: { pitch: 1.33, rate: 1.04, synthBase: 355 },
         notes: [
           '1) İsim: Varlıkları karşılayan sözcük',
           '2) Sıfat: İsimlerin önüne gelip niteler',
           '3) Eş Anlamlı: Cevap ↔ Yanıt',
           '4) Yazım: Özel adlar büyük harfle başlar!'
         ],
-        oral: { q: 'Hangisinde yazım yanlışı YOKTUR?', opts: ['türkçe dersi', 'Ankaraya', 'Türkçe’yi', 'kitab okudu'], ans: 2 },
+        oralPool: [
+          { q: 'Hangisinde yazım yanlışı YOKTUR?', opts: ['türkçe dersi', 'Ankaraya', 'Türkçe’yi', 'kitab okudu'], ans: 2 },
+          { q: '"Güzel" kelimesinin zıt anlamlısı hangisidir?', opts: ['Sevimli', 'Çirkin', 'Parlak', 'Şirin'], ans: 1 },
+          { q: 'Cümlelerin sonuna genelde hangi işaret konur?', opts: ['Virgül', 'Nokta', 'Tire', 'Kesme'], ans: 1 },
+          { q: '"Ben" kelimesi hangi türdendir?', opts: ['İsim', 'Sıfat', 'Zamir', 'Fiil'], ans: 2 },
+          { q: 'Aşağıdakilerden hangisi isimdir?', opts: ['Koşmak', 'Ev', 'Çabuk', 'Yarın'], ans: 1 },
+          { q: '"Aynı" kelimesinin eş anlamlısı hangisidir?', opts: ['Farklı', 'Benzer', 'Özdeş', 'Uzak'], ans: 2 },
+          { q: 'Hangisinde yazım yanlışı VARDIR?', opts: ['Ali nin', 'kitabım', 'okula', 'güzeldi'], ans: 0 },
+          { q: 'Hangisi beş duyumuzdan biri DEĞİLDİR?', opts: ['Görme', 'Duyma', 'Düşünme', 'Koklama'], ans: 2 }
+        ],
         exam: [
           { q: '"Mavi gömlek" ifadesinde sıfat hangisidir?', opts: ['Mavi', 'gömlek', 'ikisi de', 'yoktur'], ans: 0 },
           { q: '"Yanıt" kelimesinin eş anlamlısı?', opts: ['Soru', 'Cevap', 'Defter', 'Kalem'], ans: 1 },
-          { q: 'Özel adlara gelen çekim ekleri neyle ayrılır?', opts: ['Virgül', 'Kesme işareti', 'Nokta', 'Tire'], ans: 1 }
+          { q: 'Özel adlara gelen çekim ekleri neyle ayrılır?', opts: ['Virgül', 'Kesme işareti', 'Nokta', 'Tire'], ans: 1 },
+          { q: '"Elif yarın bize gelecek." cümlesindeki zamir hangisidir?', opts: ['Elif', 'yarın', 'bize', 'gelecek'], ans: 2 },
+          { q: '"Sevinç" kelimesinin eş anlamlısı hangisidir?', opts: ['Mutluluk', 'Üzüntü', 'Korku', 'Şaşkınlık'], ans: 0 },
+          { q: 'Aşağıdakilerden hangisi cümle DEĞİLDİR?', opts: ['Ne güzel bir gün!', 'Ahmet nerede?', 'Kitap ve kalem', 'Koşarak geldi.'], ans: 2 },
+          { q: 'Hangisinde büyük harf kullanımı yanlıştır?', opts: ['İstanbul Boğazı', 'Van Gölü', 'türkçe dersi', 'Atatürk'], ans: 2 },
+          { q: 'Aşağıdakilerden hangisi fiildir?', opts: ['Kalem', 'Hızlı', 'Koştu', 'Masa'], ans: 2 },
+          { q: '"Yardımlaşma" kelimesinin kökü hangisidir?', opts: ['Yardım', 'Yardımlaşma', 'Yar', 'Yardımcı'], ans: 0 },
+          { q: 'Cümlede ara sözleri belirtmek için hangi işaret kullanılır?', opts: ['Virgül', 'Nokta', 'Soru işareti', 'Ünlem'], ans: 0 },
+          { q: '"Açık" kelimesinin zıt anlamlısı hangisidir?', opts: ['Kapalı', 'Aydınlık', 'Geniş', 'Hızlı'], ans: 0 },
+          { q: '"Kitaplarımı çantama koydum." cümlesi kaç kelimeden oluşur?', opts: ['3', '4', '2', '5'], ans: 0 },
+          { q: 'Hangisi sıfat tamlamasıdır?', opts: ['Kırmızı araba', 'Arabayı boyadı', 'Hızlı koştu', 'Okulda buluştu'], ans: 0 },
+          { q: 'Aşağıdakilerden hangisi duygu bildirmez?', opts: ['Sevinç', 'Korku', 'Masa', 'Öfke'], ans: 2 },
+          { q: 'Aşağıdakilerden hangisi tekil isimdir?', opts: ['Kitaplar', 'Evler', 'Okul', 'Kalemler'], ans: 2 }
         ],
         tips: ['Özel adların ilk harfini asla küçük yazma!', 'Sıfatlar ismin önüne gelir ve onu niteler.', 'Cümledeki fiili bulursan cümlenin iskeletini çözmüş olursun!', 'Kitap okumak kelime dağarcığını büyütür, her gün biraz oku!']
       },
       {
-        name: 'Fen Bilimleri', from: 'Fen dersinden', teacher: 'Selim Hoca', color: '#059669', shirt: 0x10b981, hair: 0x1e293b,
-        voice: { pitch: 0.86, rate: 0.96, synthBase: 175 },
+        name: 'Fen Bilimleri', from: 'Fen dersinden', teacher: 'Ayla Hoca', color: '#059669', shirt: 0x10b981, hair: 0x1e293b,
+        voice: { pitch: 1.32, rate: 1.02, synthBase: 350 },
         notes: [
           '1) Güneş: En yakın ısı ve ışık yıldızımız',
           '2) Madde Halleri: Katı, Sıvı, Gaz',
           '3) Kuvvet birimi: Newton (N)',
           '4) Geri Dönüşüm çevreyi korur!'
         ],
-        oral: { q: 'Kuvvetin ölçüm birimi nedir?', opts: ['Kilogram', 'Newton', 'Litre', 'Metre'], ans: 1 },
+        oralPool: [
+          { q: 'Kuvvetin ölçüm birimi nedir?', opts: ['Kilogram', 'Newton', 'Litre', 'Metre'], ans: 1 },
+          { q: 'Canlıların en küçük yapı birimi hangisidir?', opts: ['Organ', 'Doku', 'Hücre', 'Kemik'], ans: 2 },
+          { q: 'Deniz seviyesinde su kaç derecede kaynar?', opts: ['80°C', '90°C', '100°C', '120°C'], ans: 2 },
+          { q: 'Hangisi ışık kaynağı DEĞİLDİR?', opts: ['Güneş', 'Mum', 'Ayna', 'Ampul'], ans: 2 },
+          { q: 'Dünya kendi ekseni etrafında kaç saatte döner?', opts: ['12 saat', '24 saat', '30 gün', '365 gün'], ans: 1 },
+          { q: 'Nefes alıp verdiğimiz organ hangisidir?', opts: ['Kalp', 'Akciğer', 'Karaciğer', 'Mide'], ans: 1 },
+          { q: 'Limonun tadı nasıldır?', opts: ['Tatlı', 'Ekşi', 'Tuzlu', 'Acı'], ans: 1 },
+          { q: 'Yer çekimi bizi nereye çeker?', opts: ['Gökyüzüne', 'Ay’a', 'Dünya’nın merkezine', 'Güneş’e'], ans: 2 }
+        ],
         exam: [
           { q: 'Suyun 0°C altında geçtiği hâl?', opts: ['Sıvı', 'Gaz', 'Katı (Buz)', 'Plazma'], ans: 2 },
           { q: 'Dünya’ya en yakın yıldız hangisidir?', opts: ['Ay', 'Güneş', 'Mars', 'Venüs'], ans: 1 },
-          { q: 'Aşağıdakilerden hangisi yenilenebilir enerji?', opts: ['Kömür', 'Petrol', 'Rüzgâr', 'Doğalgaz'], ans: 2 }
+          { q: 'Aşağıdakilerden hangisi yenilenebilir enerji?', opts: ['Kömür', 'Petrol', 'Rüzgâr', 'Doğalgaz'], ans: 2 },
+          { q: 'Bitkilerin güneş ışığıyla besin üretmesine ne denir?', opts: ['Fotosentez', 'Solunum', 'Terleme', 'Döllenme'], ans: 0 },
+          { q: 'Dünya’nın uydusu hangisidir?', opts: ['Güneş', 'Ay', 'Mars', 'Yıldız'], ans: 1 },
+          { q: 'Sıcaklık hangi birimle ölçülür?', opts: ['Litre', 'Derece', 'Kilogram', 'Metre'], ans: 1 },
+          { q: 'Aşağıdakilerden hangisi bir gezegen DEĞİLDİR?', opts: ['Dünya', 'Mars', 'Güneş', 'Jüpiter'], ans: 2 },
+          { q: 'Hangisi canlıların özelliği DEĞİLDİR?', opts: ['Büyüme', 'Üreme', 'Taşlaşma', 'Beslenme'], ans: 2 },
+          { q: 'Aşağıdakilerden hangisi gaz hâlindeki maddeye örnektir?', opts: ['Buz', 'Su buharı', 'Demir', 'Tahta'], ans: 1 },
+          { q: 'Güneş tutulması ne zaman olur?', opts: ['Ay, Dünya ile Güneş arasına girince', 'Dünya kendi etrafında dönünce', 'Bulutlar Güneş’i kapatınca', 'Yıldız kayınca'], ans: 0 },
+          { q: 'Hangisi yenilenemez enerji kaynağıdır?', opts: ['Güneş', 'Rüzgâr', 'Kömür', 'Su'], ans: 2 },
+          { q: 'Kuvveti ölçen aletin adı nedir?', opts: ['Termometre', 'Dinamometre', 'Barometre', 'Cetvel'], ans: 1 },
+          { q: 'Vücudumuzda kanı pompalayan organ hangisidir?', opts: ['Kalp', 'Akciğer', 'Karaciğer', 'Beyin'], ans: 0 },
+          { q: 'Aşağıdakilerden hangisi geri dönüştürülebilir?', opts: ['Plastik şişe', 'Sigara izmariti', 'Islak mendil', 'Porselen tabak'], ans: 0 },
+          { q: 'Ses boşlukta yayılabilir mi?', opts: ['Evet', 'Hayır', 'Bazen', 'Sadece gece yayılır'], ans: 1 }
         ],
         tips: ['Güneş bir gezegen değil, yıldızdır!', 'Kuvvet dinamometre ile ölçülür, birimi Newton!', 'Güneş tutulması her ay olmaz, sakın şaşırma!', 'Deney yaparken gözlemlerini not almayı unutma!']
       },
       {
-        name: 'Sosyal Bilgiler', from: 'Sosyal Bilgilerden', teacher: 'Zeynep Hoca', color: '#d97706', shirt: 0xf59e0b, hair: 0x3b2314,
-        voice: { pitch: 1.18, rate: 1.00, synthBase: 285 },
+        name: 'Sosyal Bilgiler', from: 'Sosyal Bilgilerden', teacher: 'Murat Hoca', color: '#d97706', shirt: 0xf59e0b, hair: 0x3b2314,
+        voice: { pitch: 0.90, rate: 1.00, synthBase: 200 },
         notes: [
           '1) Yönler: Kuzey, Güney, Doğu, Batı',
           '2) Türkiye’nin başkenti: Ankara',
           '3) Anadolu: Pek çok uygarlığa beşik',
           '4) Demokrasi: Eşit hak ve sorumluluk'
         ],
-        oral: { q: 'Güneşin doğduğu yön hangisidir?', opts: ['Batı', 'Kuzey', 'Doğu', 'Güney'], ans: 2 },
+        oralPool: [
+          { q: 'Güneşin doğduğu yön hangisidir?', opts: ['Batı', 'Kuzey', 'Doğu', 'Güney'], ans: 2 },
+          { q: 'Saat yönünde giderken güneyden sonra hangi yön gelir?', opts: ['Doğu', 'Kuzey', 'Batı', 'Güneybatı'], ans: 2 },
+          { q: 'Kızılay ne iş yapar?', opts: ['Yardım toplar ve dağıtır', 'Uçak uçurur', 'Okul yapar', 'Hava tahmin eder'], ans: 0 },
+          { q: 'Türkiye kaç coğrafi bölgeden oluşur?', opts: ['5', '6', '7', '8'], ans: 2 },
+          { q: 'Belediye başkanı neyi yönetir?', opts: ['Okulumuzu', 'Şehrimizi', 'Postaneyi', 'Fabrikayı'], ans: 1 },
+          { q: 'Hangisi tarihi eser DEĞİLDİR?', opts: ['Topkapı Sarayı', 'Efes', 'Yeni yapılan AVM', 'Truva'], ans: 2 },
+          { q: '19 Mayıs’ta hangi bayram kutlanır?', opts: ['Cumhuriyet Bayramı', 'Gençlik ve Spor Bayramı', 'Zafer Bayramı', 'Çocuk Bayramı'], ans: 1 },
+          { q: 'Ülkemizden geçen en uzun nehir hangisidir?', opts: ['Nil', 'Kızılırmak', 'Tuna', 'Meriç'], ans: 1 }
+        ],
         exam: [
           { q: 'Ülkemizin başkenti hangisidir?', opts: ['İstanbul', 'İzmir', 'Ankara', 'Bursa'], ans: 2 },
           { q: 'Kuzeyin tam zıt yönü nedir?', opts: ['Doğu', 'Güney', 'Batı', 'Kuzeydoğu'], ans: 1 },
-          { q: 'Cumhuriyetimizin kurucusu kimdir?', opts: ['Fatih', 'Atatürk', 'İnönü', 'Barbaros'], ans: 1 }
+          { q: 'Cumhuriyetimizin kurucusu kimdir?', opts: ['Fatih', 'Atatürk', 'İnönü', 'Barbaros'], ans: 1 },
+          { q: 'Türkiye’nin en kalabalık ili hangisidir?', opts: ['Ankara', 'İzmir', 'İstanbul', 'Bursa'], ans: 2 },
+          { q: 'Cumhuriyet Bayramı hangi tarihte kutlanır?', opts: ['23 Nisan', '19 Mayıs', '30 Ağustos', '29 Ekim'], ans: 3 },
+          { q: 'Anıtkabir hangi şehrimizdedir?', opts: ['İstanbul', 'Samsun', 'Ankara', 'İzmir'], ans: 2 },
+          { q: 'Haritada mavi renk neyi gösterir?', opts: ['Dağları', 'Denizi ve suları', 'Ovaları', 'Yolları'], ans: 1 },
+          { q: 'Pusulanın kırmızı ucu her zaman nereyi gösterir?', opts: ['Kuzeyi', 'Güneyi', 'Doğuyu', 'Batıyı'], ans: 0 },
+          { q: 'İstiklal Marşı’mızın yazarı kimdir?', opts: ['Nazım Hikmet', 'Mehmet Akif Ersoy', 'Ziya Gökalp', 'Yunus Emre'], ans: 1 },
+          { q: 'Hangisi bir doğal afet DEĞİLDİR?', opts: ['Deprem', 'Sel', 'Volkan patlaması', 'Trafik kazası'], ans: 3 },
+          { q: 'Ülkemizin resmi dili hangisidir?', opts: ['İngilizce', 'Türkçe', 'Arapça', 'Almanca'], ans: 1 },
+          { q: 'Atatürk hangi şehirde doğmuştur?', opts: ['İstanbul', 'Selanik', 'Ankara', 'Trabzon'], ans: 1 },
+          { q: 'Aşağıdakilerden hangisi bir kıta DEĞİLDİR?', opts: ['Asya', 'Avrupa', 'Afrika', 'İzlanda'], ans: 3 },
+          { q: 'Aşağıdakilerden hangisi bir ilimizdir?', opts: ['Bodrum', 'Selçuk', 'Konya', 'Kuşadası'], ans: 2 },
+          { q: 'Demokraside kararlar nasıl alınır?', opts: ['Çokluk oyuyla', 'Tek kişinin kararıyla', 'Kura ile', 'Yazı tura ile'], ans: 0 }
         ],
         tips: ['Güneş doğudan doğar, batıdan batar.', 'Başkentimiz Ankara, kalbimiz Cumhuriyet!', 'Haritaya bakarken önce yönleri kontrol et!', 'Cumhuriyet Bayramı 29 Ekim tarihinde kutlanır!']
       },
       {
-        name: 'İngilizce', from: 'İngilizceden', teacher: 'Ayşe Hoca', color: '#7c3aed', shirt: 0x8b5cf6, hair: 0x261a14,
-        voice: { pitch: 1.28, rate: 1.03, synthBase: 335 },
+        name: 'İngilizce', from: 'İngilizceden', teacher: 'Şebnem Hoca', color: '#7c3aed', shirt: 0x8b5cf6, hair: 0x261a14,
+        voice: { pitch: 1.35, rate: 1.04, synthBase: 360 },
         notes: [
           '1) Book = Kitap, Notebook = Defter',
           '2) Good morning = Günaydın',
           '3) Colors: Red, Blue, Green, Yellow',
           '4) Thank you! = Teşekkür ederim!'
         ],
-        oral: { q: '"Notebook" kelimesinin Türkçesi nedir?', opts: ['Silgi', 'Defter', 'Tahta', 'Cetvel'], ans: 1 },
+        oralPool: [
+          { q: '"Notebook" kelimesinin Türkçesi nedir?', opts: ['Silgi', 'Defter', 'Tahta', 'Cetvel'], ans: 1 },
+          { q: '"Book" ne demektir?', opts: ['Kitap', 'Kalem', 'Çanta', 'Silgi'], ans: 0 },
+          { q: '"Red" hangi renktir?', opts: ['Mavi', 'Kırmızı', 'Yeşil', 'Sarı'], ans: 1 },
+          { q: '"Teacher" kimdir?', opts: ['Öğrenci', 'Öğretmen', 'Doktor', 'Şoför'], ans: 1 },
+          { q: '"Sit down" ne demektir?', opts: ['Kalk', 'Otur', 'Koş', 'Sus'], ans: 1 },
+          { q: '"Happy" ne demektir?', opts: ['Mutlu', 'Üzgün', 'Kızgın', 'Yorgun'], ans: 0 },
+          { q: '"Sun" nedir?', opts: ['Ay', 'Güneş', 'Bulut', 'Yağmur'], ans: 1 },
+          { q: '"Water" ne demektir?', opts: ['Süt', 'Su', 'Ekmek', 'Çay'], ans: 1 }
+        ],
         exam: [
           { q: '"Good morning" ne demektir?', opts: ['İyi geceler', 'Hoşçakal', 'Günaydın', 'Teşekkürler'], ans: 2 },
           { q: '"Green" hangi renktir?', opts: ['Mavi', 'Kırmızı', 'Yeşil', 'Sarı'], ans: 2 },
-          { q: 'Okul kelimesinin İngilizcesi?', opts: ['School', 'Pencil', 'Window', 'Chair'], ans: 0 }
+          { q: 'Okul kelimesinin İngilizcesi?', opts: ['School', 'Pencil', 'Window', 'Chair'], ans: 0 },
+          { q: '"Thank you" ne demektir?', opts: ['Günaydın', 'Teşekkür ederim', 'Hoşçakal', 'Özür dilerim'], ans: 1 },
+          { q: '"Apple" hangi meyvedir?', opts: ['Armut', 'Elma', 'Portakal', 'Üzüm'], ans: 1 },
+          { q: '"He is my friend" cümlesinin Türkçesi nedir?', opts: ['O benim düşmanımdır', 'O benim arkadaşımdır', 'Ben onun öğretmeniyim', 'O benim kardeşimdir'], ans: 1 },
+          { q: '"Blue" hangi renktir?', opts: ['Mavi', 'Siyah', 'Mor', 'Turuncu'], ans: 0 },
+          { q: '"Cat" ne demektir?', opts: ['Köpek', 'Kedi', 'Kuş', 'Balık'], ans: 1 },
+          { q: '"Goodbye" ne demektir?', opts: ['Merhaba', 'Hoşçakal', 'Günaydın', 'İyi akşamlar'], ans: 1 },
+          { q: '"Pencil" hangi okul malzemesidir?', opts: ['Silgi', 'Kurşun kalem', 'Cetvel', 'Defter'], ans: 1 },
+          { q: '"How are you?" sorusuna doğru cevap hangisidir?', opts: ['I am fine', 'Thank you', 'Good morning', 'My name is Deniz'], ans: 0 },
+          { q: '"Dog" ne demektir?', opts: ['Kedi', 'Kuş', 'Köpek', 'At'], ans: 2 },
+          { q: '"Window" ne demektir?', opts: ['Kapı', 'Pencere', 'Masa', 'Perde'], ans: 1 },
+          { q: '"Good night" ne demektir?', opts: ['Günaydın', 'İyi günler', 'İyi geceler', 'İyi akşamlar'], ans: 2 },
+          { q: 'Hangisi bir renk DEĞİLDİR?', opts: ['Yellow', 'Happy', 'Purple', 'Pink'], ans: 1 }
         ],
         tips: ['School = okul, Teacher = öğretmen, Student = öğrenci!', 'Renkleri tekrar etmeyi unutma!', 'How are you sorusuna I am fine diye cevap verilir!', 'Her gün 5 yeni İngilizce kelime öğrenmeye çalış!']
       }
     ];
 
+    // Haftalik ders programi (okuldaki gercek program — 6-C, gun gun ilerler)
+    const ACTIVITIES = {
+      iskills: { name: 'İSKILLS', teacher: 'Doğal Hoca', shirt: 0xf97316, hair: 0x2b1d14, voice: { pitch: 0.88, rate: 1.03, synthBase: 195 }, notes: ["1) Reading: 'The quick brown fox jumps over the lazy dog.'", "2) Listen & repeat: 'I can speak English clearly.'", "3) Pronunciation: th — think, thanks, three, Thursday", "4) Repeat loudly: 'She sells seashells by the seashore.'"], intro: 'Hello 6-C! Welcome to İSKILLS! Today we read, listen and practice pronunciation. Listen carefully — I will speak English all lesson!' },
+      bilisim: { name: 'Bilişim', teacher: 'Ebru Hoca', shirt: 0x06b6d4, hair: 0x4a2f1e, voice: { pitch: 1.32, rate: 1.05, synthBase: 350 }, notes: ['1) Bilgisayar: Veri işleyen makine', '2) Donanım: Görünen parçalar', '3) Yazılım: Programlar', '4) İnternet güvenliği çok önemli'], intro: 'Bilişim Kulübü dersindeyiz! Yemekhanenin yanındaki Bilişim Odasında bilgisayarlar dünyasını keşfediyoruz.' },
+      etkinlik: { name: 'S. Etkinlik', teacher: 'Murat Hoca', shirt: 0x78350f, hair: 0x3b2314, voice: { pitch: 0.90, rate: 1.00, synthBase: 200 }, notes: ['1) Kulüp çalışmaları', '2) Sosyal sorumluluk projeleri', '3) Sanat ve spor etkinlikleri', '4) Sınıfça güzel bir proje'], intro: 'Etkinlik saatindeyiz! Sınıfça harika bir proje yapacağız.' },
+      isp: { name: 'İspanyolca', teacher: 'Veda Hoca', shirt: 0x14b8a6, hair: 0x2b1d14, voice: { pitch: 1.32, rate: 1.05, synthBase: 345 }, notes: ['1) ¡Hola! = Merhaba', '2) Gracias = Teşekkürler', '3) Colores: rojo, azul, verde, amarillo', '4) Números: uno, dos, tres, cuatro'], intro: '¡Hola, 6-C! Bienvenidos a la clase de español. Hoy aprendemos palabras nuevas.' },
+      beden: { name: 'Beden Eğitimi', teacher: 'Hüseyin Hoca', shirt: 0xdc2626, hair: 0x1e293b, voice: { pitch: 0.90, rate: 1.08, synthBase: 205 }, notes: ['1) Isınma hareketleri önemli', '2) Takım oyunları', '3) Sağlıklı yaşam', '4) Fair play (adillik)'], intro: 'Hadi bakalım! Beden dersindeyiz: yağmur yağarsa -2 kattaki salona, yağmazsa bahçeye çıkıyoruz!' },
+      stem: { name: 'STEM', teacher: 'Ebru Hoca', shirt: 0x0ea5e9, hair: 0x4a2f1e, voice: { pitch: 1.32, rate: 1.05, synthBase: 350 }, notes: ['1) Fen + Teknoloji + Mühendislik + Matematik', '2) Köprü tasarımı projesi', '3) Deneyerek öğrenme', '4) Problem çözme adımları'], intro: 'STEM dersinde Bilişim Odasında kendi köprümüzü tasarlıyoruz!' },
+      msh: { name: 'MSH', teacher: 'Şirin Hoca', shirt: 0xec4899, hair: 0x2b1d14, voice: { pitch: 1.34, rate: 1.04, synthBase: 355 }, notes: ['1) MSH = Matematik Sınav Hazırlık', '2) Soru bankasındaki matematik sorularını çözüyoruz', '3) Yanlış yapmaktan korkma, beraber çözeceğiz', '4) Sınav günü taktiklerini konuşuyoruz'], intro: 'MSH dersindeyiz! Bugün matematik soru bankasından sorular çözüp sınava hazırlanacağız.' },
+      muzik: { name: 'Müzik-Resim', teacher: 'Emrah Hoca', shirt: 0xa855f7, hair: 0x3b2314, voice: { pitch: 0.95, rate: 1.02, synthBase: 215 }, notes: ['1) Ritim çalışmaları', '2) Nota değerleri', '3) Renkler ve desenler', '4) Duygularımızı resmedelim'], intro: 'Müzik-Resim dersinde hem çalıp hem çizeceğiz!' },
+      almanca: { name: 'Almanca', teacher: 'Neslihan Hoca', shirt: 0xf59e0b, hair: 0x261a14, voice: { pitch: 1.30, rate: 1.03, synthBase: 340 }, notes: ['1) Guten Tag = Günaydın', '2) Danke = Teşekkürler', '3) Farben: Rot, Blau, Grün', '4) Zahlen: Eins, Zwei, Drei'], intro: 'Guten Tag, 6-C! Herzlich willkommen zum Deutschunterricht! Heute lernen wir Deutschland und die deutsche Sprache kennen.' },
+      ob: { name: 'OB', teacher: 'Adem Hoca', shirt: 0x6366f1, hair: 0x1e293b, voice: { pitch: 0.93, rate: 1.02, synthBase: 215 }, notes: ['1) OB: Kütüphane saati — kitap okuyoruz', '2) Sessizce okuma zamanı', '3) Sevdiğin kitaptan arkadaşına bahset', '4) Okuma listene yeni kitaplar ekle'], intro: 'OB dersinde kütüphaneye gidiyoruz! Yukarıda, revirin yanındaki kütüphanede kitap okuyacağız.' },
+      fsh: { name: 'FSH', teacher: 'Ayla Hoca', shirt: 0x10b981, hair: 0x1e293b, voice: { pitch: 1.32, rate: 1.02, synthBase: 350 }, notes: ['1) FSH = Fen Sınav Hazırlık', '2) Soru bankasındaki fen sorularını çözüyoruz', '3) Deney sorularına özellikle dikkat', '4) Beraber tekrar edip sınava hazır olacağız'], intro: 'FSH dersindeyiz! Fen soru bankasından sorular çözerek sınava hazırlanıyoruz!' },
+      din: { name: 'Din Kültürü', teacher: 'Fatma Hoca', shirt: 0x78716c, hair: 0x3b2314, voice: { pitch: 1.33, rate: 1.00, synthBase: 355 }, notes: ['1) Sevgi ve saygı', '2) Yardımlaşma güzeldir', '3) Doğruluk ve dürüstlük', '4) Çevreye özen gösterelim'], intro: 'Din Kültürü dersinde değerlerimizi konuşuyoruz.' }
+    };
+    const WEEK_PROGRAM = [
+      { day: 'Pazartesi', slots: [{ s: 3 }, { a: 'iskills' }, { s: 0 }, { a: 'bilisim' }, { s: 4 }, 'YEMEK', { a: 'etkinlik' }, { s: 0 }] },
+      { day: 'Salı', slots: [{ a: 'iskills' }, { a: 'isp' }, { a: 'beden' }, { a: 'stem' }, { s: 1 }, 'YEMEK', { s: 1 }, { a: 'ob' }, { s: 4 }] },
+      { day: 'Çarşamba', slots: [{ s: 1 }, { a: 'msh' }, { s: 4 }, { s: 2 }, { s: 2 }, 'YEMEK', { a: 'muzik' }, { a: 'almanca' }, { s: 0 }] },
+      { day: 'Perşembe', slots: [{ s: 1 }, { a: 'beden' }, { a: 'fsh' }, { s: 4 }, 'YEMEK', { s: 4 }, { s: 3 }] },
+      { day: 'Cuma', slots: [{ s: 0 }, { s: 2 }, { a: 'almanca' }, 'YEMEK', { a: 'din' }, { s: 4 }, { a: 'isp' }] }
+    ];
+
     const FRIENDS = [
-      { id: 'kerem',  name: 'Kerem',  shirt: 0xef4444, hair: 0x2b1d14, desk: [-2.4,  2.2], voice: { pitch: 1.06, rate: 1.06, synthBase: 255 }, age: 12, g: [80, 60, 70, 65, 55], subjSelf: ['{from} {grade} aldım knk, hocaya bile gösterdim notumu!', '{from} {grade} aldım, bu hafta formdayım!'], subjPlayer: ['{from} sen de iyi çalıştıysan yüksek alırsın knk!', '{from} notların iyiyse rahat rahat geçersin!'], intro: '{player}! Geldin mi knk? Teneffüste tenis maçım var, izleyeceksin değil mi?', greet: ['Naber {player}! İyiyim ya, maç günü gibi enerjiyim!', 'Selam knk! Bende durumlar süper, sen nasılsın?'], examSelf: ['Valla ben notlarımı yazdıysam 90 üstü alırım, kendime güveniyorum!', 'Çalıştım knk, bence sınavdan 85 üstü alırım!'], examPlayer: ['Sen de notlarını yazdıysan 90 üstü alırsın bence, güveniyorum sana!', 'Çalışan alır knk, sen de iyi bir not alırsın!'], play: ['Tenis mi? Hemen gel, seni 5-0 yenmeye hazırım!', 'Maç mı? Ben varım, raketimi kaptım bile!'], food: ['Köfte gününe bayılıyorum knk, iki tabak gömerim!'], idle: ['Bugün koridorda rekor kıracağız, izle beni!', 'Sence bugün hava nasıl olacak, bahçede maç yapılır mı?', 'Geçen maçta son sayıyı nasıl aldığımı gördün mü? Efsaneydi!'] },
+      { id: 'kerem',  name: 'Kerem',  shirt: 0xef4444, hair: 0x2b1d14, desk: [-2.4,  2.2], voice: { pitch: 1.00, rate: 1.06, synthBase: 235 }, age: 12, g: [80, 60, 70, 65, 55], subjSelf: ['{from} {grade} aldım knk, hocaya bile gösterdim notumu!', '{from} {grade} aldım, bu hafta formdayım!'], subjPlayer: ['{from} sen de iyi çalıştıysan yüksek alırsın knk!', '{from} notların iyiyse rahat rahat geçersin!'], intro: '{player}! Geldin mi knk? Teneffüste tenis maçım var, izleyeceksin değil mi?', greet: ['Naber {player}! İyiyim ya, maç günü gibi enerjiyim!', 'Selam knk! Bende durumlar süper, sen nasılsın?'], examSelf: ['Valla ben notlarımı yazdıysam 90 üstü alırım, kendime güveniyorum!', 'Çalıştım knk, bence sınavdan 85 üstü alırım!'], examPlayer: ['Sen de notlarını yazdıysan 90 üstü alırsın bence, güveniyorum sana!', 'Çalışan alır knk, sen de iyi bir not alırsın!'], play: ['Tenis mi? Hemen gel, seni 5-0 yenmeye hazırım!', 'Maç mı? Ben varım, raketimi kaptım bile!'], food: ['Köfte gününe bayılıyorum knk, iki tabak gömerim!'], idle: ['Bugün koridorda rekor kıracağız, izle beni!', 'Sence bugün hava nasıl olacak, bahçede maç yapılır mı?', 'Geçen maçta son sayıyı nasıl aldığımı gördün mü? Efsaneydi!'] },
       { id: 'zeynep', name: 'Zeynep', shirt: 0xec4899, hair: 0x4a2f1e, desk: [ 2.4,  2.2], voice: { pitch: 1.30, rate: 1.05, synthBase: 345 }, age: 12, g: [85, 95, 80, 90, 85], subjSelf: ['{from} {grade} aldım, düzenli çalışmanın sonucu bu!', '{from} {grade} aldım, defterim de çok düzenliydi.'], subjPlayer: ['{from} her gün tekrar edersen yüksek alırsın!', '{from} notlarını düzenlersen rahat edersin.'], intro: '{player}, hoş geldin! Defterini düzenledin mi bugün?', greet: ['Merhaba {player}! Ben iyiyim, kitap okuyordum biraz.', 'Selam! Çok iyiyim, sen nasılsın?'], examSelf: ['Ben her gün tekrar ettiğim için sınavdan 90 üstü alırım diye düşünüyorum.', 'Notlarım düzenli, o yüzden sınavda zorlanmam; 90 üstü alırım sanırım.'], examPlayer: ['Sen de her gün biraz tekrar edersen 90 üstü alırsın bence!', 'Notlarını düzenlersen sınavda çok rahat edersin.'], play: ['Maç yapalım, ama önce ödevler bitsin olur mu?', 'Tenis oynayabiliriz, yalnız terlemeyelim çok!'], food: ['Sütlaç benim favorim, sütlaç günü harika oluyor!'], idle: ['Bu hafta yeni bir hikaye kitabı bitirdim, çok güzeldi!', 'Defterimdeki notlar o kadar düzenli ki öğretmen bile beğendi.', 'Kütüphanede ders çalışmak bana çok iyi geliyor.'] },
       { id: 'ege',    name: 'Ege',    shirt: 0x10b981, hair: 0x1e293b, desk: [-2.4,  0.5], voice: { pitch: 1.00, rate: 1.04, synthBase: 235 }, age: 13, g: [70, 75, 90, 80, 60], subjSelf: ['{from} {grade} aldım knk, sakin sakin çalıştım.', '{from} {grade} aldım, telaşa gerek yokmuş.'], subjPlayer: ['{from} telaş yapmazsan rahat rahat yüksek alırsın.', '{from} sakin çalışırsan notun güzel gelir.'], intro: 'Selam {player}! Sakin sakin konuşalım, ne var ne yok?', greet: ['Selam knk, iyiyim valla. Sen nasılsın?', 'Naber? Ben iyiyim, bugün rahat bir gün geçiyor.'], examSelf: ['Ben sakin sakin çalıştım, sınavdan 80 üstü alırım herhalde.', 'Son tekrarı yaptım, sınavda telaş yapmam diye düşünüyorum.'], examPlayer: ['Sen telaş yapmazsan rahat rahat 85 üstü alırsın bence!', 'Sakin sakin çalışırsan notun yüksek gelir knk.'], play: ['Kaleye geçmemi ister misin? Penaltı kurtarırım!', 'Maç yapalım, kalede ben varım!'], food: ['Çorba günleri en sevdiğim günler, içimi ısıtıyor.'], idle: ['Bugün bulutlar çok güzel görünüyordu marşta, fark ettin mi?', 'Bazen en iyi plan, hiç plan yapmamaktır knk.', 'Akşam eve gidince biraz dinleneceğim, yoruldum bugün.'] },
       { id: 'ela',    name: 'Ela',    shirt: 0xa855f7, hair: 0x3b2314, desk: [ 2.4,  0.5], voice: { pitch: 1.36, rate: 1.07, synthBase: 375 }, age: 12, g: [65, 85, 60, 75, 90], subjSelf: ['{from} {grade} aldım! Notlarımı süsledikçe aklımda kaldı.', '{from} {grade} aldım, şarkı söyleyerek çalıştım yine işe yaradı!'], subjPlayer: ['{from} notlarını renkli yazarsan aklında kalır, yüksek alırsın!', '{from} şarkı gibi tekrar et, sınavda hepsini hatırlarsın.'], intro: '{player}! Bugün resimde harika bir şey çizdim, göstereyim mi?', greet: ['Selam selam! Ben süperim, resim yapıyordum.', 'Naber {player}! Moralim çok yüksek bugün.'], examSelf: ['Ben notlarımı renkli renkli yazdıkça aklımda kalıyor, 90 üstü alırım!', 'Şarkı söyleyerek çalışırım ben, sınavda da iyi yaparım bence.'], examPlayer: ['Sen de notlarını renkli yazarsan aklında kalır, 90 üstü alırsın!', 'Şarkı gibi tekrar et, sınavda hepsi aklına gelir.'], play: ['Maçtan önce bir şarkı açalım, enerjim yükselsin!', 'Tenis oynarım ama saçım bozulmasın aman!'], food: ['Sütlaç üstü fındıklıysa bayılırım!'], idle: ['Az önce aklıma harika bir resim fikri geldi, eve gidince çizeceğim.', 'Şu şarkıyı dinledin mi? Bugün hep aklımda o var.', 'Renkli kalemlerimle defterimi süslemeyi çok seviyorum.'] },
       { id: 'mert',   name: 'Mert',   shirt: 0xf59e0b, hair: 0x261a14, desk: [-2.4, -1.2], voice: { pitch: 0.96, rate: 1.03, synthBase: 220 }, age: 13, g: [75, 70, 65, 85, 60], subjSelf: ['{from} {grade} aldım knk, şaka değil ciddi not!', '{from} {grade} aldım, sınavda takır takır yaptım!'], subjPlayer: ['{from} çalıştıysan korkma, takır takır yaparsın!', '{from} ezberlediysen yüksek not kapıda knk!'], intro: '{player}! Bak şimdi sana bir şaka yapacağım, hazır mısın?', greet: ['Naber knk! Şaka gibi iyiyim bugün!', 'Selam! Enerjim tavan, sen nasılsın?'], examSelf: ['Ben çalışırken şarkı açıyorum, sınavdan 85 üstü alırım knk!', 'Notları ezberledim ya, sınavda takır takır yaparım!'], examPlayer: ['Sen de çalıştıysan 90 üstü alırsın, şaka değil ciddi!', 'Ezberlediysen korkma, sınavda hepsini yaparsın!'], play: ['Maç mı? Seni sahada güldüre güldüre yenerim!', 'Hadi kapışalım, kaybeden sütlaç ısmarlasın!'], food: ['Köfte varsa ben ikinci tabağa geçtim bile!'], idle: ['Bugün öyle bir şaka yaptım ki hâlâ gülüyorum.', 'Teneffüste görünmez koltuk şakası yapayım mı?', 'Öğle arası yemek sırasında herkes gülsün istiyorum.'] },
-      { id: 'defne',  name: 'Defne',  shirt: 0x06b6d4, hair: 0x4a2f1e, desk: [ 2.4, -1.2], voice: { pitch: 1.26, rate: 1.04, synthBase: 325 }, age: 12, g: [95, 90, 85, 88, 80], subjSelf: ['{from} {grade} aldım, planladığım gibi gitti her şey.', '{from} {grade} aldım, programıma sadık kaldım.'], subjPlayer: ['{from} planlı çalışırsan yüksek alırsın, hesap belli!', '{from} konuları sıraya koyarsan sınav kolay geçer.'], intro: '{player}, selam! Bugün programımız çok net, değil mi?', greet: ['Merhaba! Ben iyiyim, her şey planlı gidiyor.', 'Selam {player}, çok iyiyim. Sen nasılsın?'], examSelf: ['Planlı çalıştığım için sınavdan 90 üstü alırım diye hesapladım.', 'Konuları sırayla bitirdim, sınavda eksik kalmaz benden.'], examPlayer: ['Plan yapıp çalışırsan sen de 90 üstü alırsın bence!', 'Konuları sıraya koyarsan sınav çok kolay geçer senin için.'], play: ['Maç takvimi hazır, bugün oynuyoruz değil mi?', 'Tenis antrenmanımı yapmadan duramam, geliyorum!'], food: ['Bugün menü dengeli görünüyor, hepsini yiyeceğim.'], idle: ['Takvimime baktım, bu hafta her şey yolunda görünüyor.', 'Sabah erken kalkmak iyi oluyor, günüm uzun geçiyor.', 'Bugün defterimi kontrol ettim, her sayfa tam.'] },
+      { id: 'defne',  name: 'Defne',  shirt: 0x06b6d4, hair: 0x4a2f1e, desk: [ 2.4, -1.2], voice: { pitch: 1.32, rate: 1.04, synthBase: 350 }, age: 12, g: [95, 90, 85, 88, 80], subjSelf: ['{from} {grade} aldım, planladığım gibi gitti her şey.', '{from} {grade} aldım, programıma sadık kaldım.'], subjPlayer: ['{from} planlı çalışırsan yüksek alırsın, hesap belli!', '{from} konuları sıraya koyarsan sınav kolay geçer.'], intro: '{player}, selam! Bugün programımız çok net, değil mi?', greet: ['Merhaba! Ben iyiyim, her şey planlı gidiyor.', 'Selam {player}, çok iyiyim. Sen nasılsın?'], examSelf: ['Planlı çalıştığım için sınavdan 90 üstü alırım diye hesapladım.', 'Konuları sırayla bitirdim, sınavda eksik kalmaz benden.'], examPlayer: ['Plan yapıp çalışırsan sen de 90 üstü alırsın bence!', 'Konuları sıraya koyarsan sınav çok kolay geçer senin için.'], play: ['Maç takvimi hazır, bugün oynuyoruz değil mi?', 'Tenis antrenmanımı yapmadan duramam, geliyorum!'], food: ['Bugün menü dengeli görünüyor, hepsini yiyeceğim.'], idle: ['Takvimime baktım, bu hafta her şey yolunda görünüyor.', 'Sabah erken kalkmak iyi oluyor, günüm uzun geçiyor.', 'Bugün defterimi kontrol ettim, her sayfa tam.'] },
       { id: 'emir',   name: 'Emir',   shirt: 0x6366f1, hair: 0x1e293b, desk: [-4.1,  2.2], voice: { pitch: 1.02, rate: 1.05, synthBase: 245 }, age: 13, g: [88, 60, 92, 70, 65], subjSelf: ['{from} {grade} aldım.', '{from} {grade} aldım. Beklediğim gibi oldu.'], subjPlayer: ['{from} çalıştıysan yüksek alırsın.', '{from} notların tamsa sorun olmaz.'], intro: '{player}. Selam. Naber?', greet: ['Selam. İyiyim.', 'İyiyim {player}. Sen nasılsın?'], examSelf: ['Çalıştım. 85 üstü alırım sanırım.', 'Notlarım tam. Sınavda zorlanmam.'], examPlayer: ['Sen de çalıştıysan yüksek alırsın.', 'Notların tamsa sorun olmaz senin için.'], play: ['Olur. Oynayalım.', 'Maç yapalım sonra.'], food: ['Köfte iyidir.'], idle: ['Bugün sessiz bir gün oldu.', 'Kitap okumak istiyorum akşam.', 'Erken yatmak en iyisi.'] },
       { id: 'nehir',  name: 'Nehir',  shirt: 0xf43f5e, hair: 0x2c221b, desk: [-4.1,  0.5], voice: { pitch: 1.34, rate: 1.06, synthBase: 360 }, age: 12, g: [80, 95, 75, 85, 90], subjSelf: ['{from} {grade} aldım! Gülümseyerek çalıştım, işe yaradı!', '{from} {grade} aldım knk, arkadaşlarıma da anlattım!'], subjPlayer: ['{from} gülümseyerek çalışırsan yüksek alırsın!', '{from} arkadaşlarına anlat, akılda kalır.'], intro: '{player}! Bugün çok mutluyum, yüzümden belli oluyor mu?', greet: ['Merhaba merhaba! Ben harikayım, sen nasılsın?', 'Selamm! Bugün enerjim hiç bitmiyor!'], examSelf: ['Gülümseyerek çalıştım ben, sınavdan 90 üstü alırım!', 'Notlarımı arkadaşlarıma da anlattım, hepsi aklımda kaldı, 90 alırım!'], examPlayer: ['Gülümseyerek çalışırsan sen de 90 üstü alırsın bence!', 'Arkadaşlarına anlatırsan konular kalıcı olur, yüksek alırsın!'], play: ['Maç yapalım yapalım! Ama kaybedersem üzülmem söz!', 'Tenis zamanı! En mutlu anlarımdan biri!'], food: ['Elma günü en sevdiğim günlerden, çıtır çıtır!'], idle: ['Bugün kuşlar şarkı söylüyor gibiydi, çok güzeldi!', 'Arkadaşlarımla gülmek derslerden bile eğlenceli bazen.', 'Akşam parka gideceğim, havanın güzelliğine bak!'] },
-      { id: 'can',    name: 'Can',    shirt: 0x14b8a6, hair: 0x2b1d14, desk: null,         voice: { pitch: 1.08, rate: 1.08, synthBase: 265 }, age: 13, g: [60, 70, 80, 90, 55], subjSelf: ['{from} {grade} aldım, zor sorulardan kaçmadım!', '{from} {grade} aldım, sınav macera gibi geçti.'], subjPlayer: ['{from} zor sorulardan kaçmazsan yüksek alırsın!', '{from} gece tekrarı yaparsan rahat edersin.'], intro: '{player}! Yeni bir macera lazım bize bugün!', greet: ['Selam knk! Ben iyiyim, sen nasılsın?', 'Naber! Enerjim yerinde.'], examSelf: ['Ben zor soruları da çözdüm, sınavdan 85 üstü alırım!', 'Gece tekrar yaptım, sınavda yaparım bence.'], examPlayer: ['Sen de gece tekrar yaparsan 90 üstü alırsın!', 'Zor sorulardan kaçma, çözersen notun yükselir.'], play: ['Bahçe maçı yapalım, koşmaya hazırım!', 'Hadi sahaya, en eğlenceli maç bizimki olacak!'], food: ['Makarna günü favorim, tabağım dolar bugün!'], idle: ['Bugün keşfetmek istediğim bir sürü şey var.', 'Kitapçıya gidip yeni defter bakacağım.', 'Akşam erken yatıp dinleneceğim herhalde.'] },
+      { id: 'can',    name: 'Can',    shirt: 0x14b8a6, hair: 0x2b1d14, desk: null,         voice: { pitch: 1.04, rate: 1.08, synthBase: 245 }, age: 13, g: [60, 70, 80, 90, 55], subjSelf: ['{from} {grade} aldım, zor sorulardan kaçmadım!', '{from} {grade} aldım, sınav macera gibi geçti.'], subjPlayer: ['{from} zor sorulardan kaçmazsan yüksek alırsın!', '{from} gece tekrarı yaparsan rahat edersin.'], intro: '{player}! Yeni bir macera lazım bize bugün!', greet: ['Selam knk! Ben iyiyim, sen nasılsın?', 'Naber! Enerjim yerinde.'], examSelf: ['Ben zor soruları da çözdüm, sınavdan 85 üstü alırım!', 'Gece tekrar yaptım, sınavda yaparım bence.'], examPlayer: ['Sen de gece tekrar yaparsan 90 üstü alırsın!', 'Zor sorulardan kaçma, çözersen notun yükselir.'], play: ['Bahçe maçı yapalım, koşmaya hazırım!', 'Hadi sahaya, en eğlenceli maç bizimki olacak!'], food: ['Makarna günü favorim, tabağım dolar bugün!'], idle: ['Bugün keşfetmek istediğim bir sürü şey var.', 'Kitapçıya gidip yeni defter bakacağım.', 'Akşam erken yatıp dinleneceğim herhalde.'] },
       { id: 'bora',   name: 'Bora',   shirt: 0x64748b, hair: 0x111827, desk: null,         voice: { pitch: 0.94, rate: 1.02, synthBase: 210 }, age: 12, g: [90, 80, 85, 75, 70], subjSelf: ['{from} {grade} aldım, sessizce çalıştım ve başardım.', '{from} {grade} aldım, notlarım elimdeydi zaten.'], subjPlayer: ['{from} sessiz tekrarla yüksek alırsın.', '{from} notların elindeyse sınav kolay geçer.'], intro: '{player}, selam. Bugün hava ders çalışmaya uygun.', greet: ['Selam. İyiyim, sen nasılsın?', 'Merhaba {player}, durumlar iyi.'], examSelf: ['Sessizce çalıştım, sınavdan 90 üstü alırım.', 'Notlarım elimde, sınavda hiç şaşırmam.'], examPlayer: ['Sen de sessizce tekrar edersen 90 üstü alırsın.', 'Notların elindeyse sınav kolay geçer.'], play: ['Maç olur, katılırım.', 'Sahada görüşürüz o zaman.'], food: ['Çorba ve pilav yeter bana.'], idle: ['Bugün kütüphanede sakin sakin çalıştım.', 'Akşam programım belli, erken yatacağım.', 'Defterimdeki sayfaları tek tek kontrol ettim.'] },
       { id: 'ceren',  name: 'Ceren',  shirt: 0xfb7185, hair: 0x3b2314, desk: null,         voice: { pitch: 1.38, rate: 1.08, synthBase: 385 }, age: 12, g: [75, 90, 70, 95, 85], subjSelf: ['{from} {grade} aldım, grup çalışması çok işe yaradı!', '{from} {grade} aldım, arkadaşlarımla tekrar etmiştik.'], subjPlayer: ['{from} grup çalışması yaparsan yüksek alırsın!', '{from} arkadaşlarınla tekrar et, çok işe yarıyor.'], intro: '{player}! Bugün çok güzel bir gün değil mi sence de?', greet: ['Selamm! Ben çok iyiyim, sen nasılsın?', 'Merhaba {player}! Bugün harikayım.'], examSelf: ['Ben grup çalışmasına katıldım, sınavdan 90 üstü alırım!', 'Arkadaşlarla tekrar ettik, hepsi aklımda kaldı.'], examPlayer: ['Grup çalışması yaparsan sen de 90 üstü alırsın bence!', 'Arkadaşlarınla tekrar etmek çok işe yarıyor, dene!'], play: ['Maçta arkadaşlarımla oynamayı seviyorum, geliyorum!', 'Hadi takımlarımızı kuralım, maç başlasın!'], food: ['Sütlaç ve meyve varsa bugün çok mutluyum demektir!'], idle: ['Bugün arkadaşlarımla çok güzel vakit geçirdim.', 'Hafta sonu planı yapalım hep beraber, ne dersin?', 'Gülümsemek bulaşıcıdır bence, bugün herkese gülümsedim.'] }
     ];
@@ -907,24 +1036,24 @@
     const PRINCIPAL_PROFILE = { pitch: 0.78, rate: 0.94, synthBase: 145 };
     const REFEREE_PROFILE   = { pitch: 0.84, rate: 1.05, synthBase: 165 };
     const CHEF_PROFILE      = { pitch: 0.82, rate: 0.98, synthBase: 155 };
-    const NURSE_PROFILE     = { pitch: 1.20, rate: 0.98, synthBase: 300 };
+    const NURSE_PROFILE     = { pitch: 1.33, rate: 0.98, synthBase: 355 };
     const RECEPTION_PROFILE = { pitch: 0.88, rate: 1.00, synthBase: 180 };
     const BUS_DRIVER_PROFILE  = { pitch: 0.76, rate: 0.96, synthBase: 140 };
-    const BUS_HOSTESS_PROFILE = { pitch: 1.22, rate: 1.04, synthBase: 305 };
+    const BUS_HOSTESS_PROFILE = { pitch: 1.32, rate: 1.04, synthBase: 350 };
 
     const BUS_PEOPLE = [
       { id: 'driver', name: 'Mustafa Abi', role: 'Şoför', voice: BUS_DRIVER_PROFILE, intro: 'Atlayın gençler, kemerleri bağlayın! Yola çıktık!' },
       { id: 'hostess', name: 'Fatma Abla', role: 'Hostes', voice: BUS_HOSTESS_PROFILE, intro: 'İyi yolculuklar canım! Çantalarınızı koltuğun yanına alın.' },
-      { id: 'kerem', name: 'Kerem', role: '6-A', voice: FRIENDS[0].voice, intro: 'Knk telefonunda Block Blast var mı? Kapışalım!' },
-      { id: 'zeynep', name: 'Zeynep', role: '6-A', voice: FRIENDS[1].voice, intro: 'Gün batımı çok güzel görünüyor pencereden!' },
-      { id: 'ege', name: 'Ege', role: '6-A', voice: FRIENDS[2].voice, intro: 'İstiklal Marşı töreni efsaneydi bugün!' },
-      { id: 'ela', name: 'Ela', role: '6-A', voice: FRIENDS[3].voice, intro: 'Benim Block Blast rekorum 420, geçebilecek misin?' }
+      { id: 'kerem', name: 'Kerem', role: '6-C', voice: FRIENDS[0].voice, intro: 'Knk telefonunda Block Blast var mı? Kapışalım!' },
+      { id: 'zeynep', name: 'Zeynep', role: '6-C', voice: FRIENDS[1].voice, intro: 'Gün batımı çok güzel görünüyor pencereden!' },
+      { id: 'ege', name: 'Ege', role: '6-C', voice: FRIENDS[2].voice, intro: 'İstiklal Marşı töreni efsaneydi bugün!' },
+      { id: 'ela', name: 'Ela', role: '6-C', voice: FRIENDS[3].voice, intro: 'Benim Block Blast rekorum 420, geçebilecek misin?' }
     ];
 
     const LESSON_DURATION = 60;
     const BREAK_DURATION = 40;
     const CAFETERIA_DURATION = 50;
-    const LONG_BREAK_DURATION = 75;
+    const LONG_BREAK_DURATION = 40; // teneffus her yerde 40 saniye
 
     const CAFETERIA_MENUS = {
       main: [
@@ -940,6 +1069,21 @@
         { id: 'sutlac', label: 'Fırın Sütlaç (+💡)', color: 0xfef3c7, bonus: true }
       ]
     };
+
+    // Herkesin 6-C'deki sirasi: Can/Bora/Ceren dogu sutununda (4.1) oturur
+    const CLASS_SEAT_FALLBACK = { can: [4.1, 2.2], bora: [4.1, 0.5], ceren: [4.1, -1.2] };
+    // Teneffuste herkesin koridordaki durus noktasi (11 arkadas)
+    const BREAK_SPOTS = { kerem: [8.0, -1.0], zeynep: [9.3, 4.4], ege: [12.6, -1.0], ela: [14.1, 4.4], mert: [15.5, -1.0], defne: [16.8, 4.4], emir: [10.6, 4.4], nehir: [13.9, -1.0], can: [18.3, 4.4], bora: [19.6, -1.0], ceren: [7.0, 4.4] };
+
+    // ISKILLS: dogal hoca hep Ingilizce konusur; okuma + dinleme + telaffuz gorevleri
+    const ISKILLS_TASKS = [
+      { q: 'Listen: "I love reading books every day." Which written sentence is correct?', opts: ['I love reading books every day.', 'I loves reading books every day.', 'I love read books every day.', 'I loving reading books every day.'], ans: 0 },
+      { q: 'Listen: "She sells seashells by the seashore." Which sentence do you hear?', opts: ['She sells seashells by the sea shore.', 'She sell seashells by the seashore.', 'She sells seashells by the seashore.', 'He sells seashells by the seashore.'], ans: 2 },
+      { q: 'Listen: "Thank you three times on Thursday." Which sentence is correct? (th!)', opts: ['Tank you tree times on Tursday.', 'Thank you three times on Thursday.', 'Thank you tree times on Thursday.', 'Tank you three times on Tursday.'], ans: 1 },
+      { q: 'Listen: "The cat is under the table." Which sentence is correct?', opts: ['The cat is under the table.', 'The cat is on the table under.', 'The cat under is the table.', 'The cat is under table the.'], ans: 0 },
+      { q: 'Listen: "We are going to the library now." Which sentence do you hear?', opts: ['We going to the library now.', 'We are go to the library now.', 'We are going to library the now.', 'We are going to the library now.'], ans: 3 },
+      { q: 'Listen: "Please open your book to page ten." Which sentence is correct?', opts: ['Please open your book to page ten.', 'Please opens your book to page ten.', 'Please open you book to page ten.', 'Please open your book page ten to.'], ans: 0 }
+    ];
 
     const WORD_LIST = ['DEFTER', 'TAHTA', 'KALEM', 'OKUL', 'BAHÇE', 'BAŞARI', 'TENİS', 'KÜTÜPHANE', 'ÖĞRETMEN', 'MÜDÜR'];
 
@@ -976,6 +1120,8 @@
       boardInviteDone: false,
       boardRewardUsed: false,
       boardInviteFriend: 'Kerem',
+      breakWarned: false,
+      toClass: null, // sinifa donus yuruyusu (TO_CLASS fazi)
 
       player: { x: 0, z: 2.55, speed: 4.3 },
       camera: { yaw: 0, pitch: -0.05 },
@@ -1015,7 +1161,10 @@
       boardGame: { mode: 'xox', xox: Array(9).fill(''), turn: 'X', over: false, word: '', guessed: [], wrong: 0, mathRound: 0, mathScore: 0, mathOpp: 0, mathAns: 0 },
       exam: { idx: 0, score: 0, hintUsed: false, eliminated: [] },
       stepDist: 0, lastStairY: 0, stairCooldown: 0,
-      speakingObj: null, speakingTimer: 0
+      speakingObj: null, speakingTimer: 0,
+      dayCount: 1, // kacinci okul gunu (20 gunde 1 karne)
+      examCursor: 0, todaysExamSubject: -1, examDoneToday: false, // her gunde en fazla 1 sinav, donerek
+      movableLesson: false, outdoorPe: false, weatherRaining: false, activityTeacherObj: null
     };
 
     // -----------------------------------------------------------------
@@ -1154,7 +1303,7 @@
         if (elapsed >= totalDur) {
           stopIstiklalMarsi();
           state.ceremony.flagProgress = 1;
-          showToast('🇹🇷 İstiklal Marşı tamamlandı! Şimdi Servise Binip eve gidebilirsin.', 'good');
+          showToast((state.dayCount || 1) % 20 === 0 ? '🇹🇷 Marş tamam! 🎓 Bugün karne günü! E-Karneyi açabilirsin.' : `🇹🇷 Marş tamam! 📅 Karneye ${20 - ((state.dayCount || 1) % 20)} gün var. Servise binip eve gidebilirsin.`, 'good');
           $('btn-go-bus')?.classList.add('animate-pulse');
         }
       }, 100);
@@ -1178,11 +1327,20 @@
         try {
           if (force) window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'tr-TR';
+          const langPref = profile?.lang || 'tr-TR';
+          u.lang = langPref;
           u.pitch = profile?.pitch ?? 1.0;
           u.rate = profile?.rate ?? 1.0;
-          const trVoice = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith('tr'));
-          if (trVoice) u.voice = trVoice;
+          // Cinsiyete uygun ses sec: hoca/ogrenci kizsa kadin sesi, erkekse erkek sesi (dil ne olursa olsun)
+          const langVoices = window.speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith(langPref.slice(0, 2)));
+          const wantFemale = (profile?.pitch ?? 1.0) >= 1.2;
+          const femaleVoiceRe = /female|aria|zira|jenny|samantha|emma|amy|amelia|serena|fiona|tessa|elena|sabina|luciana|paulina|maria|katja|amelie|google türkçe/i;
+          const maleVoiceRe = /male|david|guy|christopher|eric|roger|brian|ryan|daniel|thomas|george|alex|fred|jorge|raul|diego|juan|conrad|stefan|andreas|emre|tolga/i;
+          // Not: "female" kelimesi "male" icerdigi icin erkek seciminde female isimliler once elenir
+          let prefVoice = langVoices.find((v) => wantFemale ? femaleVoiceRe.test(v.name) : (maleVoiceRe.test(v.name) && !/female/i.test(v.name)));
+          if (!prefVoice) prefVoice = langVoices.find((v) => wantFemale ? (!maleVoiceRe.test(v.name) || /female/i.test(v.name)) : !femaleVoiceRe.test(v.name));
+          if (!prefVoice) prefVoice = langVoices[0];
+          if (prefVoice) u.voice = prefVoice;
           window.speechSynthesis.speak(u);
           spokeTTS = true;
         } catch (_) {}
@@ -1205,12 +1363,14 @@
     let busRoadProps = [], busWheelMesh = null, busDriverObj = null, busHostessObj = null, busPassengersObjs = {};
     let fanBladeGroup = null, clockHourHand = null, clockMinHand = null;
     let teacherObj = null, teacherRedPen = null, principalObj = null, classDoorPivot = null;
-    let boardCanvas, boardCtx, boardTex;
+    let boardCanvas, boardCtx, boardTex, timetableCanvas, timetableCtx, timetableTex;
     let eastStairSignMesh = null, flagClothMesh = null, ceremonyFlagMesh = null;
     let cafeteriaTrayObj = null, yardKeeperObj = null, yardBasketBall = null, yardFootball = null;
     let tennisBallMesh = null, tennisKeremObj = null, tennisRefObj = null, tennisSpecObjs = [];
     let tennisPlayerObj = null, tennisPlayerRacket = null, tennisKeremRacket = null;
     let schoolFriends = {}, yardFriends = {}, cafFriends = {}, waterBubbles = [], treesToSway = [];
+    let bilisimTeacherObj = null, libraryTeacherObj = null, gymTeacherObj = null, yardPeTeacherObj = null;
+    let bilisimFriends = {}, libraryFriends = {}, gymFriends = {}, englishGuestObjs = [];
     let adminPrincipalObj = null, adminReceptionistObj = null, adminTeacherAObj = null, adminTeacherBObj = null;
     let otherRoomStudents = [];
     let speakRingGeo = null; // THREE yüklenemezse script üst seviyede çökmesin diye tembel oluşturulur (bkz. makeCharacter)
@@ -1306,6 +1466,32 @@
       waterDispensers.push({ id, x, z, level: parent === upstairsGroup ? 'upstairs' : 'school' });
     }
 
+    function updateTimetableBoard() {
+      if (!timetableCtx || !timetableCanvas) return;
+      const tc = timetableCtx;
+      const dayIdx = state.dayIdx || 0;
+      tc.fillStyle = '#ffffff'; tc.fillRect(0, 0, 1024, 640);
+      tc.strokeStyle = '#1e3a8a'; tc.lineWidth = 10; tc.strokeRect(6, 6, 1012, 628);
+      tc.fillStyle = '#1e3a8a'; tc.font = 'bold 46px Fredoka, sans-serif'; tc.textAlign = 'center';
+      tc.fillText('6-C DERS PROGRAMI', 512, 66);
+      const abbr = { 'Matematik': 'MAT', 'Türkçe': 'TÜR', 'Fen Bilimleri': 'FEN', 'Sosyal Bilgiler': 'SOS', 'İngilizce': 'İNGMC', 'Beden Eğitimi': 'BEDEN', 'Müzik-Resim': 'MÜZ-RES', 'Din Kültürü': 'DİN', 'S. Etkinlik': 'S.ETKİNLİK', 'İspanyolca': 'İSP' };
+      WEEK_PROGRAM.forEach((d, i) => {
+        const y = 132 + i * 92;
+        const today = i === dayIdx;
+        tc.fillStyle = today ? '#fce7f3' : (i % 2 ? '#eff6ff' : '#ffffff');
+        tc.fillRect(24, y - 36, 976, 74);
+        tc.fillStyle = today ? '#9d174d' : '#be185d'; tc.font = 'bold 25px Nunito, sans-serif'; tc.textAlign = 'left';
+        tc.fillText(d.day, 40, y + 8);
+        tc.fillStyle = today ? '#831843' : '#1e293b'; tc.font = 'bold 21px Nunito, sans-serif';
+        const line = d.slots.map((sl) => sl === 'YEMEK' ? 'YEMEK' : sl.s !== undefined ? (abbr[SUBJECTS[sl.s].name] || SUBJECTS[sl.s].name) : (abbr[ACTIVITIES[sl.a].name] || ACTIVITIES[sl.a].name.toUpperCase())).join(' • ');
+        tc.fillText(line, 228, y + 8);
+      });
+      tc.fillStyle = '#64748b'; tc.font = 'bold 21px Nunito, sans-serif'; tc.textAlign = 'center';
+      tc.fillText(`Bugün: ${WEEK_PROGRAM[dayIdx].day} • Şu anki ders: ${slotLabel(currentSlot())} • ${state.dayCount || 1}. gün`, 512, 592);
+      tc.fillText('Sınıf Öğretmeni: Murat Yıldız • Yemek arası 12:50–13:30', 512, 622);
+      if (timetableTex) timetableTex.needsUpdate = true;
+    }
+
     function updateChalkboardText(lines, title = null, customDraw = null) {
       if (!boardCtx) return;
       boardCtx.fillStyle = '#1d4d3a'; boardCtx.fillRect(0, 0, boardCanvas.width, boardCanvas.height);
@@ -1347,26 +1533,26 @@
     }
 
     // -----------------------------------------------------------------
-    // 6. BUILD SCHOOL 6-A, WIDE CORRIDOR, 6-B, 5-A, TENNIS & STAIRS
+    // 6. BUILD SCHOOL 6-C, WIDE CORRIDOR, 6-A, 6-B, 5-A, TENNIS & STAIRS
     // -----------------------------------------------------------------
     function buildSchoolAndCorridor() {
       schoolGroup = new THREE.Group(); scene.add(schoolGroup);
 
-      // 6-A Classroom Floor & Ceiling
+      // 6-C Classroom Floor & Ceiling
       makeBox(11.0, 0.1, 9.6, 0xd4a373, 0, -0.05, 0.1, schoolGroup);
       makeBox(11.0, 0.12, 9.6, 0xf8fafc, 0, 3.76, 0.1, schoolGroup);
-      // 6-A Walls (North, South, West)
+      // 6-C Walls (North, South, West)
       makeBox(11.0, 3.7, 0.2, 0xfef3c7, 0, 1.85, -4.6, schoolGroup);
       makeBox(11.0, 3.7, 0.2, 0xfef3c7, 0, 1.85, 4.8, schoolGroup);
       makeBox(0.2, 3.7, 9.6, 0xfef3c7, -5.5, 1.85, 0.1, schoolGroup);
-      // 6-A East Wall with doorway (z: 0.7..2.5)
+      // 6-C East Wall with doorway (z: 0.7..2.5)
       makeBox(0.2, 3.7, 5.4, 0xfef3c7, 5.5, 1.85, -2.0, schoolGroup);
       makeBox(0.2, 3.7, 3.2, 0xfef3c7, 5.5, 1.85, 4.1, schoolGroup); // z: 2.5..5.7 — koridor güney duvarına uzatıldı (köşe deliği kapatıldı)
       makeBox(0.2, 1.2, 1.8, 0xfef3c7, 5.5, 3.1, 1.6, schoolGroup);
-      const sign6A = makePlaquePlane('6-A', 1.2, 0.4, '#1e3a8a', '#ffffff');
-      sign6A.position.set(5.65, 2.75, 1.6); sign6A.rotation.y = Math.PI / 2; schoolGroup.add(sign6A);
+      const sign6C = makePlaquePlane('6-C', 1.2, 0.4, '#1e3a8a', '#ffffff');
+      sign6C.position.set(5.65, 2.75, 1.6); sign6C.rotation.y = Math.PI / 2; schoolGroup.add(sign6C);
 
-      // Hinged door of 6-A
+      // Hinged door of 6-C
       classDoorPivot = new THREE.Group(); classDoorPivot.position.set(5.5, 0, 0.7);
       makeBox(0.1, 2.45, 1.75, 0x92400e, 0, 1.22, 0.875, classDoorPivot);
       makeBox(0.16, 0.08, 0.08, 0xfacc15, -0.08, 1.05, 1.55, classDoorPivot);
@@ -1379,7 +1565,7 @@
         wPane.position.set(-5.39, 1.9, wz); wPane.rotation.y = Math.PI / 2; schoolGroup.add(wPane);
         makeBox(0.12, 1.72, 0.08, 0x78350f, -5.36, 1.9, wz, schoolGroup);
       });
-      // Outside yard grass & swaying trees visible from 6-A windows
+      // Outside yard grass & swaying trees visible from 6-C windows
       makeBox(22, 0.1, 22, 0x4ade80, -16.5, -0.08, 0, schoolGroup);
       [-5, -1, 3.5].forEach((tz) => {
         const tree = new THREE.Group(); tree.position.set(-10.5, 0, tz);
@@ -1395,6 +1581,38 @@
       boardTex = new THREE.CanvasTexture(boardCanvas);
       const boardMesh = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.2), new THREE.MeshBasicMaterial({ map: boardTex }));
       boardMesh.position.set(0, 1.95, -4.48); schoolGroup.add(boardMesh);
+
+      // 6-C Haftalik Ders Programi tabelasi (okuldaki gercek program)
+      {
+        timetableCanvas = document.createElement('canvas'); timetableCanvas.width = 1024; timetableCanvas.height = 640;
+        const tc = timetableCanvas.getContext('2d');
+        timetableCtx = tc;
+        tc.fillStyle = '#ffffff'; tc.fillRect(0, 0, 1024, 640);
+        tc.strokeStyle = '#1e3a8a'; tc.lineWidth = 10; tc.strokeRect(6, 6, 1012, 628);
+        tc.fillStyle = '#1e3a8a'; tc.font = 'bold 46px Fredoka, sans-serif'; tc.textAlign = 'center';
+        tc.fillText('6-C DERS PROGRAMI', 512, 66);
+        const rows = [
+          ['Pazartesi', 'SOS • İSKILLS • MAT • BİLİŞİM • İNGMC • YEMEK • S.ETKİNLİK • MAT'],
+          ['Salı', 'İSKILLS • ISP • BEDEN • STEM • TÜR • YEMEK • TÜR • OB • İNGMC'],
+          ['Çarşamba', 'TÜR • MSH • İNGMC • FEN • FEN • YEMEK • MÜZİK • ALMANCA • MAT'],
+          ['Perşembe', 'TÜR • BEDEN • FSH • İNGMC • YEMEK • İNGMC • SOS'],
+          ['Cuma', 'MAT • FEN • ALMANCA • YEMEK • DİN • İNGMC • ISP']
+        ];
+        rows.forEach((r, i) => {
+          const y = 132 + i * 92;
+          tc.fillStyle = i % 2 ? '#eff6ff' : '#ffffff'; tc.fillRect(24, y - 36, 976, 74);
+          tc.fillStyle = '#be185d'; tc.font = 'bold 25px Nunito, sans-serif'; tc.textAlign = 'left';
+          tc.fillText(r[0], 40, y + 8);
+          tc.fillStyle = '#1e293b'; tc.font = 'bold 21px Nunito, sans-serif';
+          tc.fillText(r[1], 228, y + 8);
+        });
+        tc.fillStyle = '#64748b'; tc.font = 'bold 21px Nunito, sans-serif'; tc.textAlign = 'center';
+        tc.fillText('Sınıf Öğretmeni: Murat Yıldız • Yemek arası 12:50–13:30', 512, 606);
+        timetableTex = new THREE.CanvasTexture(timetableCanvas); timetableTex.needsUpdate = true;
+        const ttMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 2.31), new THREE.MeshBasicMaterial({ map: timetableTex }));
+        ttMesh.position.set(3.3, 2.05, 4.68); ttMesh.rotation.y = Math.PI; schoolGroup.add(ttMesh);
+        makeBox(3.82, 2.43, 0.06, 0x78350f, 3.3, 2.05, 4.73, schoolGroup);
+      }
       updateChalkboardText(['Ders başlamak üzere...']);
 
       // Turkish Flag above board
@@ -1429,12 +1647,20 @@
       makeBox(0.32, 0.03, 0.24, 0x38bdf8, 0.1, 0.765, 2.15, schoolGroup);
 
       FRIENDS.forEach((f) => {
-        if (!f.desk) return;
-        makeDeskAndChair(f.desk[0], f.desk[1], schoolGroup);
+        const seat = classSeatOf(f);
+        makeDeskAndChair(seat[0], seat[1], schoolGroup);
         const obj = makeCharacter(f.shirt, f.hair, 0.92, schoolGroup, f.name);
-        obj.position.set(f.desk[0], 0, f.desk[1] + 0.48);
+        obj.position.set(seat[0], 0, seat[1] + 0.48);
         obj.rotation.y = Math.PI;
         schoolFriends[f.id] = obj;
+      });
+
+      // Ingilizce SEVIYE GRUBU: 6. siniflarin en iyi ogrencileri 6-C Ingilizcesinde bulusur (6-A/6-B'nin en iyileri buraya gelir).
+      // Ortadaki grup 6-B Ingilizcesinde, en zayif grup 6-A Ingilizcesindedir. 5. siniflar tamamen ayri siniflarda ogrenir — 5-A'dan kimse 6-C Ingilizcesine gelmez.
+      [['6-A Mertcan', 0x0284c7, 0x2c221b, -3.6, -3.7, 0], ['6-A İrem', 0xf472b6, 0x4a2f1e, 3.6, -3.7, 0], ['6-B Arda', 0x9333ea, 0x1e293b, -4.7, 0.8, Math.PI / 2], ['6-B Melis', 0xf43f5e, 0x78350f, 4.7, -1.4, -Math.PI / 2]].forEach(([nm, sc, hc, gx, gz, ry]) => {
+        const o = makeCharacter(sc, hc, 0.9, schoolGroup, nm);
+        o.position.set(gx, 0, gz); o.rotation.y = ry; o.visible = false;
+        englishGuestObjs.push(o);
       });
 
       // Teacher + Red Checking Pen + Principal
@@ -1450,8 +1676,10 @@
       // ---- MAIN CORRIDOR (x: 5.5..22.5, z: -2.1..5.6) ----
       makeBox(17.0, 0.1, 7.7, 0xe2e8f0, 14.0, -0.05, 1.75, schoolGroup);
       makeBox(17.0, 0.12, 7.7, 0xf8fafc, 14.0, 3.76, 1.75, schoolGroup);
-      // North wall with doorway for 6-B (x: 17.5..19.3)
-      makeBox(12.0, 3.7, 0.2, 0xf1f5f9, 11.5, 1.85, -2.1, schoolGroup);
+      // North wall with doorways for 6-B (x: 9.6..11.4) and 6-A (x: 17.5..19.3)
+      makeBox(4.1, 3.7, 0.2, 0xf1f5f9, 7.55, 1.85, -2.1, schoolGroup);
+      makeBox(6.1, 3.7, 0.2, 0xf1f5f9, 14.45, 1.85, -2.1, schoolGroup);
+      makeBox(1.8, 1.2, 0.2, 0xf1f5f9, 10.5, 3.1, -2.1, schoolGroup);
       makeBox(3.2, 3.7, 0.2, 0xf1f5f9, 20.9, 1.85, -2.1, schoolGroup);
       makeBox(1.8, 1.2, 0.2, 0xf1f5f9, 18.4, 3.1, -2.1, schoolGroup);
       // South wall with doorways: Upstairs Stairs (x: 11.5..13.5) and 5-A (x: 17.5..19.3)
@@ -1466,20 +1694,20 @@
       const corEastTop = makeBox(0.2, 1.0, 2.0, 0xf1f5f9, 22.5, 3.2, 1.9, schoolGroup);
       void corEastN; void corEastS; void corEastTop;
 
-      // 6-B Classroom Interior (x: 15.8..21.0, z: -6.8..-2.1)
+      // 6-A Classroom Interior (x: 15.8..21.0, z: -6.8..-2.1)
       makeBox(5.2, 0.1, 4.7, 0xd4a373, 18.4, -0.05, -4.45, schoolGroup);
       makeBox(5.2, 0.12, 4.7, 0xf8fafc, 18.4, 3.76, -4.45, schoolGroup); // tavan (önceden açıktı)
       makeBox(5.2, 3.7, 0.2, 0xdbeafe, 18.4, 1.85, -6.8, schoolGroup);
       makeBox(0.2, 3.7, 4.7, 0xdbeafe, 15.8, 1.85, -4.45, schoolGroup);
       makeBox(0.2, 3.7, 4.7, 0xdbeafe, 21.0, 1.85, -4.45, schoolGroup);
-      const s6B = makePlaquePlane('6-B SINIFI', 1.8, 0.42, '#1d4ed8', '#ffffff');
-      s6B.position.set(18.4, 2.85, -1.98); schoolGroup.add(s6B);
+      const s6A = makePlaquePlane('6-A SINIFI', 1.8, 0.42, '#1d4ed8', '#ffffff');
+      s6A.position.set(18.4, 2.85, -1.98); schoolGroup.add(s6A);
       makeBox(2.6, 1.2, 0.08, 0x1d4d3a, 18.4, 1.9, -6.66, schoolGroup);
       makeDeskAndChair(17.1, -4.4, schoolGroup); makeDeskAndChair(19.6, -4.4, schoolGroup);
-      const st6bA = makeCharacter(0x0284c7, 0x2c221b, 0.9, schoolGroup, '6-B Mertcan'); st6bA.position.set(17.1, 0, -3.9); st6bA.rotation.y = Math.PI;
-      const st6bB = makeCharacter(0xf472b6, 0x4a2f1e, 0.9, schoolGroup, '6-B İrem'); st6bB.position.set(19.6, 0, -3.9); st6bB.rotation.y = Math.PI;
-      otherRoomStudents.push({ room: '6-B', name: 'Mertcan', obj: st6bA, profile: { pitch: 1.04, rate: 1.08, synthBase: 250 } });
-      otherRoomStudents.push({ room: '6-B', name: 'İrem', obj: st6bB, profile: { pitch: 1.32, rate: 1.05, synthBase: 355 } });
+      const st6aA = makeCharacter(0x0284c7, 0x2c221b, 0.9, schoolGroup, '6-A Mertcan'); st6aA.position.set(17.1, 0, -3.9); st6aA.rotation.y = Math.PI;
+      const st6aB = makeCharacter(0xf472b6, 0x4a2f1e, 0.9, schoolGroup, '6-A İrem'); st6aB.position.set(19.6, 0, -3.9); st6aB.rotation.y = Math.PI;
+      otherRoomStudents.push({ room: '6-A', name: 'Mertcan', obj: st6aA, profile: { pitch: 1.04, rate: 1.08, synthBase: 250 } });
+      otherRoomStudents.push({ room: '6-A', name: 'İrem', obj: st6aB, profile: { pitch: 1.32, rate: 1.05, synthBase: 355 } });
 
       // 5-A Classroom Interior (x: 15.8..21.0, z: 5.6..10.3)
       makeBox(5.2, 0.1, 4.7, 0xd4a373, 18.4, -0.05, 7.95, schoolGroup);
@@ -1493,8 +1721,23 @@
       makeDeskAndChair(17.1, 7.7, schoolGroup); makeDeskAndChair(19.6, 7.7, schoolGroup);
       const st5aA = makeCharacter(0x16a34a, 0x1e293b, 0.85, schoolGroup, '5-A Ali'); st5aA.position.set(17.1, 0, 7.2);
       const st5aB = makeCharacter(0xf59e0b, 0x3b2314, 0.85, schoolGroup, '5-A Selin'); st5aB.position.set(19.6, 0, 7.2);
-      otherRoomStudents.push({ room: '5-A', name: 'Ali', obj: st5aA, profile: { pitch: 1.15, rate: 1.10, synthBase: 280 } });
+      otherRoomStudents.push({ room: '5-A', name: 'Ali', obj: st5aA, profile: { pitch: 1.02, rate: 1.10, synthBase: 240 } });
       otherRoomStudents.push({ room: '5-A', name: 'Selin', obj: st5aB, profile: { pitch: 1.40, rate: 1.07, synthBase: 390 } });
+
+      // 6-B Classroom Interior (x: 6.6..14.9, z: -6.8..-2.1) — koridorun kuzeybatısındaki yeni sınıf
+      makeBox(8.3, 0.1, 4.7, 0xd4a373, 10.75, -0.05, -4.45, schoolGroup);
+      makeBox(8.3, 0.12, 4.7, 0xf8fafc, 10.75, 3.76, -4.45, schoolGroup);
+      makeBox(8.3, 3.7, 0.2, 0xfce7f3, 10.75, 1.85, -6.8, schoolGroup);
+      makeBox(0.2, 3.7, 4.7, 0xfce7f3, 6.6, 1.85, -4.45, schoolGroup);
+      makeBox(0.2, 3.7, 4.7, 0xfce7f3, 14.9, 1.85, -4.45, schoolGroup);
+      const s6B = makePlaquePlane('6-B SINIFI', 1.8, 0.42, '#be185d', '#ffffff');
+      s6B.position.set(10.5, 2.85, -1.98); schoolGroup.add(s6B);
+      makeBox(2.6, 1.2, 0.08, 0x1d4d3a, 10.75, 1.9, -6.66, schoolGroup);
+      makeDeskAndChair(9.3, -4.4, schoolGroup); makeDeskAndChair(12.2, -4.4, schoolGroup);
+      const st6bA = makeCharacter(0x9333ea, 0x1e293b, 0.9, schoolGroup, '6-B Arda'); st6bA.position.set(9.3, 0, -3.9); st6bA.rotation.y = Math.PI;
+      const st6bB = makeCharacter(0xf43f5e, 0x78350f, 0.9, schoolGroup, '6-B Melis'); st6bB.position.set(12.2, 0, -3.9); st6bB.rotation.y = Math.PI;
+      otherRoomStudents.push({ room: '6-B', name: 'Arda', obj: st6bA, profile: { pitch: 1.02, rate: 1.06, synthBase: 240 } });
+      otherRoomStudents.push({ room: '6-B', name: 'Melis', obj: st6bB, profile: { pitch: 1.34, rate: 1.04, synthBase: 365 } });
 
       // East Descending Stairs (12 steps down to Cafeteria / Ceremony)
       eastStairSignMesh = makePlaquePlane('↓ YEMEKHANE', 2.2, 0.5, '#1e3a8a', '#fef08a');
@@ -1502,12 +1745,30 @@
       for (let i = 0; i < 12; i++) {
         makeBox(0.48, 0.28, 2.0, i % 2 === 0 ? 0x94a3b8 : 0xcbd5e1, 22.74 + i * 0.45, -0.14 - i * 0.24, 1.9, schoolGroup);
       }
-      makeBox(5.6, 0.08, 0.08, 0x475569, 25.3, -0.5, 0.92, schoolGroup).rotation.z = -0.49;
-      makeBox(5.6, 0.08, 0.08, 0x475569, 25.3, -0.5, 2.88, schoolGroup).rotation.z = -0.49;
+      makeBox(5.6, 0.08, 0.08, 0x475569, 25.3, -0.5, 1.02, schoolGroup).rotation.z = -0.49;
+      makeBox(5.6, 0.08, 0.08, 0x475569, 25.3, -0.5, 2.78, schoolGroup).rotation.z = -0.49;
+      // Trabzan dikmeleri (basamaktan trabzana)
+      for (let k = 0; k < 4; k++) {
+        const px2 = 23.4 + k * 1.45;
+        const si = Math.max(0, Math.min(11, Math.round((px2 - 22.74) / 0.45)));
+        const stepTop = -si * 0.24;
+        const railY = -0.5 + (25.3 - px2) * Math.tan(0.49);
+        const ph = Math.max(0.2, railY - stepTop);
+        makeBox(0.09, ph, 0.09, 0x475569, px2, stepTop + ph / 2, 1.02, schoolGroup);
+        makeBox(0.09, ph, 0.09, 0x475569, px2, stepTop + ph / 2, 2.78, schoolGroup);
+      }
       // Merdiven kovası kapatıldı: yan duvarlar + tavan (gökyüzü boşlukları giderildi)
       makeBox(5.9, 7.0, 0.2, 0xf1f5f9, 25.35, 0.6, 0.82, schoolGroup);
       makeBox(5.9, 7.0, 0.2, 0xf1f5f9, 25.35, 0.6, 2.98, schoolGroup);
       makeBox(5.9, 0.15, 2.4, 0xf8fafc, 25.35, 3.85, 1.9, schoolGroup);
+      // Merdiven sonu: YEMEKHANE kapisi (isikli giris — bosluk yok)
+      makeBox(0.2, 6.9, 0.43, 0xf1f5f9, 28.2, 0.45, 0.935, schoolGroup);
+      makeBox(0.2, 6.9, 0.43, 0xf1f5f9, 28.2, 0.45, 2.865, schoolGroup);
+      makeBox(0.2, 2.65, 1.5, 0xf1f5f9, 28.2, 2.52, 1.9, schoolGroup);
+      const eastEndGlow = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 7), new THREE.MeshBasicMaterial({ color: 0xffe9c9, side: THREE.DoubleSide }));
+      eastEndGlow.position.set(29.4, 0.6, 1.9); eastEndGlow.rotation.y = -Math.PI / 2; schoolGroup.add(eastEndGlow);
+      const eastEndSign = makePlaquePlane('↓ YEMEKHANE', 2.0, 0.44, '#1e3a8a', '#fef08a');
+      eastEndSign.position.set(28.05, 2.05, 1.9); eastEndSign.rotation.y = -Math.PI / 2; schoolGroup.add(eastEndSign);
 
       // South Ascending Stairs (10 steps UP to Upper Floor Infirmary)
       const upSign = makePlaquePlane('↑ ÜST KAT • REVİR', 2.4, 0.5, '#be123c', '#ffffff');
@@ -1521,6 +1782,14 @@
       makeBox(0.2, 6.4, 4.9, 0xf1f5f9, 11.42, 2.6, 7.95, schoolGroup);
       makeBox(0.2, 6.4, 4.9, 0xf1f5f9, 13.58, 2.6, 7.95, schoolGroup);
       makeBox(2.4, 0.15, 4.9, 0xf8fafc, 12.5, 4.35, 7.95, schoolGroup);
+      // Merdiven sonu: REVIR kapisi (isikli giris — bosluk yok)
+      makeBox(0.58, 5.5, 0.2, 0xf1f5f9, 11.61, 2.1, 10.45, schoolGroup);
+      makeBox(0.58, 5.5, 0.2, 0xf1f5f9, 13.39, 2.1, 10.45, schoolGroup);
+      makeBox(1.2, 1.0, 0.2, 0xf1f5f9, 12.5, 4.35, 10.45, schoolGroup);
+      const southEndGlow = new THREE.Mesh(new THREE.PlaneGeometry(5, 6.5), new THREE.MeshBasicMaterial({ color: 0xe0f2fe, side: THREE.DoubleSide }));
+      southEndGlow.position.set(12.5, 1.9, 11.4); southEndGlow.rotation.y = Math.PI; schoolGroup.add(southEndGlow);
+      const southEndSign = makePlaquePlane('↑ REVİR', 1.6, 0.4, '#be123c', '#ffffff');
+      southEndSign.position.set(12.5, 3.35, 10.32); southEndSign.rotation.y = Math.PI; schoolGroup.add(southEndSign);
 
       // 3 Working Water Dispensers in Main Corridor
       makeWaterDispenser(6.4, -1.65, 0, schoolGroup, 'cor-1');
@@ -1616,7 +1885,7 @@
       cafeteriaGroup.add(cafeteriaTrayObj);
 
       // 6 Friends sitting in cafeteria
-      const cafSpots = [[-5.0, -2.2], [-3.2, -0.2], [3.5, -2.2], [5.0, -0.2], [3.5, 1.8], [5.0, 3.8]];
+      const cafSpots = [[-5.0, -2.2], [-3.2, -0.2], [3.5, -2.2], [5.0, -0.2], [3.5, 1.8], [5.0, 3.8], [-5.0, 3.6], [-3.2, 1.6], [4.0, -3.4], [-4.0, -3.4], [5.2, 5.0]];
       cafSpots.forEach(([fx, fz], i) => {
         const f = FRIENDS[i];
         const o = makeCharacter(f.shirt, f.hair, 0.92, cafeteriaGroup, f.name);
@@ -1635,6 +1904,85 @@
       makeBox(5.4, 5.6, 0.2, 0xfde68a, 12.6, 1.6, 1.28, cafeteriaGroup);
       const skyGlow = new THREE.Mesh(new THREE.PlaneGeometry(9, 5.5), new THREE.MeshBasicMaterial({ color: 0xbae6fd, side: THREE.DoubleSide }));
       skyGlow.position.set(15.2, 2.6, 0); skyGlow.rotation.y = -Math.PI / 2; cafeteriaGroup.add(skyGlow);
+      // ---- BILISIM ODASI (yemekhanenin hemen yani, batida) ----
+      makeBox(13, 0.1, 12, 0xe0f2fe, -16.5, -0.05, 0, cafeteriaGroup);
+      makeBox(13, 0.12, 12, 0xf8fafc, -16.5, 4.15, 0, cafeteriaGroup);
+      makeBox(0.2, 4.2, 12, 0xbae6fd, -23, 2.1, 0, cafeteriaGroup);
+      makeBox(13, 4.2, 0.2, 0xbae6fd, -16.5, 2.1, -6, cafeteriaGroup);
+      makeBox(13, 4.2, 0.2, 0xbae6fd, -16.5, 2.1, 6, cafeteriaGroup);
+      makeBox(0.06, 2.6, 1.7, 0x164e63, -10.12, 1.3, 0, cafeteriaGroup); // kapi paneli (paylasilan duvar)
+      const bilisimSignOut = makePlaquePlane('💻 BİLİŞİM ODASI', 2.6, 0.5, '#075985', '#e0f2fe');
+      bilisimSignOut.position.set(-9.86, 2.9, 0); bilisimSignOut.rotation.y = Math.PI / 2; cafeteriaGroup.add(bilisimSignOut);
+      const bilisimSignIn = makePlaquePlane('💻 BİLİŞİM KULÜBÜ', 3.0, 0.6, '#075985', '#e0f2fe');
+      bilisimSignIn.position.set(-10.14, 2.9, 0); bilisimSignIn.rotation.y = -Math.PI / 2; cafeteriaGroup.add(bilisimSignIn);
+      makeBox(0.08, 1.95, 3.85, 0x78350f, -22.92, 1.95, 0, cafeteriaGroup); // tahta cercevesi
+      const bilBoard = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.85), new THREE.MeshBasicMaterial({ map: boardTex }));
+      bilBoard.position.set(-22.85, 1.95, 0); bilBoard.rotation.y = Math.PI / 2; cafeteriaGroup.add(bilBoard); // CANLI tahta: hocanin notlari burada da gorunur
+      const bilStations = [];
+      [-3.6, -1.2, 1.2, 3.6].forEach((sz) => { [-13.5, -16, -18.5].forEach((sx) => bilStations.push([sx, sz])); });
+      bilStations.slice(0, 11).forEach(([sx, sz], i) => {
+        // DOGRU YERLESIM: masa genisligi ogrencinin karsisinda (z yonunde), ekran ogrenciye bakar, ogrenci masanin arkasinda tam ortada oturur
+        makeBox(0.65, 0.07, 1.3, 0x334155, sx, 0.75, sz, cafeteriaGroup);
+        makeBox(0.6, 0.72, 0.08, 0x475569, sx, 0.37, sz - 0.6, cafeteriaGroup);
+        makeBox(0.6, 0.72, 0.08, 0x475569, sx, 0.37, sz + 0.6, cafeteriaGroup);
+        makeBox(0.2, 0.05, 0.26, 0x1e293b, sx - 0.22, 0.81, sz, cafeteriaGroup); // monitor ayagi
+        makeBox(0.04, 0.36, 0.54, 0x0f172a, sx - 0.22, 1.05, sz, cafeteriaGroup); // monitor kasasi: ekrani DOGUYA (ogrenciye) bakar
+        makeBox(0.02, 0.3, 0.48, 0x38bdf8, sx - 0.19, 1.05, sz, cafeteriaGroup); // ekran
+        makeBox(0.3, 0.04, 0.55, 0x1e293b, sx + 0.1, 0.79, sz, cafeteriaGroup); // klavye (ogrencinin onunde)
+        makeBox(0.5, 0.06, 0.52, 0x92400e, sx + 0.68, 0.45, sz, cafeteriaGroup); // sandalye oturagi
+        makeBox(0.06, 0.55, 0.52, 0x92400e, sx + 0.93, 0.75, sz, cafeteriaGroup); // sandalye arkaligi (doguda, ogrencinin arkasinda)
+        const f = FRIENDS[i];
+        const o = makeCharacter(f.shirt, f.hair, 0.92, cafeteriaGroup, f.name);
+        o.position.set(sx + 0.68, 0, sz); o.rotation.y = -Math.PI / 2;
+        bilisimFriends[f.id] = o;
+      });
+      // OYUNCUNUN BILGISAYARI (tam onunde, herkesle ayni dogru yerlesim — tabela yok)
+      makeBox(0.65, 0.07, 1.3, 0x92400e, -12.12, 0.75, 0, cafeteriaGroup);
+      makeBox(0.6, 0.72, 0.08, 0x78350f, -12.12, 0.37, -0.6, cafeteriaGroup);
+      makeBox(0.6, 0.72, 0.08, 0x78350f, -12.12, 0.37, 0.6, cafeteriaGroup);
+      makeBox(0.2, 0.05, 0.26, 0x1e293b, -12.34, 0.81, 0, cafeteriaGroup);
+      makeBox(0.04, 0.36, 0.54, 0x0f172a, -12.34, 1.05, 0, cafeteriaGroup);
+      makeBox(0.02, 0.3, 0.48, 0x4ade80, -12.31, 1.05, 0, cafeteriaGroup); // ekran doguya (sana) bakar
+      makeBox(0.3, 0.04, 0.55, 0x1e293b, -12.02, 0.79, 0, cafeteriaGroup); // klavye tam onunde
+      makeBox(0.5, 0.06, 0.52, 0x92400e, -11.44, 0.45, 0, cafeteriaGroup); // sandalyen
+      makeBox(0.06, 0.55, 0.52, 0x92400e, -11.19, 0.75, 0, cafeteriaGroup); // sandalye arkaligi arkanda
+      makeBox(0.34, 0.03, 0.26, 0x38bdf8, -12.05, 0.79, 0.38, cafeteriaGroup); // defterin
+
+      bilisimTeacherObj = makeCharacter(ACTIVITIES.bilisim.shirt, ACTIVITIES.bilisim.hair, 1.03, cafeteriaGroup, ACTIVITIES.bilisim.teacher);
+      bilisimTeacherObj.position.set(-21.2, 0, 0); bilisimTeacherObj.rotation.y = Math.PI / 2;
+
+      // ---- SPOR SALONU (-2. kat, yemekhanenin guneyi) ----
+      makeBox(20, 0.1, 12.5, 0xfecaca, 0, -0.05, 13.25, cafeteriaGroup);
+      makeBox(20, 0.12, 12.5, 0xf8fafc, 0, 4.15, 13.25, cafeteriaGroup);
+      makeBox(20, 4.2, 0.2, 0xfca5a5, 0, 2.1, 19.5, cafeteriaGroup);
+      makeBox(0.2, 4.2, 12.5, 0xfca5a5, -10, 2.1, 13.25, cafeteriaGroup);
+      makeBox(0.2, 4.2, 12.5, 0xfca5a5, 10, 2.1, 13.25, cafeteriaGroup);
+      makeBox(1.7, 2.6, 0.06, 0x7f1d1d, 0, 1.3, 7.12, cafeteriaGroup); // kapi paneli (paylasilan duvar)
+      const gymSign = makePlaquePlane('🏃 SPOR SALONU • -2. KAT', 3.4, 0.55, '#7f1d1d', '#fee2e2');
+      gymSign.position.set(0, 3.35, 7.18); cafeteriaGroup.add(gymSign);
+      makeBox(3.85, 1.95, 0.08, 0x78350f, 0, 1.9, 7.14, cafeteriaGroup);
+      const gymBoard = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.85), new THREE.MeshBasicMaterial({ map: boardTex }));
+      gymBoard.position.set(0, 1.9, 7.2); cafeteriaGroup.add(gymBoard); // CANLI tahta
+      [[-5, 11], [0, 11], [5, 11], [-5, 16], [5, 16]].forEach(([mx, mz], i) => makeBox(2.2, 0.08, 1.4, [0x38bdf8, 0xfb7185, 0xfacc15, 0x4ade80, 0xa78bfa][i], mx, 0.04, mz, cafeteriaGroup));
+      [[-7, 14], [7, 14], [-2, 14.5], [2, 14.5]].forEach(([cx, cz]) => makeBox(0.35, 0.5, 0.35, 0xf97316, cx, 0.25, cz, cafeteriaGroup));
+      makeBox(1.4, 0.9, 0.08, 0xf8fafc, 0, 3.1, 19.35, cafeteriaGroup);
+      makeBox(0.55, 0.08, 0.55, 0xf97316, 0, 2.62, 19.1, cafeteriaGroup);
+      [[-6, 13], [6, 13]].forEach(([tx, tz]) => {
+        makeBox(2.6, 0.08, 1.5, 0x1e40af, tx, 0.85, tz, cafeteriaGroup);
+        makeBox(0.1, 0.82, 0.1, 0x475569, tx - 1.1, 0.41, tz - 0.6, cafeteriaGroup);
+        makeBox(0.1, 0.82, 0.1, 0x475569, tx + 1.1, 0.41, tz + 0.6, cafeteriaGroup);
+        makeBox(0.04, 0.25, 1.5, 0xf8fafc, tx, 1.0, tz, cafeteriaGroup);
+      });
+      gymTeacherObj = makeCharacter(ACTIVITIES.beden.shirt, ACTIVITIES.beden.hair, 1.05, cafeteriaGroup, ACTIVITIES.beden.teacher);
+      gymTeacherObj.position.set(0, 0, 9.8); gymTeacherObj.rotation.y = 0;
+      const gymSpots = [[-5, 12.2], [-3, 12.2], [-1, 12.2], [1, 12.2], [3, 12.2], [5, 12.2], [-4, 14.2], [-2, 14.2], [0, 14.2], [2, 14.2], [4, 14.2]];
+      gymSpots.forEach(([fx, fz], i) => {
+        const f = FRIENDS[i];
+        const o = makeCharacter(f.shirt, f.hair, 0.92, cafeteriaGroup, f.name);
+        o.position.set(fx, 0, fz); o.rotation.y = Math.PI;
+        gymFriends[f.id] = o;
+      });
+
       cafeteriaGroup.visible = false;
     }
 
@@ -1648,7 +1996,7 @@
       makeBox(10, 0.04, 34, 0xcbd5e1, 0, 0.02, 0, yardGroup);
       // School facade
       makeBox(48.4, 9, 2, 0xfef3c7, 0, 4.5, -18, yardGroup); // yan çitlere kadar uzatıldı (köşe boşlukları giderildi)
-      const schoolBanner = makePlaquePlane('ÖRNEK İLKÖĞRETİM OKULU • 6-A BAHÇESİ', 8.0, 1.1, '#1e3a8a', '#fef08a');
+      const schoolBanner = makePlaquePlane('ÖRNEK İLKÖĞRETİM OKULU • 6-C BAHÇESİ', 8.0, 1.1, '#1e3a8a', '#fef08a');
       schoolBanner.position.set(0, 6.2, -16.95); yardGroup.add(schoolBanner);
 
       // Perimeter Fences & Trees
@@ -1714,13 +2062,15 @@
       yardFootball.position.set(13, 0.22, 2.2); yardGroup.add(yardFootball);
 
       // Yard Friends
-      const yardSpots = [[-6.5, 1.5], [-4.5, 4.5], [4.5, 4.5], [6.5, 1.5], [-5.2, -1.5], [5.2, -1.5], [-2.5, 7.5], [2.5, 7.5]];
+      const yardSpots = [[-6.5, 1.5], [-4.5, 4.5], [4.5, 4.5], [6.5, 1.5], [-5.2, -1.5], [5.2, -1.5], [-2.5, 7.5], [2.5, 7.5], [-7.5, 5.5], [7.5, 5.5], [0, 6.2]];
       yardSpots.forEach(([fx, fz], i) => {
         const f = FRIENDS[i];
         const o = makeCharacter(f.shirt, f.hair, 0.94, yardGroup, f.name);
         o.position.set(fx, 0, fz);
         yardFriends[f.id] = o;
       });
+      yardPeTeacherObj = makeCharacter(ACTIVITIES.beden.shirt, ACTIVITIES.beden.hair, 1.05, yardGroup, ACTIVITIES.beden.teacher);
+      yardPeTeacherObj.position.set(0, 0, -3); yardPeTeacherObj.rotation.y = 0;
       yardGroup.visible = false;
     }
 
@@ -1755,6 +2105,43 @@
 
       // Upstairs Water Dispenser #4
       makeWaterDispenser(-6.5, -3.9, 0, upstairsGroup, 'up-1');
+      // ---- KUTUPHANE (revirin yani, dogu kanadi) ----
+      makeBox(14, 0.1, 10, 0xfde68a, 15, -0.05, 0, upstairsGroup);
+      makeBox(14, 0.12, 10, 0xf8fafc, 15, 3.6, 0, upstairsGroup);
+      makeBox(14, 3.6, 0.2, 0xfef3c7, 15, 1.8, -5, upstairsGroup);
+      makeBox(14, 3.6, 0.2, 0xfef3c7, 15, 1.8, 5, upstairsGroup);
+      makeBox(0.2, 3.6, 10, 0xfef3c7, 22, 1.8, 0, upstairsGroup);
+      makeBox(0.06, 2.6, 1.7, 0x78350f, 8.12, 1.3, 0, upstairsGroup); // kapi paneli (paylasilan duvar x=8)
+      const libSign = makePlaquePlane('📚 KÜTÜPHANE', 3.2, 0.6, '#92400e', '#fef3c7');
+      libSign.position.set(21.85, 3.2, 0); libSign.rotation.y = -Math.PI / 2; upstairsGroup.add(libSign);
+      makeBox(0.08, 1.95, 3.85, 0x78350f, 21.92, 1.85, 0, upstairsGroup);
+      const libBoard = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.85), new THREE.MeshBasicMaterial({ map: boardTex }));
+      libBoard.position.set(21.85, 1.85, 0); libBoard.rotation.y = -Math.PI / 2; upstairsGroup.add(libBoard); // CANLI tahta
+      const bookColors = [0xef4444, 0x3b82f6, 0x22c55e, 0xf59e0b, 0xa855f7, 0xec4899, 0x14b8a6, 0xf97316];
+      [-4.45, 4.45].forEach((sz) => {
+        [10.5, 13.5, 16.5, 19.5].forEach((sx) => {
+          makeBox(2.4, 2.2, 0.5, 0x92400e, sx, 1.1, sz, upstairsGroup);
+          for (let r = 0; r < 3; r++) for (let b = 0; b < 7; b++) makeBox(0.26, 0.5, 0.56, bookColors[(b + r * 3) % 8], sx - 0.85 + b * 0.28, 0.55 + r * 0.62, sz, upstairsGroup);
+        });
+      });
+      [11.5, 15, 18.5].forEach((tx) => {
+        makeBox(2.6, 0.08, 1.2, 0xb45309, tx, 0.74, 0, upstairsGroup);
+        makeBox(0.14, 0.74, 1.0, 0x78350f, tx - 1.1, 0.37, 0, upstairsGroup);
+        makeBox(0.14, 0.74, 1.0, 0x78350f, tx + 1.1, 0.37, 0, upstairsGroup);
+        makeBox(2.4, 0.06, 0.38, 0x92400e, tx, 0.42, -0.95, upstairsGroup);
+        makeBox(2.4, 0.06, 0.38, 0x92400e, tx, 0.42, 0.95, upstairsGroup);
+      });
+      const libPos = [];
+      [11.5, 15, 18.5].forEach((tx) => { libPos.push([tx - 0.7, -0.95], [tx + 0.7, -0.95], [tx - 0.7, 0.95], [tx + 0.7, 0.95]); });
+      libPos.slice(0, 11).forEach(([fx, fz], i) => {
+        const f = FRIENDS[i];
+        const o = makeCharacter(f.shirt, f.hair, 0.92, upstairsGroup, f.name);
+        o.position.set(fx, 0, fz); o.rotation.y = fz < 0 ? 0 : Math.PI;
+        libraryFriends[f.id] = o;
+      });
+      libraryTeacherObj = makeCharacter(ACTIVITIES.ob.shirt, ACTIVITIES.ob.hair, 1.02, upstairsGroup, ACTIVITIES.ob.teacher);
+      libraryTeacherObj.position.set(20.8, 0, 0); libraryTeacherObj.rotation.y = -Math.PI / 2;
+
       upstairsGroup.visible = false;
     }
 
@@ -1806,9 +2193,9 @@
       makeBox(4.0, 0.76, 1.5, 0x92400e, 10, 0.38, -1.2, adminGroup);
       makeBox(1.8, 0.9, 0.7, 0xe2e8f0, 13.5, 0.45, -3.8, adminGroup);
       makeBox(0.32, 0.55, 0.32, 0x94a3b8, 13.5, 1.18, -3.8, adminGroup); // tea urn
-      adminTeacherAObj = makeCharacter(SUBJECTS[0].shirt, SUBJECTS[0].hair, 1.03, adminGroup, 'Ahmet Hoca');
+      adminTeacherAObj = makeCharacter(SUBJECTS[0].shirt, SUBJECTS[0].hair, 1.03, adminGroup, 'Ali Hoca');
       adminTeacherAObj.position.set(8.2, 0, -2.8);
-      adminTeacherBObj = makeCharacter(SUBJECTS[1].shirt, SUBJECTS[1].hair, 1.02, adminGroup, 'Elif Hoca');
+      adminTeacherBObj = makeCharacter(SUBJECTS[1].shirt, SUBJECTS[1].hair, 1.02, adminGroup, 'Çisel Hoca');
       adminTeacherBObj.position.set(11.8, 0, -2.8);
 
       adminGroup.visible = false;
@@ -1888,7 +2275,7 @@
         new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.12, side: THREE.DoubleSide })
       );
       ws.position.set(0, 1.68, -5.28); busGroup.add(ws);
-      const busBanner = makePlaquePlane('OKUL SERVİSİ • 6-A', 2.4, 0.36, '#1e3a8a', '#facc15', 'bold 40px Fredoka, sans-serif');
+      const busBanner = makePlaquePlane('OKUL SERVİSİ • 6-C', 2.4, 0.36, '#1e3a8a', '#facc15', 'bold 40px Fredoka, sans-serif');
       busBanner.position.set(0, 2.42, -5.12); busGroup.add(busBanner);
 
       // Rear wall with window
@@ -1923,15 +2310,15 @@
 
       busHostessObj = makeCharacter(0xf97316, 0x3b2314, 0.88, busGroup, 'Fatma Abla');
       busHostessObj.position.set(1.05, 0.04, -3.05);
-      busHostessObj.rotation.y = -0.35;
+      busHostessObj.rotation.y = Math.PI + 0.3; // öne bakıyor (yolcular gibi)
       busPassengersObjs.hostess = busHostessObj;
 
-      // Seated Classmates (facing -Z or slightly turned toward you!)
+      // Seated Classmates (facing forward -Z, gidiş yönüne)
       const busKids = [
-        { id: 'kerem', f: FRIENDS[0], x: 1.12, z: -0.35, ry: -1.1 },
-        { id: 'zeynep', f: FRIENDS[1], x: -1.12, z: -0.35, ry: 0.25 },
-        { id: 'ege', f: FRIENDS[2], x: 1.12, z: 1.42, ry: -Math.PI / 2 },
-        { id: 'ela', f: FRIENDS[3], x: 1.12, z: -2.12, ry: -0.5 }
+        { id: 'kerem', f: FRIENDS[0], x: 1.12, z: -0.35, ry: Math.PI - 0.18 },
+        { id: 'zeynep', f: FRIENDS[1], x: -1.12, z: -0.35, ry: Math.PI + 0.10 },
+        { id: 'ege', f: FRIENDS[2], x: 1.12, z: 1.42, ry: Math.PI - 0.05 },
+        { id: 'ela', f: FRIENDS[3], x: 1.12, z: -2.12, ry: Math.PI + 0.22 }
       ];
       busKids.forEach((k) => {
         const o = makeCharacter(k.f.shirt, k.f.hair, 0.84, busGroup, k.f.name);
@@ -1992,6 +2379,8 @@
       clearInjury(true);
       state.phase = 'MENU';
       showLevelGroup('school');
+      seatFriendsInClassroom();
+      englishGuestObjs.forEach((o) => { o.visible = false; });
       setModalVisible('menu-screen', true);
       setModalVisible('report-modal', false);
       $('hud-top')?.classList.add('hidden');
@@ -2004,6 +2393,16 @@
 
     function resetDayState() {
       state.lessonIdx = 0;
+      state.dayIdx = 0;
+      state.slotIdx = 0;
+      state.toClass = null;
+      state.breakWarned = false;
+      state.dayCount = 1; state.examCursor = 0; state.movableLesson = false; state.outdoorPe = false;
+      planTodaysExam();
+      state.activity = null;
+      state.activityKey = null;
+      state.exam = null;
+      state.examStarting = false;
       state.focus = 100;
       state.oral = 70;
       state.hints = 1;
@@ -2031,12 +2430,133 @@
       setModalVisible('menu-screen', false);
       $('hud-top')?.classList.remove('hidden');
       $('hud-bottom')?.classList.remove('hidden');
-      startLesson(0);
+      startCurrentSlot();
+    }
+
+    // --- Haftalik program akisi: dersler sirayla, gun gun ilerler ---
+    // Bugunun sinav dersi: siradaki ders bu gunun programinda varsa onu secer (her gunde maks 1 sinav, 20 gunde butun dersler)
+    function planTodaysExam() {
+      const day = WEEK_PROGRAM[state.dayIdx || 0];
+      const present = [];
+      day.slots.forEach((sl) => { if (sl && sl.s !== undefined && !present.includes(sl.s)) present.push(sl.s); });
+      for (let k = 0; k < SUBJECTS.length; k++) {
+        const cand = ((state.examCursor || 0) + k) % SUBJECTS.length;
+        if (present.includes(cand)) {
+          state.todaysExamSubject = cand;
+          state.examCursor = (cand + 1) % SUBJECTS.length;
+          state.examDoneToday = false;
+          return cand;
+        }
+      }
+      state.todaysExamSubject = -1; state.examDoneToday = false;
+      return -1;
+    }
+    function slotLabel(slot) {
+      if (slot === 'YEMEK') return '🍽️ Öğlen Yemeği';
+      if (slot && slot.a && ACTIVITIES[slot.a]) { const a = ACTIVITIES[slot.a]; return `${a.name} (${a.teacher})`; }
+      if (slot && slot.s !== undefined) { const s = SUBJECTS[slot.s]; return `${s.name} (${s.teacher})`; }
+      return '';
+    }
+    function currentSlot() {
+      const day = WEEK_PROGRAM[state.dayIdx || 0] || WEEK_PROGRAM[0];
+      return day.slots[state.slotIdx || 0];
+    }
+    function startCurrentSlot() {
+      const slot = currentSlot();
+      if (slot === 'YEMEK') { state.slotIdx++; startCurrentSlot(); return; }
+      if (slot && slot.a) startActivityLesson(slot.a);
+      else if (slot && slot.s !== undefined) startLesson(slot.s);
+      else startLesson(0);
+    }
+    function advanceAfterLesson() {
+      state.lessonPaused = false; // sinav sirasinda true yapilan bayrak teneffuste sayaci durdurmasin!
+      const slots = WEEK_PROGRAM[state.dayIdx || 0].slots;
+      const next = (state.slotIdx || 0) + 1;
+      if (next >= slots.length) { startGoToCeremony(); return; }
+      if (slots[next] === 'YEMEK') {
+        state.slotIdx = next + 1;
+        startGoToCafeteria();
+        return;
+      }
+      state.slotIdx = next;
+      startBreak(false);
+    }
+    function startActivityLesson(key) {
+      const act = ACTIVITIES[key];
+      if (!act) { startLesson(0); return; }
+      stopTennis(true); stopIstiklalMarsi(); hideAllActionModals();
+      state.activity = act; state.activityKey = key;
+      let loc = 'class', locGroup = 'school', teacherFor = teacherObj, playerPos = { x: 0, z: 2.55 }, locYaw = 0;
+      state.movableLesson = false; state.outdoorPe = false;
+      englishGuestObjs.forEach((o) => { o.visible = false; }); // misafirler yalniz Ingilizce (yazili) dersinde
+      if (key === 'bilisim' || key === 'stem') { loc = 'bilisim'; locGroup = 'cafeteria'; teacherFor = bilisimTeacherObj; playerPos = { x: -11.5, z: 0 }; locYaw = Math.PI / 2; }
+      else if (key === 'ob') { loc = 'library'; locGroup = 'upstairs'; teacherFor = libraryTeacherObj; playerPos = { x: 9.6, z: 0 }; locYaw = -Math.PI / 2; }
+      else if (key === 'beden') {
+        state.weatherRaining = Math.random() < 0.45;
+        if (state.weatherRaining) { loc = 'gym'; locGroup = 'cafeteria'; teacherFor = gymTeacherObj; playerPos = { x: 0, z: 16 }; locYaw = 0; state.movableLesson = true; }
+        else { loc = 'yard'; locGroup = 'yard'; teacherFor = yardPeTeacherObj; playerPos = { x: 0, z: 6.5 }; locYaw = 0; state.outdoorPe = true; }
+      }
+      showLevelGroup(locGroup); resetCameraFov();
+      state.phase = 'LECTURE';
+      state.timeLeft = LESSON_DURATION;
+      state.elapsedInLesson = 0;
+      state.notesTaken = 0; state.notesRevealed = 0;
+      state.isSeated = true;
+      state.oralDone = false; state.distractionDone = false; state.principalDone = false;
+      state.notebookCheckDone = false; state.lessonPaused = false;
+      state.inOtherRoom = null; state.principal.active = false; state.nbCheck.active = false;
+      if (principalObj) principalObj.visible = false;
+      if (teacherRedPen) teacherRedPen.visible = false;
+      state.principalVisitAt = 24;
+      state.notebookCheckAt = 44;
+      state.activityTeacherObj = teacherFor;
+      if (teacherFor) {
+        teacherFor.visible = true;
+        teacherFor.children[2].material.color.setHex(act.shirt);
+        teacherFor.children[3].material.color.setHex(act.shirt);
+        teacherFor.children[4].material.color.setHex(act.shirt);
+        teacherFor.children[6].material.color.setHex(act.hair);
+        if (loc === 'class') { teacherFor.position.set(0, 0, -3.35); teacherFor.rotation.y = 0; }
+      }
+      seatFriendsInClassroom();
+      state.player.x = playerPos.x; state.player.z = playerPos.z;
+      state.camera.yaw = locYaw; state.camera.pitch = -0.04;
+      updateChalkboardText(['Ders başladı! Tahtadaki notları defterine al (E).'], `${act.name} — ${act.teacher}`);
+      if (loc === 'bilisim') showToast('💻 Bilişim Kulübü: Merdivenden aşağı, yemekhanenin yanındaki Bilişim Odasındayız!', 'info');
+      else if (loc === 'library') showToast('📚 Yukarı kat, revirin yanındaki kütüphanedeyiz — kitap okuyoruz!', 'info');
+      else if (loc === 'gym') showToast('🌧️ Yağmur yağıyor! Beden -2. kattaki Spor Salonunda. WASD ile salonda yürü!', 'warn');
+      playBell();
+      const langByKey = { iskills: 'en-US', isp: 'es-ES', almanca: 'de-DE' };
+      const voiceForLine = langByKey[key] ? { ...act.voice, lang: langByKey[key] } : act.voice;
+      speakLine(act.teacher, act.intro, voiceForLine, teacherFor, 'teacher', true);
+      if (loc === 'yard') {
+        updateTimetableBoard();
+        if (Math.random() < 0.5) { showToast('☀️ Yağmur yok! Bahçede Beden dersi: BASKETBOL! 🏀', 'good'); startBasketball(); }
+        else { showToast('☀️ Yağmur yok! Bahçede Beden dersi: FUTBOL penaltıları! ⚽', 'good'); startFootball(); }
+        return;
+      }
+      updateTimetableBoard();
+      updateHud();
+    }
+    function startNextSchoolDay() {
+      state.dayIdx = ((state.dayIdx || 0) + 1) % WEEK_PROGRAM.length;
+      state.slotIdx = 0;
+      state.dayCount = (state.dayCount || 1) + 1;
+      state.movableLesson = false; state.outdoorPe = false;
+      planTodaysExam();
+      state.activity = null; state.activityKey = null; state.exam = null; state.examStarting = false;
+      state.inOtherRoom = null;
+      const dayName = WEEK_PROGRAM[state.dayIdx].day;
+      playBell();
+      showToast(`🌅 ${dayName} sabahı! ${state.dayCount}. gün (20 günlük karne döneminin ${((state.dayCount - 1) % 20) + 1}. günü) — ilk ders başlıyor...`, 'good');
+      updateTimetableBoard();
+      startCurrentSlot();
     }
 
     function startLesson(idx) {
       stopTennis(true); stopIstiklalMarsi(); hideAllActionModals();
       state.lessonIdx = clamp(idx, 0, SUBJECTS.length - 1);
+      state.activity = null; state.activityKey = null;
       const subj = SUBJECTS[state.lessonIdx];
       showLevelGroup('school');
       resetCameraFov();
@@ -2070,19 +2590,26 @@
         teacherObj.rotation.y = 0;
       }
 
+      seatFriendsInClassroom();
+      state.movableLesson = false; state.outdoorPe = false;
+      englishGuestObjs.forEach((o) => { o.visible = state.lessonIdx === 4; }); // yalniz 6-A/6-B en iyi ogrencileri gelir; 5-A gelmez
       state.player.x = 0; state.player.z = 2.55;
       state.camera.yaw = 0; state.camera.pitch = -0.04;
-      updateChalkboardText(['Ders başladı! Tahtadaki notları defterine al (E).']);
+      updateChalkboardText(state.lessonIdx === 4 ? ['Level groups: 6-C = best 6th graders ⭐', '6-B = middle group • 6-A = practice group', '5th grades learn separately.'] : ['Ders başladı! Tahtadaki notları defterine al (E).']);
+      if (state.lessonIdx === 4) showToast('🇬🇧 İngilizce seviyeye göre: 6. sınıfların en iyileri 6-C sınıfında bizde, ortalar 6-B grubunda, en zayıflar 6-A grubunda. 5. sınıflar kendi aralarında ayrı — 5-A sınıfından kimse gelmiyor!', 'info');
       playBell();
-      speakLine(subj.teacher, `Günaydın 6-A! ${subj.name} dersimiz başladı. Notları kaçırmayın!`, subj.voice, teacherObj, 'teacher', true);
+      const introText = state.lessonIdx === 4 ? 'Hello 6-C! Welcome to English! Friends from 6-A and 6-B — the best English speakers of 6th grade — welcome to our class!' : `Günaydın 6-C! ${subj.name} dersimiz başladı. Notları kaçırmayın!`;
+      const voiceForIntro = state.lessonIdx === 4 ? { ...subj.voice, lang: 'en-US' } : subj.voice;
+      speakLine(subj.teacher, introText, voiceForIntro, teacherObj, 'teacher', true);
+      updateTimetableBoard();
       updateHud();
     }
 
     function revealNote(i) {
-      const subj = SUBJECTS[state.lessonIdx];
-      if (i > subj.notes.length) return;
+      const notes = state.activity ? state.activity.notes : SUBJECTS[state.lessonIdx].notes;
+      if (i > notes.length) return;
       state.notesRevealed = i;
-      updateChalkboardText(subj.notes.slice(0, i));
+      updateChalkboardText(notes.slice(0, i), state.activity ? `${state.activity.name} — ${state.activity.teacher}` : null);
       playChalk();
       showToast(`✍️ Tahtaya ${i}. not yazıldı! (E ile defterine al)`, 'info');
     }
@@ -2091,10 +2618,11 @@
       if (state.phase !== 'LECTURE') return;
       if (state.notesRevealed <= 0) { showToast('Tahtada henüz yeni not yok knk.', 'warn'); return; }
       if (state.notesTaken >= state.notesRevealed) { showToast('Tahtadaki tüm notları zaten yazdın!', 'good'); return; }
-      const subj = SUBJECTS[state.lessonIdx];
-      const line = subj.notes[state.notesTaken];
+      const notes = state.activity ? state.activity.notes : SUBJECTS[state.lessonIdx].notes;
+      const line = notes[state.notesTaken];
+      if (line === undefined) return;
       state.notesTaken++;
-      state.notebookLog[state.lessonIdx].push(line);
+      if (!state.activity && state.notebookLog[state.lessonIdx]) state.notebookLog[state.lessonIdx].push(line);
       state.focus = clamp(state.focus + 3, 0, 100);
       playChalk();
       showToast(`📓 Not alındı (${state.notesTaken}/4)!`, 'good');
@@ -2106,6 +2634,8 @@
       showLevelGroup('school');
       resetCameraFov();
       state.phase = 'BREAK';
+      state.lessonPaused = false; // 40sn sayaci her kosulda islesin
+      state.movableLesson = false; state.outdoorPe = false;
       state.inOtherRoom = null;
       if (!preservePos) {
         state.timeLeft = BREAK_DURATION;
@@ -2114,44 +2644,220 @@
         state.player.x = 7.2; state.player.z = 2.6;
         state.camera.yaw = -Math.PI / 2; state.camera.pitch = -0.02;
         playBell();
-        showToast('🔔 Teneffüs! Koridor, Su Sebili, Tenis, 6-B / 5-A ve Tahta Oyunu hazır!', 'good');
+        state.breakWarned = false;
+        showToast('🔔 Teneffüs! 40 saniyen var: Koridor, Su Sebili, Tenis, 6-A / 6-B / 5-A ve Tahta Oyunu hazır! Süre bitince zil çalacak, herkes 6-C sınıfına geçip yerine oturacak.', 'good');
       }
+      placeFriendsForBreak();
       state.isSeated = false;
       state.principal.active = false;
       if (principalObj) principalObj.visible = false;
       if (teacherObj) teacherObj.visible = true;
       updateHud();
+      const nx = slotLabel(currentSlot());
+      if (nx && $('hud-teacher')) $('hud-teacher').textContent = `Sıradaki ders: ${nx}`;
     }
 
-    function finishLessonAndExam() {
-      if (state.phase !== 'LECTURE') return;
-      state.exam = { idx: 0, score: 0, hintUsed: false, eliminated: [] };
+    // --- Teneffus sonu: herkes sinifa gecer, yerine oturur, sonra ders baslar ---
+    function classSeatOf(f) { return f.desk || CLASS_SEAT_FALLBACK[f.id] || [0, 2.2]; }
+    function seatPosOf(f) { const s = classSeatOf(f); return { x: s[0], z: s[1] + 0.48 }; }
+    function seatFriendsInClassroom() {
+      FRIENDS.forEach((f) => {
+        const o = schoolFriends[f.id]; if (!o) return;
+        const sp = seatPosOf(f);
+        o.visible = true; o.position.set(sp.x, 0, sp.z); o.rotation.y = Math.PI;
+      });
+    }
+    function placeFriendsForBreak() {
+      FRIENDS.forEach((f) => {
+        const o = schoolFriends[f.id]; if (!o) return;
+        const s = BREAK_SPOTS[f.id] || [8.5, 1.7];
+        o.visible = true; o.position.set(s[0], 0, s[1]);
+        o.rotation.y = s[1] < 1.7 ? 0 : Math.PI;
+      });
+    }
+    // Yuru yolu: koridor -> 6-C kapisi (disari/ici) -> sira. Sinif icindeyse dogrudan sira.
+    function returnPathPoint(a, p) {
+      const pts = a.inside ? [[a.sx, a.sz], [a.tx, a.tz]] : [[a.sx, a.sz], [6.3, 1.6], [4.6, 1.6], [a.tx, a.tz]];
+      let total = 0; const segs = [];
+      for (let i = 1; i < pts.length; i++) { const len = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(len); total += len; }
+      if (total < 0.001) return { x: a.tx, z: a.tz, rotY: Math.PI, moving: false };
+      let d = clamp(p, 0, 1) * total;
+      for (let i = 0; i < segs.length; i++) {
+        if (d <= segs[i] || i === segs.length - 1) {
+          const tt = segs[i] < 0.001 ? 1 : clamp(d / segs[i], 0, 1);
+          const dx = pts[i + 1][0] - pts[i][0], dz = pts[i + 1][1] - pts[i][1];
+          return { x: lerp(pts[i][0], pts[i + 1][0], tt), z: lerp(pts[i][1], pts[i + 1][1], tt), rotY: p >= 1 ? Math.PI : Math.atan2(dx, dz), moving: p > 0 && p < 1 && (Math.abs(dx) > 0.001 || Math.abs(dz) > 0.001) };
+        }
+        d -= segs[i];
+      }
+      return { x: a.tx, z: a.tz, rotY: Math.PI, moving: false };
+    }
+    function startReturnToClassroom(fromYard = false) {
+      if (state.phase === 'TO_CLASS') return;
+      stopTennis(true); stopIstiklalMarsi(); hideAllActionModals();
+      state.basket.active = false; state.football.active = false;
+      showLevelGroup('school'); resetCameraFov();
+      const actors = [];
+      FRIENDS.forEach((f, i) => {
+        const o = schoolFriends[f.id]; if (!o) return;
+        const spot = BREAK_SPOTS[f.id] || [8.5, 1.7];
+        const sx = fromYard ? spot[0] : o.position.x;
+        const sz = fromYard ? spot[1] : o.position.z;
+        const seat = seatPosOf(f);
+        o.visible = true; o.position.set(sx, 0, sz);
+        actors.push({ obj: o, sx, sz, tx: seat.x, tz: seat.z, inside: sx < 5.4, delay: i * 0.05 });
+      });
+      let psx = state.player.x, psz = state.player.z;
+      if (fromYard) { psx = 8.2; psz = 2.6; }
+      else if (psx > 5.4 && (psz < -2.1 || psz > 5.5 || psx >= 15.8)) { psx = 7.2; psz = 2.6; } // baska sinif/merdivendeysen koridora gel
+      state.toClass = { t: 0, dur: fromYard ? 4.2 : 3.6, actors, playerActor: { sx: psx, sz: psz, tx: 0, tz: 2.55, inside: psx < 5.4, delay: 0 } };
+      state.phase = 'TO_CLASS';
+      state.isSeated = false; state.lessonPaused = false; state.movableLesson = false; state.outdoorPe = false; state.inOtherRoom = null;
+      state.player.x = psx; state.player.z = psz;
+      state.camera.pitch = -0.02;
+      if (teacherObj) { teacherObj.visible = true; teacherObj.position.set(0, 0, -3.35); teacherObj.rotation.y = 0; }
+      playBell();
+      const nx = slotLabel(currentSlot());
+      showToast(fromYard ? `🔔 Teneffüs bitti! Herkes bahçeden 6-C sınıfına geçiyor... Sıradaki ders: ${nx}` : `🔔 Teneffüs bitti! Herkes sınıfa geçiyor ve yerine oturuyor... Sıradaki ders: ${nx}`, 'good');
+      updateHud();
+    }
+    function finishReturnToClassroom() {
+      if (state.toClass) state.toClass.actors.forEach((a) => { a.obj.position.set(a.tx, 0, a.tz); a.obj.rotation.y = Math.PI; a.obj.visible = true; });
+      state.toClass = null;
+      state.player.x = 0; state.player.z = 2.55; state.camera.yaw = 0; state.camera.pitch = -0.04;
+      state.isSeated = true;
+      startCurrentSlot();
+    }
+    function finishOutdoorPe() {
+      if (state.activityKey !== 'beden') return;
+      state.activity = null; state.activityKey = null;
+      state.movableLesson = false; state.outdoorPe = false;
+      state.basket.active = false; state.football.active = false;
+      state.oral = clamp(state.oral + 4, 0, 100);
+      playBell();
+      showToast('🎉 Beden dersi bitti! Bahçede harika oynadınız! +4 Sözlü', 'good');
+      advanceAfterLesson();
+    }
+    function updateReturnToClassroom(dt, sec) {
+      const tc = state.toClass; if (!tc) return;
+      tc.t += dt;
+      const span = Math.max(0.1, tc.dur - 0.55);
+      tc.actors.forEach((a, i) => {
+        const p = clamp((tc.t - a.delay) / span, 0, 1);
+        const pt = returnPathPoint(a, p);
+        a.obj.position.set(pt.x, pt.moving ? Math.abs(Math.sin(sec * 10 + i)) * 0.05 : 0, pt.z);
+        a.obj.rotation.y = pt.rotY;
+      });
+      const ppt = returnPathPoint(tc.playerActor, clamp(tc.t / span, 0, 1));
+      state.player.x = ppt.x; state.player.z = ppt.z;
+      if (ppt.moving) state.camera.yaw = Math.atan2(-Math.sin(ppt.rotY), -Math.cos(ppt.rotY));
+      if (tc.t >= tc.dur) finishReturnToClassroom();
+    }
+
+    // --- Soru havuzu: karistirma torbasi (havuz bitene kadar tekrar yok) + istege bagli yapay zeka ---
+    const questionBags = {};
+    function shuffledCopy(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+    function shuffleOptions(q) {
+      const opts = q.opts.map((txt, i) => ({ txt, correct: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+      return { q: q.q, opts: opts.map((o) => o.txt), ans: opts.findIndex((o) => o.correct) };
+    }
+    function pickFromBag(key, pool, count) {
+      if (!questionBags[key] || questionBags[key].length < count) questionBags[key] = shuffledCopy(pool);
+      return questionBags[key].splice(0, count).map(shuffleOptions);
+    }
+    function pickOralQuestion(subj, subjIdx) {
+      const pool = subj.oralPool && subj.oralPool.length ? subj.oralPool : [subj.oral];
+      return pickFromBag('oral-' + subjIdx, pool, 1)[0];
+    }
+    async function fetchAiExamQuestions(subj) {
+      const cfg = loadAiCfg();
+      if (!cfg.on || !cfg.key) return null;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      const prompt = `Sen bir ortaokul öğretmenisin. ${subj.name} dersi için 6. sınıf seviyesinde 3 farklı çoktan seçmeli sınav sorusu hazırla. SADECE şu JSON formatında cevap ver, başka metin yazma: {"questions":[{"q":"soru metni","opts":["A şıkkı","B şıkkı","C şıkkı","D şıkkı"],"ans":1},{"q":"ikinci soru","opts":["...","...","...","..."],"ans":2},{"q":"üçüncü soru","opts":["...","...","...","..."],"ans":0}]} Her soruda 4 şık olsun, ans doğru şıkkın 0-3 arası indeksi olsun, sorular birbirinden farklı ve yaşa uygun olsun.`;
+      try {
+        let text = '';
+        if (cfg.provider === 'openai') {
+          const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key }, body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'system', content: prompt }], max_tokens: 700, temperature: 0.85 }) });
+          if (!r.ok) throw new Error('ai ' + r.status);
+          const j = await r.json();
+          text = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+        } else {
+          const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key }, body: JSON.stringify({ systemInstruction: { parts: [{ text: prompt }] }, contents: [{ role: 'user', parts: [{ text: 'Soruları hazırla.' }] }], generationConfig: { maxOutputTokens: 700, temperature: 0.85 } }) });
+          if (!r.ok) throw new Error('ai ' + r.status);
+          const j = await r.json();
+          text = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map((pt) => pt.text || '').join('');
+        }
+        const m = String(text).match(/\{[\s\S]*\}/);
+        if (!m) return null;
+        const parsed = JSON.parse(m[0]);
+        const qs = (parsed.questions || [])
+          .filter((x) => x && typeof x.q === 'string' && Array.isArray(x.opts) && x.opts.length === 4 && Number.isInteger(x.ans) && x.ans >= 0 && x.ans < 4)
+          .map((x) => ({ q: String(x.q).slice(0, 220), opts: x.opts.map((o) => String(o).slice(0, 80)), ans: x.ans }));
+        return qs.length >= 1 ? qs.slice(0, 3) : null;
+      } catch (_) { return null; }
+      finally { clearTimeout(timer); }
+    }
+
+    async function finishLessonAndExam() {
+      if (state.phase !== 'LECTURE' || state.examStarting || state.exam) return;
+      if (state.activity) {
+        const act = state.activity;
+        state.activity = null; state.activityKey = null;
+        state.oral = clamp(state.oral + 4, 0, 100);
+        playBell();
+        showToast(`🎉 ${act.name} dersi bitti! +4 Sözlü`, 'good');
+        advanceAfterLesson();
+        return;
+      }
+      state.examStarting = true;
+      const subj = SUBJECTS[state.lessonIdx];
+      if (state.lessonIdx !== state.todaysExamSubject || state.examDoneToday) {
+        // Olabildigince az sinav: her gunde yalnizca bugunun sinav dersinde yazili var, diger dersler pratikle biter
+        state.examStarting = false;
+        state.oral = clamp(state.oral + 3, 0, 100); state.focus = clamp(state.focus + 3, 0, 100);
+        const examName = state.todaysExamSubject >= 0 ? SUBJECTS[state.todaysExamSubject].name : '-';
+        showToast(`📝 Bu derste yazılı yok, pratik yaptık knk! +3 Sözlü (Bugünün sınavı: ${examName})`, 'good');
+        advanceAfterLesson();
+        return;
+      }
+      let questions = null;
+      if (aiEnabled()) {
+        showToast('🤖 Yapay zekâ sınav sorularını hazırlıyor...', 'info');
+        questions = await fetchAiExamQuestions(subj);
+        if (questions && !questions.length) questions = null;
+      }
+      if (!questions) questions = pickFromBag('exam-' + state.lessonIdx, subj.exam, 3);
+      state.exam = { idx: 0, score: 0, hintUsed: false, eliminated: [], questions };
+      state.examStarting = false;
+      state.examDoneToday = true;
       state.lessonPaused = true;
       openExamQuestion();
     }
 
     function openExamQuestion() {
       const subj = SUBJECTS[state.lessonIdx];
-      const qObj = subj.exam[state.exam.idx];
+      const qObj = state.exam.questions[state.exam.idx];
       if (!qObj) {
         // Compute lesson grade
         const bonus = Math.min(20, state.notesTaken * 5);
-        const raw = Math.round((state.exam.score / subj.exam.length) * 75 + bonus + (state.notebookChecks[state.lessonIdx] === '++' ? 5 : 0));
+        const raw = Math.round((state.exam.score / state.exam.questions.length) * 75 + bonus + (state.notebookChecks[state.lessonIdx] === '++' ? 5 : 0));
         state.grades[state.lessonIdx] = clamp(raw, 40, 100);
         setModalVisible('exam-modal', false);
+        state.exam = null;
         showToast(`🎓 ${subj.name} yazılı notun: ${state.grades[state.lessonIdx]}!`, 'good');
+        state.lessonPaused = false;
 
-        if (state.lessonIdx === 1) {
-          startGoToCafeteria();
-        } else if (state.lessonIdx === SUBJECTS.length - 1) {
-          startGoToCeremony();
-        } else {
-          startBreak(false);
-        }
+        advanceAfterLesson();
         return;
       }
       $('exam-title').textContent = `📝 ${subj.name} Yazılı Sınavı`;
-      $('exam-progress').textContent = `${state.exam.idx + 1}/${subj.exam.length}`;
+      $('exam-progress').textContent = `${state.exam.idx + 1}/${state.exam.questions.length}`;
       $('exam-q').textContent = qObj.q;
       const box = $('exam-opts'); box.innerHTML = '';
       qObj.opts.forEach((opt, i) => {
@@ -2181,6 +2887,14 @@
     // 12. NOTEBOOK CHECK (Red Pen), VOLUNTEER, DISTRACTION & PRINCIPAL
     // -----------------------------------------------------------------
     function startNotebookCheck() {
+      if (state.activity) {
+        state.notebookCheckDone = true;
+        state.notesTaken = Math.min(4, state.notesTaken + 1);
+        state.focus = clamp(state.focus + 5, 0, 100);
+        showToast('🖍️ Etkinlik defteri kontrol edildi! +5 Odak', 'good');
+        updateHud();
+        return;
+      }
       state.notebookCheckDone = true;
       state.lessonPaused = true;
       state.nbCheck = { active: true, phase: 'walkTo', timer: 0 };
@@ -2244,26 +2958,99 @@
       setModalVisible('notebook-check-modal', true);
     }
 
-    function openVolunteerModal() {
-      if (state.phase !== 'LECTURE') return;
+    // MSH (matematik) / FSH (fen): soru bankasindan gercek soru cozme ani
+    function openPracticeQuestion(subjIdx) {
+      const subj = SUBJECTS[subjIdx];
+      const isMath = subjIdx === 0;
+      const qObj = pickFromBag('exam-' + subjIdx, subj.exam, 1)[0];
       state.lessonPaused = true;
-      state.oralDone = true;
-      const subj = SUBJECTS[state.lessonIdx];
-      $('vol-q').textContent = subj.oral.q;
+      if ($('vol-title')) $('vol-title').textContent = isMath ? '🧮 MSH — Matematik Sınav Hazırlık' : '🔬 FSH — Fen Sınav Hazırlık';
+      $('vol-q').textContent = `📚 Soru Bankası • ${subj.name}: ${qObj.q}`;
+      const tObj = state.activityTeacherObj || teacherObj;
+      speakLine(state.activity ? state.activity.teacher : subj.teacher, isMath ? 'Hadi bakalım, soru bankasından güzel bir matematik sorusu! Dikkatle çöz.' : 'Soru bankasından bir fen sorusu çözüyoruz, dikkatle oku!', state.activity ? state.activity.voice : subj.voice, tObj, 'teacher', true);
       const opts = $('vol-opts'); opts.innerHTML = '';
-      subj.oral.opts.forEach((o, i) => {
+      qObj.opts.forEach((o, i) => {
         const b = document.createElement('button');
         b.type = 'button'; b.textContent = o;
         b.className = 'btn-3d w-full py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-slate-900 text-sm font-black';
         b.addEventListener('click', () => {
           setModalVisible('volunteer-modal', false);
           state.lessonPaused = false;
-          if (i === subj.oral.ans) {
+          if (i === qObj.ans) {
+            state.oral = clamp(state.oral + 8, 0, 100); state.focus = clamp(state.focus + 5, 0, 100);
+            playCheer(); showToast(isMath ? '✅ Doğru! Soru bankası çözmek sınavda işe yarayacak! +8 Sözlü' : '✅ Doğru! Fen soru bankası çözmek sınavda işe yarayacak! +8 Sözlü', 'good');
+          } else {
+            state.oral = clamp(state.oral + 2, 0, 100); playBuzzer();
+            showToast(`❌ Doğrusu: ${qObj.opts[qObj.ans]} — beraber çözdük say! +2 Sözlü`, 'warn');
+          }
+          updateHud();
+        });
+        opts.appendChild(b);
+      });
+      setModalVisible('volunteer-modal', true);
+    }
+
+    // ISKILLS: hoca hep Ingilizce konusur — dinleme + okuma + telaffuz ani
+    function openIskillsMoment() {
+      const qObj = pickFromBag('iskills-tasks', ISKILLS_TASKS, 1)[0];
+      state.lessonPaused = true;
+      if ($('vol-title')) $('vol-title').textContent = '🎧 İSKILLS — Listen, Read & Pronounce!';
+      $('vol-q').textContent = qObj.q;
+      const tObj = state.activityTeacherObj || teacherObj;
+      const v = state.activity ? { ...state.activity.voice, lang: 'en-US' } : null;
+      speakLine(state.activity ? state.activity.teacher : 'Doğal Hoca', qObj.q, v, tObj, 'teacher', true);
+      const opts = $('vol-opts'); opts.innerHTML = '';
+      qObj.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = o;
+        b.className = 'btn-3d w-full py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-slate-900 text-sm font-black';
+        b.addEventListener('click', () => {
+          setModalVisible('volunteer-modal', false);
+          state.lessonPaused = false;
+          if (i === qObj.ans) {
+            state.oral = clamp(state.oral + 8, 0, 100); state.focus = clamp(state.focus + 5, 0, 100);
+            playCheer(); showToast('🌟 Excellent! Perfect pronunciation! +8 Sözlü', 'good');
+          } else {
+            state.oral = clamp(state.oral + 2, 0, 100); playBuzzer();
+            showToast(`Correct sentence: "${qObj.opts[qObj.ans]}" — repeat after me! +2 Sözlü`, 'warn');
+          }
+          updateHud();
+        });
+        opts.appendChild(b);
+      });
+      setModalVisible('volunteer-modal', true);
+    }
+
+    function openVolunteerModal() {
+      if (state.phase !== 'LECTURE') return;
+      if (state.activity) {
+        state.oralDone = true;
+        if (state.activityKey === 'msh') { openPracticeQuestion(0); return; }
+        if (state.activityKey === 'fsh') { openPracticeQuestion(2); return; }
+        if (state.activityKey === 'iskills') { openIskillsMoment(); return; }
+        showToast('🎤 Bu ders etkinlik dersi — sözlü yok, rahatına bak! 😊', 'info');
+        return;
+      }
+      if ($('vol-title')) $('vol-title').textContent = '✋ Sözlü Sorusu!';
+      state.lessonPaused = true;
+      state.oralDone = true;
+      const subj = SUBJECTS[state.lessonIdx];
+      const qObj = pickOralQuestion(subj, state.lessonIdx);
+      $('vol-q').textContent = qObj.q;
+      const opts = $('vol-opts'); opts.innerHTML = '';
+      qObj.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = o;
+        b.className = 'btn-3d w-full py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-slate-900 text-sm font-black';
+        b.addEventListener('click', () => {
+          setModalVisible('volunteer-modal', false);
+          state.lessonPaused = false;
+          if (i === qObj.ans) {
             state.oral += 10; state.focus = clamp(state.focus + 5, 0, 100);
             playCheer(); showToast('🌟 Harika cevap! +10 Sözlü', 'good');
           } else {
             state.oral = Math.max(40, state.oral - 3);
-            playBuzzer(); showToast(`Doğrusu: ${subj.oral.opts[subj.oral.ans]}`, 'warn');
+            playBuzzer(); showToast(`Doğrusu: ${qObj.opts[qObj.ans]}`, 'warn');
           }
           updateHud();
         });
@@ -2294,12 +3081,12 @@
     function startPrincipalVisitInClass() {
       state.principalDone = true;
       state.lessonPaused = true;
-      state.principal = { active: true, phase: 'walkIn', timer: 0, targetX: 2.1, targetZ: -1.8, warnedCount: state.principal.warnedCount, room: '6-A' };
+      state.principal = { active: true, phase: 'walkIn', timer: 0, targetX: 2.1, targetZ: -1.8, warnedCount: state.principal.warnedCount, room: '6-C' };
       if (principalObj) { principalObj.visible = true; principalObj.position.set(6.4, 0, 1.6); }
-      speakLine('Müdür Bey', 'Tık tık! Kolay gelsin 6-A! Ders nasıl gidiyor?', PRINCIPAL_PROFILE, principalObj, 'principal', true);
+      speakLine('Müdür Bey', 'Tık tık! Kolay gelsin 6-C! Ders nasıl gidiyor?', PRINCIPAL_PROFILE, principalObj, 'principal', true);
     }
 
-    function openPrincipalModal(mode = 'visit', roomName = '6-B') {
+    function openPrincipalModal(mode = 'visit', roomName = '6-A') {
       const opts = $('pr-opts'); opts.innerHTML = '';
       if (mode === 'warn') {
         state.principal.warnedCount++;
@@ -2516,15 +3303,111 @@
       if (b.vy < need) b.vy = Math.min(4.6, need);
     }
 
-    // Topun targetX noktasina vardigindaki z konumu (yan duvar sektirmeleri katlanarak)
+    // Topun targetX noktasina vardigindaki z konumu (duvar sekmesi yok — disari cikabilir)
     function predictTennisZ(b, targetX) {
       if (b.vx <= 0 || targetX <= b.x) return b.z;
       const tt = (targetX - b.x) / b.vx;
-      const lo = -0.5, hi = 2.3, w = hi - lo;
-      let z = b.z + b.vz * tt;
-      z = (((z - lo) % (2 * w)) + 2 * w) % (2 * w) + lo;
-      return z > hi ? 2 * hi - z : z;
+      return clamp(b.z + b.vz * tt, -0.7, 2.5);
     }
+    // --- Masa tenisi kurallari: yukseklik siniri, sekme, file, disari, cift sekme, servis donusu ---
+    const TENNIS = { g: 5.8, floorY: 0.14, netX: 11, netTopY: 0.9, ceilY: 3.45, apexMax: 2.65, courtP: [7.4, 11], courtK: [11, 14.6], courtZ: [-0.6, 2.4] };
+
+    function capTennisVy(b) {
+      const m = Math.sqrt(2 * TENNIS.g * Math.max(0.05, TENNIS.apexMax - b.y));
+      if (b.vy > m) b.vy = m;
+    }
+    // Vurusun ilk sekmesi hedef noktaya dussun + fileyi assın + tavan siniri (hiz da ayarlanir, lob gerekirse)
+    function aimTennisShot(b, targetLandX) {
+      if (Math.abs(b.vx) < 0.1) return;
+      const dir = b.vx >= 0 ? 1 : -1;
+      const vyMax = Math.sqrt(2 * TENNIS.g * Math.max(0.05, TENNIS.apexMax - b.y));
+      const tLand = (targetLandX - b.x) / b.vx;
+      let vy = tLand > 0.05 ? (TENNIS.floorY - b.y + 2.9 * tLand * tLand) / tLand : b.vy;
+      // vx yeniden hesaplaninca file gecisi degisir; 2-3 turda vy/vx'i yerine oturt
+      for (let iter = 0; iter < 3; iter++) {
+        const ttNet = Math.abs(TENNIS.netX - b.x) / Math.max(0.1, Math.abs(b.vx));
+        const netVy = ttNet > 0.03 ? (1.02 - b.y + 2.9 * ttNet * ttNet) / ttNet : vy;
+        if (vy < netVy) vy = Math.min(netVy, vyMax);
+        const disc = vy * vy + 4 * 2.9 * Math.max(0, b.y - TENNIS.floorY);
+        const tHit = (vy + Math.sqrt(disc)) / (2 * 2.9);
+        if (tHit <= 0.05) break;
+        const newVx = dir * Math.abs((targetLandX - b.x) / tHit);
+        if (Math.abs(newVx - b.vx) < 0.01) { b.vx = newVx; break; }
+        b.vx = newVx;
+      }
+      if (vy > vyMax) vy = vyMax;
+      b.vy = vy;
+    }
+    // Topun ilk sekmedeki z konumunu hedefe gore ayarla (yon: koseye ama saha icine)
+    function aimTennisZ(b, targetZ) {
+      const disc = b.vy * b.vy + 4 * 2.9 * Math.max(0, b.y - TENNIS.floorY);
+      const tHit = (b.vy + Math.sqrt(disc)) / (2 * 2.9);
+      if (tHit > 0.05) b.vz = (targetZ - b.z) / tHit;
+    }
+    function tennisServerIsPlayer(tn) {
+      const total = tn.pScore + tn.kScore;
+      // Kerem baslar; her 2 sayida bir servis donusur
+      return Math.floor(total / 2) % 2 === 1;
+    }
+    function tennisResetRally(tn) {
+      tn.bouncesOwn = 0; tn.bouncesOpp = 0; tn.crossed = false; tn.bounceIn = false; tn.dead = false;
+    }
+    function tennisServeSetup(tn) {
+      const b = tn.ball;
+      // Masa tenisi servisi: top once servis atanin sahasina sekip sonra fileyi asip rakip sahaya duser
+      if (tennisServerIsPlayer(tn)) {
+        b.x = 8.6; b.y = 2.04; b.z = clamp(tn.playerZ, -0.4, 2.2);
+        b.vx = 2.6; b.vy = -2.35; b.vz = (Math.random() - 0.5) * 0.3;
+        tn.lastHit = 'player';
+      } else {
+        const kz = tennisKeremObj ? tennisKeremObj.position.z : 0.9;
+        b.x = 13.4; b.y = 2.04; b.z = clamp(kz, -0.4, 2.2);
+        b.vx = -2.6; b.vy = -2.35; b.vz = (Math.random() - 0.5) * 0.3;
+        tn.lastHit = 'kerem';
+      }
+      tn.rally = 0; tn.cooldown = 0; tn.react = 0; tn.swingP = 0; tn.swingK = 0; tn.keremAttempted = false;
+      tn.servePhase = true;
+      tennisResetRally(tn);
+    }
+    function awardTennisPoint(tn, winner, reason) {
+      if (tn.dead) return;
+      tn.dead = true;
+      if (winner === 'player') {
+        tn.pScore++; playCheer();
+        const msgs = {
+          in: "🎾 Sayı senin! Top Kerem'in sahasına değdi!",
+          out: '🎾 Kerem dışarı attı! Sayı senin!',
+          net: '🎾 Kerem fileye taktı! Sayı senin!',
+          doubleOwn: '🎾 Kerem topu kendi sahasında sektirdi! Sayı senin!',
+          ceiling: '🎾 Kerem topu tavana uçurdu! Sayı senin!'
+        };
+        showToast(msgs[reason] || '🎾 Sayı senin!', 'good');
+        tn.cheerQueue.push(['Harika sayı knk!', 'İşte bu! Sayı senin!', 'Kerem yetişemedi knk!'][Math.floor(Math.random() * 3)]);
+      } else {
+        tn.kScore++; playBuzzer();
+        const msgs = {
+          in: 'Kerem sayı aldı! Top senin sahana değdi.',
+          out: 'Dışarı attın! Kerem sayı aldı.',
+          net: 'Fileye taktın! Kerem sayı aldı.',
+          doubleOwn: 'Top kendi sahanda iki kez sekti! Kerem sayı aldı.',
+          ceiling: 'Top çok yükseğe gitti (tavan)! Kerem sayı aldı.'
+        };
+        showToast(msgs[reason] || 'Kerem sayı aldı!', 'warn');
+      }
+      // Mac: 5 sayiya ulasan direkt kazanir (uzatma yok)
+      if (tn.pScore >= 5 || tn.kScore >= 5) {
+        const won = tn.pScore > tn.kScore;
+        if (won) { state.hints++; state.focus = clamp(state.focus + 10, 0, 100); showToast('🏆 Tenis şampiyonu! +1 💡 İpucu!', 'good'); }
+        else showToast('Güzel maçtı knk! Kerem kazandı.', 'info');
+        stopTennis(false);
+        return;
+      }
+      if (tn.pScore === 4 && tn.kScore === 4) showToast('🔥 4-4! Son sayıyı alan kazanır!', 'info');
+      else if (tn.pScore === 4) showToast('🔥 Maç sayısı sende! Bir sayı daha!', 'info');
+      else if (tn.kScore === 4) showToast('⚠️ Kerem maç sayısında! Dikkat et!', 'info');
+      tennisServeSetup(tn);
+    }
+
     function startTennis() {
       if (state.phase !== 'BREAK') return;
       hideAllActionModals();
@@ -2535,13 +3418,16 @@
         swingP: 0, swingK: 0, react: 0, keremAttempted: false,
         // Ilk servis Kerem'den sana gelir (eskiden top senden Kerem'e kaciyordu, ilk vurus sacmaligi)
         ball: { x: 13.2, y: 1.0, z: 0.9, vx: -3.9, vy: 2.3, vz: 0 },
-        lastHit: 'kerem', cooldown: 0, cheerQueue: [], cheerTimer: 0
+        lastHit: 'kerem', cooldown: 0, cheerQueue: [], cheerTimer: 0,
+        servePhase: true, crossed: false, bounceIn: false, bouncesOwn: 0, bouncesOpp: 0, dead: false
       };
+      tennisServeSetup(state.tennis); // ilk servis Kerem'den, masa tenisi kurallarina gore
       if (tennisBallMesh) tennisBallMesh.visible = true;
       if (tennisPlayerObj) { tennisPlayerObj.visible = true; tennisPlayerObj.position.set(8.2, 0, 0.9); }
       if (tennisKeremObj) tennisKeremObj.visible = true;
       if (tennisRefObj) tennisRefObj.visible = true;
       tennisSpecObjs.forEach((o) => { o.visible = true; });
+      Object.values(schoolFriends).forEach((o) => { if (o) o.visible = false; }); // koridor arkadaslari mac aninda gizli (seyirciler ayri)
       // Widen FOV slightly on narrow mobile screens so entire court fits indoors!
       const aspect = window.innerWidth / Math.max(1, window.innerHeight);
       camera.fov = aspect < 0.85 ? 88 : (aspect < 1.2 ? 76 : 64);
@@ -2564,6 +3450,7 @@
       if (!silent) {
         state.phase = 'BREAK';
         state.player.x = 7.0; state.player.z = 2.6; state.camera.yaw = -Math.PI / 2; state.camera.pitch = -0.02;
+        placeFriendsForBreak();
         updateHud();
       }
     }
@@ -2579,9 +3466,11 @@
         const boost = Math.min(0.9, tn.rally * 0.06);
         b.vx = 4.4 + Math.random() * 1.1 + boost;
         b.vy = 2.2 + Math.random() * 0.5;
-        b.vz = offset * 2.9 + (Math.random() - 0.5) * 0.55;
-        ensureTennisClearsNet(b);
+        aimTennisShot(b, 12.7 + Math.random() * 1.6); // ilk sekme rakip sahada
+        // Yon: raketin kenarina vurursan top koseye gider ama SAHA ICINE — senin topun disari gitmez
+        aimTennisZ(b, clamp(0.9 + offset * 2.1 + (Math.random() - 0.5) * 0.25, -0.35, 2.15));
         tn.lastHit = 'player'; tn.cooldown = 0.22; tn.rally++; tn.swingP = 1;
+        tn.servePhase = false; tennisResetRally(tn);
         tn.react = 0.15; tn.keremAttempted = false;
         playRacket();
       }
@@ -2598,17 +3487,57 @@
 
       const b = tn.ball;
       const prevX = b.x;
-      b.vy -= 5.8 * dt;
+      b.vy -= TENNIS.g * dt;
       b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
-      if (b.y < 0.14) { b.y = 0.14; b.vy = Math.abs(b.vy) * 0.72; }
-      if (b.z < -0.5) { b.z = -0.5; b.vz = Math.abs(b.vz); }
-      if (b.z > 2.3) { b.z = 2.3; b.vz = -Math.abs(b.vz); }
 
-      // File: dusuk giden top fileye takilir
-      if (((prevX < 11 && b.x >= 11) || (prevX > 11 && b.x <= 11)) && b.y < 0.95) {
-        b.x = prevX < 11 ? 10.94 : 11.06;
-        b.vx = -b.vx * 0.32; b.vz *= 0.35; if (b.vy < 0.8) b.vy = 0.8;
-        playRacket(); showToast('🥎 Top fileye takıldı!', 'warn');
+      // Yukseklik siniri: top tavana (3.45m) degerise vuran oyuncu sayiyi kaybeder
+      if (!tn.dead && b.y > TENNIS.ceilY) {
+        b.y = TENNIS.ceilY;
+        awardTennisPoint(tn, tn.lastHit === 'player' ? 'kerem' : 'player', 'ceiling');
+      }
+
+      // File gecisi: dusuk top fileye takilir (serviste "let": servis tekrarlanir, sayi yok)
+      if (!tn.dead && ((prevX < TENNIS.netX && b.x >= TENNIS.netX) || (prevX > TENNIS.netX && b.x <= TENNIS.netX))) {
+        if (b.y < TENNIS.netTopY) {
+          playRacket();
+          if (tn.servePhase && !tn.bounceIn) {
+            showToast('🥎 Let! Servis fileye değdi, tekrar atılıyor.', 'info');
+            tennisServeSetup(tn);
+          } else {
+            awardTennisPoint(tn, tn.lastHit === 'player' ? 'kerem' : 'player', 'net');
+          }
+        } else {
+          tn.crossed = true;
+        }
+      }
+
+      // Zemin sekmesi + masa tenisi sekme kurallari
+      if (!tn.dead && b.y < TENNIS.floorY) {
+        b.y = TENNIS.floorY;
+        const impact = b.vy < -0.55;
+        b.vy = Math.abs(b.vy) * 0.72;
+        if (impact) {
+          const onPlayerSide = b.x < TENNIS.netX;
+          const inZ = b.z >= TENNIS.courtZ[0] && b.z <= TENNIS.courtZ[1];
+          const inCourt = inZ && (onPlayerSide ? (b.x >= TENNIS.courtP[0]) : (b.x <= TENNIS.courtK[1]));
+          const hitterIsPlayer = tn.lastHit === 'player';
+          const ownSide = hitterIsPlayer ? onPlayerSide : !onPlayerSide;
+          if (ownSide) {
+            if (tn.crossed && !tn.bounceIn) {
+              awardTennisPoint(tn, hitterIsPlayer ? 'kerem' : 'player', 'out'); // fileyi asti ama kendi sahasina dustu
+            } else {
+              tn.bouncesOwn++;
+              if (tn.bouncesOwn >= 2) awardTennisPoint(tn, hitterIsPlayer ? 'kerem' : 'player', 'doubleOwn');
+            }
+          } else if (tn.bounceIn) {
+            awardTennisPoint(tn, tn.lastHit, 'in'); // rakip sahada ikinci sekme: vuran sayiyi alir
+          } else if (inCourt) {
+            tn.bounceIn = true; tn.bouncesOpp = 1;
+            if (tn.servePhase) tn.servePhase = false;
+          } else {
+            awardTennisPoint(tn, hitterIsPlayer ? 'kerem' : 'player', 'out'); // rakip tarafta saha disi sekme
+          }
+        }
       }
 
       // Sen: mavi karakterin playerZ ile birlikte hareket eder (eskiden sahnede yoktun!)
@@ -2645,35 +3574,29 @@
           if (pReturn > 0 && Math.random() < pReturn) {
             const boost = Math.min(0.7, tn.rally * 0.05);
             b.vx = -(4.05 + Math.random() * 1.0 + boost);
-            // Kerem, senden uzak koseye nişan alır (bazen o da kacırır, bazen sen yakalarsın)
-            const corner = (tn.playerZ <= 0.9 ? 2.0 : -0.2) + (Math.random() - 0.5) * 0.45;
-            const tt = Math.max(0.5, (b.x - 8.4) / Math.abs(b.vx));
-            b.vz = clamp((corner - b.z) / tt, -2.4, 2.4);
             b.vy = 2.25 + Math.random() * 0.5;
-            ensureTennisClearsNet(b);
+            // Kerem, senden uzak koseye nisan alir; cogu zaman saha icine atar, bazen hata yapar
+            const corner = clamp((tn.playerZ <= 0.9 ? 2.0 : -0.2) + (Math.random() - 0.5) * 0.3, -0.35, 2.15);
+            if (Math.random() < 0.85) {
+              aimTennisShot(b, 7.6 + Math.random() * 1.5);
+              aimTennisZ(b, corner);
+            } else {
+              const tt = Math.max(0.5, (b.x - 8.4) / Math.abs(b.vx));
+              b.vz = clamp((corner - b.z) / tt, -2.4, 2.4);
+              ensureTennisClearsNet(b); capTennisVy(b);
+            }
             tn.lastHit = 'kerem'; tn.rally++; playRacket();
+            tn.servePhase = false; tennisResetRally(tn);
           }
         }
       }
 
-      // Scoring (servis her sayida yon degistirir)
-      if (b.x < 7.0 || b.x > 15.05) {
-        if (b.x > 15.05) { tn.pScore++; playCheer(); showToast('🎾 Sayı senin! Alkış!', 'good'); tn.cheerQueue.push('Harika sayı knk!'); }
-        else { tn.kScore++; playBuzzer(); showToast('Kerem sayı aldı!', 'warn'); }
-        if (tn.pScore >= 5 || tn.kScore >= 5) {
-          const won = tn.pScore >= 5;
-          if (won) { state.hints++; state.focus = clamp(state.focus + 10, 0, 100); showToast('🏆 Tenis şampiyonu! +1 💡 İpucu!', 'good'); }
-          else showToast('Güzel maçtı knk! Kerem kazandı.', 'info');
-          stopTennis(false); return;
-        }
-        tn.rally = 0; tn.cooldown = 0; tn.react = 0; tn.swingP = 0; tn.swingK = 0; tn.keremAttempted = false;
-        tn.serveDir = -(tn.serveDir || -1);
-        if (tn.serveDir > 0) {
-          b.x = 8.6; b.y = 1.0; b.z = tn.playerZ; b.vx = 3.9; b.vy = 2.3; b.vz = 0; tn.lastHit = 'player';
-        } else {
-          b.x = 13.2; b.y = 1.0; b.z = clamp(0.9 + (Math.random() - 0.5) * 0.9, -0.3, 2.1);
-          b.vx = -3.9; b.vy = 2.3; b.vz = (Math.random() - 0.5) * 0.7; tn.lastHit = 'kerem';
-        }
+      // Ucus disi: top sekmeden son cizginin otesine / yan disari giderse vuran sayiyi kaybeder
+      if (!tn.dead && tn.crossed && !tn.bounceIn) {
+        const hitterIsPlayer = tn.lastHit === 'player';
+        const flewLong = hitterIsPlayer ? (b.x > 15.3) : (b.x < 6.7);
+        const flewWide = (b.z < -1.5 || b.z > 3.3) && (hitterIsPlayer ? b.x > 12 : b.x < 10);
+        if (flewLong || flewWide) awardTennisPoint(tn, hitterIsPlayer ? 'kerem' : 'player', 'out');
       }
 
       if (tennisBallMesh) tennisBallMesh.position.set(b.x, b.y, b.z);
@@ -2690,7 +3613,7 @@
       camera.lookAt(11.0, 0.72, 0.85);
       $('sports-title').textContent = '🎾 Koridor Tenisi (Sen vs Kerem)';
       $('sports-score').textContent = `${tn.pScore} - ${tn.kScore}`;
-      $('sports-sub').textContent = 'A/D ile yerini al, Space/VUR ile vur! Topun kenarına vurursan köşeye gider.';
+      $('sports-sub').textContent = `A/D ile yerini al, Space/VUR ile vur! 🎾 Servis: ${tennisServerIsPlayer(tn) ? 'Sen' : 'Kerem'} • ⏱️ Teneffüs bitimine: ${Math.max(0, Math.ceil(state.timeLeft))}s — bitince herkes sınıfa!`;
       $('meter-wrap')?.classList.add('hidden');
     }
 
@@ -2717,6 +3640,7 @@
       state.player.x = 0; state.player.z = 2.4; state.camera.yaw = 0; state.camera.pitch = -0.04;
       if (quick) { state.caf.hasTray = false; state.caf.bitesLeft = 0; if (cafeteriaTrayObj) cafeteriaTrayObj.visible = false; }
       playStairStep(false);
+      showToast('🍽️ Bütün 6-C yemekhanede! Herkes tabağını seçiyor.', 'info');
       speakLine('Hasan Usta', `Hoş geldin ${state.playerName}! Gel tepsini seç, afiyet olsun!`, CHEF_PROFILE, null, 'chef', true);
       updateHud();
     }
@@ -2777,8 +3701,10 @@
       stopTennis(true); stopIstiklalMarsi(); hideAllActionModals();
       showLevelGroup('yard'); resetCameraFov();
       state.phase = 'LONG_BREAK';
+      state.lessonPaused = false;
+      state.movableLesson = false; state.outdoorPe = false;
       state.basket.active = false; state.football.active = false;
-      if (!preserveTime) { state.timeLeft = LONG_BREAK_DURATION; playStairStep(true); }
+      if (!preserveTime) { state.timeLeft = LONG_BREAK_DURATION; state.breakWarned = false; playStairStep(true); }
       state.player.x = 0; state.player.z = 6.5; state.camera.yaw = 0; state.camera.pitch = 0;
       $('sports-hud')?.classList.add('hidden');
       updateHud();
@@ -2962,13 +3888,14 @@
     }
 
     function openReportCard() {
+      if ((state.dayCount || 1) % 20 !== 0) { const left = 20 - ((state.dayCount || 1) % 20); showToast(`📅 Karne her 20 günde 1 verilir! Bugün ${state.dayCount}. gün — karneye ${left} gün var.`, 'warn'); return; }
       stopIstiklalMarsi();
       hideAllActionModals();
       state.phase = 'REPORT';
       $('hud-top')?.classList.add('hidden');
       $('hud-bottom')?.classList.add('hidden');
       $('ceremony-banner')?.classList.add('hidden');
-      $('rep-student').textContent = `Öğrenci: ${state.playerName} • Sözlü Ort: ${state.oral}`;
+      $('rep-student').textContent = `Öğrenci: ${state.playerName} • ${state.dayCount}. Gün Karnesi (20 Günde 1) • Sözlü Ort: ${state.oral}`;
       const rows = $('rep-rows'); rows.innerHTML = '';
       let sum = 0, cnt = 0;
       SUBJECTS.forEach((s, i) => {
@@ -3005,7 +3932,7 @@
         speakLine('Müdür Bey', `Hoş geldin ${state.playerName}! Bir şeye mi ihtiyacın var?`, PRINCIPAL_PROFILE, adminPrincipalObj, 'principal', true);
       } else if (room === 'lounge') {
         state.player.x = 10; state.player.z = 1.8; state.camera.yaw = 0; state.camera.pitch = -0.02;
-        speakLine('Elif Hoca', `Hoş geldin ${state.playerName}! Çay ikram edelim mi?`, SUBJECTS[1].voice, adminTeacherBObj, 'teacher', true);
+        speakLine('Çisel Hoca', `Hoş geldin ${state.playerName}! Çay ikram edelim mi?`, SUBJECTS[1].voice, adminTeacherBObj, 'teacher', true);
       } else {
         state.player.x = 0; state.player.z = 2.0; state.camera.yaw = 0; state.camera.pitch = -0.02;
         speakLine('Kemal Abi', `Buyur ${state.playerName}! Solda Müdür Bey, sağda Öğretmenler Odası var.`, RECEPTION_PROFILE, adminReceptionistObj, 'referee', true);
@@ -3060,13 +3987,13 @@
         addBtn('Diğer İdare Odalarına Geç', 'bg-amber-200 text-slate-900', () => setModalVisible('rooms-modal', true));
       } else if (rm === 'lounge') {
         title.textContent = '☕ Öğretmenler Odası';
-        text.textContent = 'Ahmet Hoca ve Elif Hoca sohbet ediyor. Sıcak çay/su ister misin?';
+        text.textContent = 'Ali Hoca ve Çisel Hoca sohbet ediyor. Sıcak çay/su ister misin?';
         addBtn('☕ Sıcak Çay / Su İkramı Al (+10 Odak)', 'bg-emerald-500 text-white', () => {
           if (!state.admin.loungeTeaUsed) { state.admin.loungeTeaUsed = true; state.focus = clamp(state.focus + 10, 0, 100); playWaterDrink(); showToast('☕ Çok iyi geldi! +10 Odak', 'good'); }
           else showToast('☕ Zaten ikramını aldın, iyi dersler!', 'info');
         });
         addBtn('Sınavlar hakkında tüyo sor', 'bg-sky-500 text-white', () => {
-          speakLine('Ahmet Hoca', 'Tahtadaki notları defterine yazan herkes yüksek not alır!', SUBJECTS[0].voice, adminTeacherAObj, 'teacher', true);
+          speakLine('Ali Hoca', 'Tahtadaki notları defterine yazan herkes yüksek not alır!', SUBJECTS[0].voice, adminTeacherAObj, 'teacher', true);
           showToast('📐 Not almak yazılıda büyük avantaj!', 'info');
         });
         addBtn('Diğer İdare Odalarına Geç', 'bg-amber-200 text-slate-900', () => setModalVisible('rooms-modal', true));
@@ -3327,6 +4254,7 @@
       stopTennis(true); stopIstiklalMarsi(); hideAllActionModals();
       $('ceremony-banner')?.classList.add('hidden');
       $('btn-go-bus')?.classList.remove('animate-pulse');
+      $('btn-next-day')?.classList.add('hidden');
       showLevelGroup('bus'); resetCameraFov();
       state.phase = 'BUS';
       if (resetRide) {
@@ -3495,7 +4423,7 @@
     }
     function friendPersona(f) {
       const grades = SUBJECTS.map((s, i) => `${s.name}: ${(f.g || [])[i] != null ? f.g[i] : '-'}`).join(', ');
-      return { name: f.name, prompt: `Sen ${f.name} adında, 6-A sınıfında okuyan ${f.age || 12} yaşında bir öğrencisin. Oyuncunun adı ${state.playerName || 'Deniz'} ve en yakın arkadaşın. Kişiliğin: ${f.intro || ''} Bazen şunları söylersin: ${(f.idle || []).join(' ')} Ders notların: ${grades}. Kısa, samimi ve doğal Türkçe ile 1-2 cümle cevap ver. Soru senin notunla ilgiliyse yukarıdaki notlarını kullan ve kendin hakkında konuş. Soru oyuncunun notuyla ilgiliyse onun hakkında konuş. Kötü söz söyleme, emin değilsen dürüst ol ama sohbeti sürdür.` };
+      return { name: f.name, prompt: `Sen ${f.name} adında, 6-C sınıfında okuyan ${f.age || 12} yaşında bir öğrencisin. Oyuncunun adı ${state.playerName || 'Deniz'} ve en yakın arkadaşın. Kişiliğin: ${f.intro || ''} Bazen şunları söylersin: ${(f.idle || []).join(' ')} Ders notların: ${grades}. Kısa, samimi ve doğal Türkçe ile 1-2 cümle cevap ver. Soru senin notunla ilgiliyse yukarıdaki notlarını kullan ve kendin hakkında konuş. Soru oyuncunun notuyla ilgiliyse onun hakkında konuş. Kötü söz söyleme, emin değilsen dürüst ol ama sohbeti sürdür.` };
     }
     function teacherPersona(s) {
       return { name: s.teacher, prompt: `Sen ${s.name} öğretmeni ${s.teacher}sun. Öğrencin ${state.playerName || 'Deniz'} sana soru soruyor. Kısa, kibar ve yol gösterici Türkçe ile 1-2 cümle cevap ver. Ders konuları: ${s.notes.join(' | ')} Öğrenciye ismiyle hitap edebilirsin. Kötü söz söyleme.` };
@@ -3624,7 +4552,7 @@
       setModalVisible('teacher-chat-panel', true);
     }
     async function handleTeacherSend(msg) {
-      const s = SUBJECTS[state.lessonIdx];
+      const s = state.activity ? { name: state.activity.name, teacher: state.activity.teacher, voice: state.activity.voice, notes: state.activity.notes, tips: state.activity.notes } : SUBJECTS[state.lessonIdx];
       appendChat('tc-log', state.playerName, msg, true);
       state.chat.teacherHist.push({ who: state.playerName, msg, me: true });
       const low = normChat(msg);
@@ -3783,8 +4711,9 @@
       const p = state.phase;
       const subj = SUBJECTS[state.lessonIdx] || SUBJECTS[0];
       const names = {
-        LECTURE: [`${state.lessonIdx + 1}. Ders • ${subj.name}`, subj.teacher],
-        BREAK: ['Teneffüs • Koridor & 6-A', 'Su • Tenis • 6-B/5-A • Tahta'],
+        LECTURE: [state.activity ? `${WEEK_PROGRAM[state.dayIdx || 0].day} • ${state.activity.name}` : `${WEEK_PROGRAM[state.dayIdx || 0].day} • ${subj.name}`, state.activity ? state.activity.teacher : subj.teacher],
+        BREAK: ['Teneffüs • Koridor & 6-C', '40 saniye • Su • Tenis • 6-A/6-B/5-A • Tahta'],
+        TO_CLASS: ['🔔 Sınıfa Dönüş • Zil Çaldı', 'Herkes 6-C’ye geçiyor ve yerine oturuyor...'],
         TENNIS: ['🎾 Koridor Tenisi', 'Sen vs Kerem (İlk 5!)'],
         TO_CAFETERIA: ['↓ Yemekhaneye İn', 'Doğu Merdiveni (E)'],
         CAFETERIA: ['🍽️ Yemekhane • Öğle Arası', 'Aşçı Hasan Usta'],
@@ -3802,7 +4731,7 @@
           'İdare Katı (İstediğin Zaman!)'
         ]
       };
-      const [h1, h2] = names[p] || ['Sınıf 6-A', ''];
+      const [h1, h2] = names[p] || ['Sınıf 6-C', ''];
       if ($('hud-phase')) $('hud-phase').textContent = h1;
       if ($('hud-teacher')) $('hud-teacher').textContent = h2;
       if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
@@ -4064,7 +4993,7 @@
       $('ai-provider')?.addEventListener('change', saveAiFromUi);
       $('chk-tts')?.addEventListener('change', (e) => { state.audio.tts = e.target.checked; });
       $('chk-synth')?.addEventListener('change', (e) => { state.audio.synth = e.target.checked; });
-      $('btn-test-voice')?.addEventListener('click', () => { playBell(); speakLine('Ahmet Hoca', 'Ses sistemi harika çalışıyor knk!', SUBJECTS[0].voice, teacherObj, 'teacher', true); });
+      $('btn-test-voice')?.addEventListener('click', () => { playBell(); speakLine('Ali Hoca', 'Ses sistemi harika çalışıyor knk!', SUBJECTS[0].voice, teacherObj, 'teacher', true); });
 
       // Admin Wing buttons
       $('btn-rooms-nav')?.addEventListener('click', () => { hideAllActionModals(); setModalVisible('rooms-modal', true); });
@@ -4103,7 +5032,7 @@
       $('tab-xox')?.addEventListener('click', () => switchBoardTab('xox'));
       $('tab-word')?.addEventListener('click', () => switchBoardTab('word'));
       $('tab-math')?.addEventListener('click', () => switchBoardTab('math'));
-      $('btn-next-lesson')?.addEventListener('click', () => startLesson(state.lessonIdx + 1));
+      $('btn-next-lesson')?.addEventListener('click', () => startReturnToClassroom(false));
 
       // Tennis touch buttons
       $('btn-tennis-hit')?.addEventListener('click', tennisHit);
@@ -4128,14 +5057,14 @@
       // Yard & Sports buttons
       $('btn-play-basket')?.addEventListener('click', startBasketball);
       $('btn-bk-shoot')?.addEventListener('click', shootBasketball);
-      $('btn-bk-exit')?.addEventListener('click', () => startLongBreak(true));
+      $('btn-bk-exit')?.addEventListener('click', () => { if (state.activityKey === 'beden') finishOutdoorPe(); else startLongBreak(true); });
       $('btn-play-football')?.addEventListener('click', startFootball);
       $('btn-fb-left')?.addEventListener('click', () => kickFootball(-1));
       $('btn-fb-mid')?.addEventListener('click', () => kickFootball(0));
       $('btn-fb-right')?.addEventListener('click', () => kickFootball(1));
-      $('btn-fb-exit')?.addEventListener('click', () => startLongBreak(true));
+      $('btn-fb-exit')?.addEventListener('click', () => { if (state.activityKey === 'beden') finishOutdoorPe(); else startLongBreak(true); });
       $('btn-visit-ceremony')?.addEventListener('click', () => startCeremony(true));
-      $('btn-yard-finish')?.addEventListener('click', () => startLesson(2));
+      $('btn-yard-finish')?.addEventListener('click', () => startReturnToClassroom(true));
 
       // Upstairs Infirmary buttons
       $('btn-infirmary-treat')?.addEventListener('click', openInfirmaryModal);
@@ -4146,6 +5075,7 @@
       $('btn-trans-auto')?.addEventListener('click', triggerInteract);
       $('btn-start-anthem')?.addEventListener('click', playIstiklalMarsi);
       $('btn-go-bus')?.addEventListener('click', () => startBus(true));
+      $('btn-next-day')?.addEventListener('click', () => startNextSchoolDay());
       $('btn-open-report')?.addEventListener('click', openReportCard);
       $('btn-ceremony-back')?.addEventListener('click', () => { stopIstiklalMarsi(); $('ceremony-banner')?.classList.add('hidden'); startLongBreak(true); });
 
@@ -4202,7 +5132,8 @@
       // Exam hint button
       $('btn-use-hint')?.addEventListener('click', () => {
         if (state.hints <= 0) return;
-        const q = SUBJECTS[state.lessonIdx].exam[state.exam.idx];
+        const q = state.exam && state.exam.questions[state.exam.idx];
+        if (!q) return;
         const wrongs = q.opts.map((_, i) => i).filter((i) => i !== q.ans);
         state.exam.eliminated = wrongs.slice(0, 2);
         state.hints--;
@@ -4245,9 +5176,10 @@
 
       const p = state.phase;
       if (p === 'BREAK' || p === 'TO_CAFETERIA' || p === 'TO_UPSTAIRS' || p === 'TO_CEREMONY') {
-        // Check 6-A vs Corridor vs 6-B vs 5-A vs Stairs
-        const in6ADoor = nz >= 0.8 && nz <= 2.4 && nx >= 4.7 && nx <= 6.2;
-        const in6BDoor = nx >= 17.6 && nx <= 19.2 && nz >= -2.5 && nz <= -1.2;
+        // Check 6-C vs Corridor vs 6-B / 6-A vs 5-A vs Stairs
+        const in6CDoor = nz >= 0.8 && nz <= 2.4 && nx >= 4.7 && nx <= 6.2;
+        const in6BDoor = nx >= 9.7 && nx <= 11.3 && nz >= -2.5 && nz <= -1.2;
+        const in6ADoor = nx >= 17.6 && nx <= 19.2 && nz >= -2.5 && nz <= -1.2;
         const in5ADoor = nx >= 17.6 && nx <= 19.2 && nz >= 4.8 && nz <= 6.1;
         const inEastStair = nz >= 1.0 && nz <= 2.8 && nx >= 22.0;
         const inSouthStair = nx >= 11.6 && nx <= 13.4 && nz >= 4.9;
@@ -4264,22 +5196,29 @@
           nx = clamp(nx, 11.75, 13.25); nz = clamp(nz, 4.9, 9.8);
           if (state.stairCooldown <= 0) { playStairStep(true); state.stairCooldown = 0.28; }
           if (nz > 9.1) { startInfirmaryFloor(); return; }
-        } else if (in6ADoor || in6BDoor || in5ADoor) {
+        } else if (in6CDoor || in6BDoor || in6ADoor || in5ADoor) {
           // free doorway transition
         } else if (nx < 5.4) {
           nx = clamp(nx, -5.0, 5.1); nz = clamp(nz, -4.1, 4.3);
-        } else if (nz < -2.0) {
-          nx = clamp(nx, 16.2, 20.6); nz = clamp(nz, -6.3, -2.1);
+        } else if (nz < -2.0 && nx < 15.8) {
+          nx = clamp(nx, 7.0, 14.5); nz = clamp(nz, -6.3, -2.1);
           if (state.otherRoomWarnCooldown <= 0 && state.inOtherRoom !== '6-B') {
             state.inOtherRoom = '6-B';
-            speakLine('6-B Mertcan', 'Aaa 6-A’dan biri sınıfımıza girdi!', otherRoomStudents[0].profile, otherRoomStudents[0].obj, 'student', true);
+            speakLine('6-B Arda', 'Aaa 6-C’den biri sınıfımıza girdi!', otherRoomStudents[4].profile, otherRoomStudents[4].obj, 'student', true);
             setTimeout(() => openPrincipalModal('warn', '6-B'), 750);
+          }
+        } else if (nz < -2.0) {
+          nx = clamp(nx, 16.2, 20.6); nz = clamp(nz, -6.3, -2.1);
+          if (state.otherRoomWarnCooldown <= 0 && state.inOtherRoom !== '6-A') {
+            state.inOtherRoom = '6-A';
+            speakLine('6-A Mertcan', 'Aaa 6-C’den biri sınıfımıza girdi!', otherRoomStudents[0].profile, otherRoomStudents[0].obj, 'student', true);
+            setTimeout(() => openPrincipalModal('warn', '6-A'), 750);
           }
         } else if (nz > 5.5) {
           nx = clamp(nx, 16.2, 20.6); nz = clamp(nz, 5.6, 9.9);
           if (state.otherRoomWarnCooldown <= 0 && state.inOtherRoom !== '5-A') {
             state.inOtherRoom = '5-A';
-            speakLine('5-A Ali', 'Hocam 6-A’lı biri geldi!', otherRoomStudents[2].profile, otherRoomStudents[2].obj, 'student', true);
+            speakLine('5-A Ali', 'Hocam 6-C’li biri geldi!', otherRoomStudents[2].profile, otherRoomStudents[2].obj, 'student', true);
             setTimeout(() => openPrincipalModal('warn', '5-A'), 750);
           }
         } else {
@@ -4294,6 +5233,8 @@
         } else {
           nx = clamp(nx, -9.4, 9.4); nz = clamp(nz, -4.0, 6.4);
         }
+      } else if (p === 'LECTURE' && state.movableLesson) {
+        nx = clamp(nx, -9.2, 9.2); nz = clamp(nz, 8.2, 18.8); // spor salonu (-2. kat)
       } else if (p === 'LONG_BREAK') {
         nx = clamp(nx, -22.5, 22.5); nz = clamp(nz, -14.5, 17.5);
       } else if (p === 'UPSTAIRS') {
@@ -4357,6 +5298,7 @@
         if (clockHourHand) clockHourHand.rotation.z = -sec * 0.015;
         treesToSway.forEach((t, i) => { t.rotation.z = Math.sin(sec * 1.1 + i) * 0.04; });
         waterBubbles.forEach((b, i) => { b.position.y = 1.06 + ((sec * 0.35 + i * 0.3) % 0.45); });
+        if (state.phase === 'BREAK') Object.values(schoolFriends).forEach((o, i) => { if (o && o.visible) o.position.y = Math.abs(Math.sin(sec * 2.2 + i * 1.27)) * 0.03; });
 
         // Flag rising & wave in Ceremony
         if (ceremonyFlagMesh) {
@@ -4364,9 +5306,9 @@
           ceremonyFlagMesh.rotation.y = Math.sin(sec * 3.0) * 0.12;
         }
 
-        // Hinged 6-A door swing
+        // Hinged 6-C door swing
         if (classDoorPivot) {
-          const wantOpen = state.phase === 'BREAK' || state.phase === 'TO_CAFETERIA' || state.phase === 'TO_UPSTAIRS' || state.phase === 'TO_CEREMONY' || state.principal.active;
+          const wantOpen = state.phase === 'BREAK' || state.phase === 'TO_CLASS' || state.phase === 'TO_CAFETERIA' || state.phase === 'TO_UPSTAIRS' || state.phase === 'TO_CEREMONY' || state.principal.active;
           classDoorPivot.rotation.y = lerp(classDoorPivot.rotation.y, wantOpen ? -1.4 : 0, dt * 4.5);
         }
 
@@ -4420,7 +5362,7 @@
         }
 
         // Principal surprise visit walk
-        if (state.principal.active && principalObj && state.principal.room === '6-A') {
+        if (state.principal.active && principalObj && state.principal.room === '6-C') {
           if (state.principal.phase === 'walkIn') {
             principalObj.position.x = lerp(principalObj.position.x, state.principal.targetX, dt * 2.0);
             principalObj.position.z = lerp(principalObj.position.z, state.principal.targetZ, dt * 2.0);
@@ -4435,8 +5377,11 @@
           }
         }
 
+        // Sinifa donus yuruyusu animasyonu
+        if (state.phase === 'TO_CLASS') updateReturnToClassroom(dt, sec);
+
         // Break & Cafeteria & Long Break timers
-        if (state.phase === 'BREAK' && !state.lessonPaused) {
+        if (state.phase === 'BREAK') { // teneffus sayaci: modal/bayrak ne olursa olsun 40sn isler, bitince zil calar
           state.timeLeft -= dt;
           if (!state.boardInviteDone && state.timeLeft <= BREAK_DURATION - 9) {
             state.boardInviteDone = true;
@@ -4446,7 +5391,8 @@
             $('board-invite-banner')?.classList.remove('hidden');
             speakLine(fr.name, `Knk gel tahtada kendi aramızda oyun oynayalım!`, fr.voice, schoolFriends[fr.id], 'student', false);
           }
-          if (state.timeLeft <= 0) startLesson(state.lessonIdx + 1);
+          if (!state.breakWarned && state.timeLeft <= 5) { state.breakWarned = true; showToast('⏱️ Son 5 saniye! Zil çalınca herkes 6-C sınıfına geçecek!', 'warn'); }
+          if (state.timeLeft <= 0) startReturnToClassroom(false);
           if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
         } else if (state.phase === 'CAFETERIA') {
           state.timeLeft -= dt;
@@ -4454,7 +5400,14 @@
           if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
         } else if (state.phase === 'LONG_BREAK') {
           state.timeLeft -= dt;
-          if (state.timeLeft <= 0) startLesson(2);
+          if (!state.breakWarned && state.timeLeft <= 5) { state.breakWarned = true; showToast('⏱️ Son 5 saniye! Zil çalınca herkes 6-C sınıfına geçecek!', 'warn'); }
+          if (state.timeLeft <= 0) startReturnToClassroom(true);
+          if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
+        } else if (state.phase === 'TENNIS' || state.phase === 'BASKETBALL' || state.phase === 'FOOTBALL') { // oyunlar da 40sn'ye dahil
+          // Oyunlar da teneffus suresine dahildir: zil calinca herkes sinifa gecer
+          state.timeLeft -= dt;
+          if (!state.breakWarned && state.timeLeft <= 5) { state.breakWarned = true; showToast('⏱️ Son 5 saniye! Zil çalınca herkes 6-C sınıfına geçecek!', 'warn'); }
+          if (state.timeLeft <= 0) { if (state.activityKey === 'beden') finishOutdoorPe(); else startReturnToClassroom(state.phase !== 'TENNIS'); }
           if ($('hud-timer')) $('hud-timer').textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
         } else if (state.phase === 'BUS') {
           // Scroll sunset street scenery toward +Z (bus moves forward along -Z)
@@ -4474,6 +5427,7 @@
               playBusHorn();
               speakLine('Mustafa Abi', 'Geldik bakalım! Çantalarınızı unutmayın, iyi dinlenmeler çocuklar!', BUS_DRIVER_PROFILE, busDriverObj, 'driver', true);
               showToast('🏠 Mahalleye vardık! Block Blast’a devam edebilir veya E-Karneni açabilirsin.', 'good');
+              $('btn-next-day')?.classList.remove('hidden');
             }
           }
           if ($('hud-timer')) $('hud-timer').textContent = state.bus.arrived ? 'Evde!' : `${Math.ceil(state.bus.timeLeft)}s`;
@@ -4547,6 +5501,13 @@
         } else if (state.phase === 'BUS') {
           const bob = Math.sin(sec * 7.2) * 0.014;
           camera.position.set(state.player.x, 1.50 + bob, state.player.z);
+          camera.rotation.set(state.camera.pitch, state.camera.yaw, 0);
+        } else if (state.phase === 'TO_CLASS') {
+          camera.position.set(state.player.x, 1.62, state.player.z);
+          camera.rotation.set(state.camera.pitch, state.camera.yaw, 0);
+        } else if (state.phase === 'LECTURE' && state.movableLesson) {
+          if (!isAnyModalOpen()) updatePlayerWalk(dt);
+          camera.position.set(state.player.x, 1.62, state.player.z);
           camera.rotation.set(state.camera.pitch, state.camera.yaw, 0);
         } else if (state.phase === 'LECTURE') {
           camera.position.set(state.player.x, 1.42, state.player.z);
