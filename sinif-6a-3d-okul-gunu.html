@@ -1655,7 +1655,8 @@
         schoolFriends[f.id] = obj;
       });
 
-      // Ingilizce dersine baska siniflardan gelen misafir ogrenciler (yalnizca Ingilizce dersinde gorunur)
+      // Ingilizce SEVIYE GRUBU: 6. siniflarin en iyi ogrencileri 6-C Ingilizcesinde bulusur (6-A/6-B'nin en iyileri buraya gelir).
+      // Ortadaki grup 6-B Ingilizcesinde, en zayif grup 6-A Ingilizcesindedir. 5. siniflar tamamen ayri siniflarda ogrenir — 5-A'dan kimse 6-C Ingilizcesine gelmez.
       [['6-A Mertcan', 0x0284c7, 0x2c221b, -3.6, -3.7, 0], ['6-A İrem', 0xf472b6, 0x4a2f1e, 3.6, -3.7, 0], ['6-B Arda', 0x9333ea, 0x1e293b, -4.7, 0.8, Math.PI / 2], ['6-B Melis', 0xf43f5e, 0x78350f, 4.7, -1.4, -Math.PI / 2]].forEach(([nm, sc, hc, gx, gz, ry]) => {
         const o = makeCharacter(sc, hc, 0.9, schoolGroup, nm);
         o.position.set(gx, 0, gz); o.rotation.y = ry; o.visible = false;
@@ -2591,12 +2592,13 @@
 
       seatFriendsInClassroom();
       state.movableLesson = false; state.outdoorPe = false;
-      englishGuestObjs.forEach((o) => { o.visible = state.lessonIdx === 4; }); // Ingilizceye 6-A/6-B'den de ogrenciler gelir
+      englishGuestObjs.forEach((o) => { o.visible = state.lessonIdx === 4; }); // yalniz 6-A/6-B en iyi ogrencileri gelir; 5-A gelmez
       state.player.x = 0; state.player.z = 2.55;
       state.camera.yaw = 0; state.camera.pitch = -0.04;
-      updateChalkboardText(['Ders başladı! Tahtadaki notları defterine al (E).']);
+      updateChalkboardText(state.lessonIdx === 4 ? ['Level groups: 6-C = best 6th graders ⭐', '6-B = middle group • 6-A = practice group', '5th grades learn separately.'] : ['Ders başladı! Tahtadaki notları defterine al (E).']);
+      if (state.lessonIdx === 4) showToast('🇬🇧 İngilizce seviyeye göre: 6. sınıfların en iyileri 6-C sınıfında bizde, ortalar 6-B grubunda, en zayıflar 6-A grubunda. 5. sınıflar kendi aralarında ayrı — 5-A sınıfından kimse gelmiyor!', 'info');
       playBell();
-      const introText = state.lessonIdx === 4 ? 'Hello 6-C! Welcome to English! Dear friends from 6-A and 6-B, welcome to our class!' : `Günaydın 6-C! ${subj.name} dersimiz başladı. Notları kaçırmayın!`;
+      const introText = state.lessonIdx === 4 ? 'Hello 6-C! Welcome to English! Friends from 6-A and 6-B — the best English speakers of 6th grade — welcome to our class!' : `Günaydın 6-C! ${subj.name} dersimiz başladı. Notları kaçırmayın!`;
       const voiceForIntro = state.lessonIdx === 4 ? { ...subj.voice, lang: 'en-US' } : subj.voice;
       speakLine(subj.teacher, introText, voiceForIntro, teacherObj, 'teacher', true);
       updateTimetableBoard();
