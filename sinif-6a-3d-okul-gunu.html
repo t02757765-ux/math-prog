@@ -998,7 +998,7 @@
 
     // Haftalik ders programi (okuldaki gercek program — 6-C, gun gun ilerler)
     const ACTIVITIES = {
-      iskills: { name: 'İSKILLS', teacher: 'Doğal Hoca', shirt: 0xf97316, hair: 0x2b1d14, voice: { pitch: 0.92, rate: 1.03, synthBase: 205 }, notes: ["1) Reading: 'The quick brown fox jumps over the lazy dog.'", "2) Listen & repeat: 'I can speak English clearly.'", "3) Pronunciation: th — think, thanks, three, Thursday", "4) Repeat loudly: 'She sells seashells by the seashore.'"], intro: 'Hello 6-C! Welcome to İSKILLS! Today we read, listen and practice pronunciation. Listen carefully — I will speak English all lesson!' },
+      iskills: { name: 'İSKILLS', teacher: 'Doğal Hoca', shirt: 0xf97316, hair: 0x2b1d14, voice: { pitch: 0.88, rate: 1.03, synthBase: 195 }, notes: ["1) Reading: 'The quick brown fox jumps over the lazy dog.'", "2) Listen & repeat: 'I can speak English clearly.'", "3) Pronunciation: th — think, thanks, three, Thursday", "4) Repeat loudly: 'She sells seashells by the seashore.'"], intro: 'Hello 6-C! Welcome to İSKILLS! Today we read, listen and practice pronunciation. Listen carefully — I will speak English all lesson!' },
       bilisim: { name: 'Bilişim', teacher: 'Ebru Hoca', shirt: 0x06b6d4, hair: 0x4a2f1e, voice: { pitch: 1.32, rate: 1.05, synthBase: 350 }, notes: ['1) Bilgisayar: Veri işleyen makine', '2) Donanım: Görünen parçalar', '3) Yazılım: Programlar', '4) İnternet güvenliği çok önemli'], intro: 'Bilişim Kulübü dersindeyiz! Yemekhanenin yanındaki Bilişim Odasında bilgisayarlar dünyasını keşfediyoruz.' },
       etkinlik: { name: 'S. Etkinlik', teacher: 'Murat Hoca', shirt: 0x78350f, hair: 0x3b2314, voice: { pitch: 0.90, rate: 1.00, synthBase: 200 }, notes: ['1) Kulüp çalışmaları', '2) Sosyal sorumluluk projeleri', '3) Sanat ve spor etkinlikleri', '4) Sınıfça güzel bir proje'], intro: 'Etkinlik saatindeyiz! Sınıfça harika bir proje yapacağız.' },
       isp: { name: 'İspanyolca', teacher: 'Veda Hoca', shirt: 0x14b8a6, hair: 0x2b1d14, voice: { pitch: 1.32, rate: 1.05, synthBase: 345 }, notes: ['1) ¡Hola! = Merhaba', '2) Gracias = Teşekkürler', '3) Colores: rojo, azul, verde, amarillo', '4) Números: uno, dos, tres, cuatro'], intro: '¡Hola, 6-C! Bienvenidos a la clase de español. Hoy aprendemos palabras nuevas.' },
@@ -1331,7 +1331,15 @@
           u.lang = langPref;
           u.pitch = profile?.pitch ?? 1.0;
           u.rate = profile?.rate ?? 1.0;
-          const prefVoice = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(langPref.slice(0, 2)));
+          // Cinsiyete uygun ses sec: hoca/ogrenci kizsa kadin sesi, erkekse erkek sesi (dil ne olursa olsun)
+          const langVoices = window.speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith(langPref.slice(0, 2)));
+          const wantFemale = (profile?.pitch ?? 1.0) >= 1.2;
+          const femaleVoiceRe = /female|aria|zira|jenny|samantha|emma|amy|amelia|serena|fiona|tessa|elena|sabina|luciana|paulina|maria|katja|amelie|google türkçe/i;
+          const maleVoiceRe = /male|david|guy|christopher|eric|roger|brian|ryan|daniel|thomas|george|alex|fred|jorge|raul|diego|juan|conrad|stefan|andreas|emre|tolga/i;
+          // Not: "female" kelimesi "male" icerdigi icin erkek seciminde female isimliler once elenir
+          let prefVoice = langVoices.find((v) => wantFemale ? femaleVoiceRe.test(v.name) : (maleVoiceRe.test(v.name) && !/female/i.test(v.name)));
+          if (!prefVoice) prefVoice = langVoices.find((v) => wantFemale ? (!maleVoiceRe.test(v.name) || /female/i.test(v.name)) : !femaleVoiceRe.test(v.name));
+          if (!prefVoice) prefVoice = langVoices[0];
           if (prefVoice) u.voice = prefVoice;
           window.speechSynthesis.speak(u);
           spokeTTS = true;
