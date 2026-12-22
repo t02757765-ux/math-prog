@@ -1966,15 +1966,15 @@
 
       busHostessObj = makeCharacter(0xf97316, 0x3b2314, 0.88, busGroup, 'Fatma Abla');
       busHostessObj.position.set(1.05, 0.04, -3.05);
-      busHostessObj.rotation.y = -0.35;
+      busHostessObj.rotation.y = Math.PI + 0.3; // öne bakıyor (yolcular gibi)
       busPassengersObjs.hostess = busHostessObj;
 
-      // Seated Classmates (facing -Z or slightly turned toward you!)
+      // Seated Classmates (facing forward -Z, gidiş yönüne)
       const busKids = [
-        { id: 'kerem', f: FRIENDS[0], x: 1.12, z: -0.35, ry: -1.1 },
-        { id: 'zeynep', f: FRIENDS[1], x: -1.12, z: -0.35, ry: 0.25 },
-        { id: 'ege', f: FRIENDS[2], x: 1.12, z: 1.42, ry: -Math.PI / 2 },
-        { id: 'ela', f: FRIENDS[3], x: 1.12, z: -2.12, ry: -0.5 }
+        { id: 'kerem', f: FRIENDS[0], x: 1.12, z: -0.35, ry: Math.PI - 0.18 },
+        { id: 'zeynep', f: FRIENDS[1], x: -1.12, z: -0.35, ry: Math.PI + 0.10 },
+        { id: 'ege', f: FRIENDS[2], x: 1.12, z: 1.42, ry: Math.PI - 0.05 },
+        { id: 'ela', f: FRIENDS[3], x: 1.12, z: -2.12, ry: Math.PI + 0.22 }
       ];
       busKids.forEach((k) => {
         const o = makeCharacter(k.f.shirt, k.f.hair, 0.84, busGroup, k.f.name);
