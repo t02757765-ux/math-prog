@@ -1339,6 +1339,7 @@
           // Not: "female" kelimesi "male" icerdigi icin erkek seciminde female isimliler once elenir
           let prefVoice = langVoices.find((v) => wantFemale ? femaleVoiceRe.test(v.name) : (maleVoiceRe.test(v.name) && !/female/i.test(v.name)));
           if (!prefVoice) prefVoice = langVoices.find((v) => wantFemale ? (!maleVoiceRe.test(v.name) || /female/i.test(v.name)) : !femaleVoiceRe.test(v.name));
+          if (!prefVoice) { const allVoices = window.speechSynthesis.getVoices(); prefVoice = allVoices.find((v) => wantFemale ? femaleVoiceRe.test(v.name) : (maleVoiceRe.test(v.name) && !/female/i.test(v.name))); } // dildeki ses bulunamazsa baska dildeki uygun cinsiyet sesi (kiz hoca hic erkek sesi almaz)
           if (!prefVoice) prefVoice = langVoices[0];
           if (prefVoice) u.voice = prefVoice;
           window.speechSynthesis.speak(u);
