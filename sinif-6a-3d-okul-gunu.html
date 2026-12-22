@@ -1906,8 +1906,9 @@
       bilisimSignOut.position.set(-9.86, 2.9, 0); bilisimSignOut.rotation.y = Math.PI / 2; cafeteriaGroup.add(bilisimSignOut);
       const bilisimSignIn = makePlaquePlane('💻 BİLİŞİM KULÜBÜ', 3.0, 0.6, '#075985', '#e0f2fe');
       bilisimSignIn.position.set(-10.14, 2.9, 0); bilisimSignIn.rotation.y = -Math.PI / 2; cafeteriaGroup.add(bilisimSignIn);
-      const bilBoard = makePlaquePlane('BİLİŞİM KULÜBÜ\nBilgisayar • Kodlama • STEM', 3.6, 1.05, '#0f172a', '#bae6fd', 'bold 36px Nunito, sans-serif');
-      bilBoard.position.set(-22.85, 2.5, 0); bilBoard.rotation.y = Math.PI / 2; cafeteriaGroup.add(bilBoard);
+      makeBox(0.08, 1.95, 3.85, 0x78350f, -22.92, 1.95, 0, cafeteriaGroup); // tahta cercevesi
+      const bilBoard = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.85), new THREE.MeshBasicMaterial({ map: boardTex }));
+      bilBoard.position.set(-22.85, 1.95, 0); bilBoard.rotation.y = Math.PI / 2; cafeteriaGroup.add(bilBoard); // CANLI tahta: hocanin notlari burada da gorunur
       const bilStations = [];
       [-3.6, -1.2, 1.2, 3.6].forEach((sz) => { [-13.5, -16, -18.5].forEach((sx) => bilStations.push([sx, sz])); });
       bilStations.slice(0, 11).forEach(([sx, sz], i) => {
@@ -1922,6 +1923,17 @@
         o.position.set(sx + 0.85, 0, sz); o.rotation.y = -Math.PI / 2;
         bilisimFriends[f.id] = o;
       });
+      // OYUNCUNUN KENDI BILGISAYARI (tam onunde)
+      makeBox(1.5, 0.07, 0.95, 0x92400e, -12.35, 0.75, 0, cafeteriaGroup);
+      makeBox(0.08, 0.72, 0.85, 0x78350f, -13.0, 0.37, 0, cafeteriaGroup);
+      makeBox(0.08, 0.72, 0.85, 0x78350f, -11.7, 0.37, 0, cafeteriaGroup);
+      makeBox(0.52, 0.36, 0.05, 0x0f172a, -12.82, 1.07, 0, cafeteriaGroup);
+      makeBox(0.46, 0.3, 0.02, 0x4ade80, -12.78, 1.07, 0, cafeteriaGroup);
+      makeBox(0.6, 0.04, 0.32, 0x1e293b, -12.15, 0.8, 0, cafeteriaGroup);
+      makeBox(0.34, 0.03, 0.26, 0x38bdf8, -11.95, 0.79, 0.28, cafeteriaGroup); // oyuncu defteri
+      const playerPcSign = makePlaquePlane('SENİN BİLGİSAYARIN 💻', 1.5, 0.34, '#14532d', '#bbf7d0');
+      playerPcSign.position.set(-12.8, 1.5, 0); playerPcSign.rotation.y = Math.PI / 2; cafeteriaGroup.add(playerPcSign);
+
       bilisimTeacherObj = makeCharacter(ACTIVITIES.bilisim.shirt, ACTIVITIES.bilisim.hair, 1.03, cafeteriaGroup, ACTIVITIES.bilisim.teacher);
       bilisimTeacherObj.position.set(-21.2, 0, 0); bilisimTeacherObj.rotation.y = Math.PI / 2;
 
@@ -1933,7 +1945,10 @@
       makeBox(0.2, 4.2, 12.5, 0xfca5a5, 10, 2.1, 13.25, cafeteriaGroup);
       makeBox(1.7, 2.6, 0.06, 0x7f1d1d, 0, 1.3, 7.12, cafeteriaGroup); // kapi paneli (paylasilan duvar)
       const gymSign = makePlaquePlane('🏃 SPOR SALONU • -2. KAT', 3.4, 0.55, '#7f1d1d', '#fee2e2');
-      gymSign.position.set(0, 2.9, 7.18); cafeteriaGroup.add(gymSign);
+      gymSign.position.set(0, 3.35, 7.18); cafeteriaGroup.add(gymSign);
+      makeBox(3.85, 1.95, 0.08, 0x78350f, 0, 1.9, 7.14, cafeteriaGroup);
+      const gymBoard = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.85), new THREE.MeshBasicMaterial({ map: boardTex }));
+      gymBoard.position.set(0, 1.9, 7.2); cafeteriaGroup.add(gymBoard); // CANLI tahta
       [[-5, 11], [0, 11], [5, 11], [-5, 16], [5, 16]].forEach(([mx, mz], i) => makeBox(2.2, 0.08, 1.4, [0x38bdf8, 0xfb7185, 0xfacc15, 0x4ade80, 0xa78bfa][i], mx, 0.04, mz, cafeteriaGroup));
       [[-7, 14], [7, 14], [-2, 14.5], [2, 14.5]].forEach(([cx, cz]) => makeBox(0.35, 0.5, 0.35, 0xf97316, cx, 0.25, cz, cafeteriaGroup));
       makeBox(1.4, 0.9, 0.08, 0xf8fafc, 0, 3.1, 19.35, cafeteriaGroup);
@@ -2084,7 +2099,10 @@
       makeBox(0.2, 3.6, 10, 0xfef3c7, 22, 1.8, 0, upstairsGroup);
       makeBox(0.06, 2.6, 1.7, 0x78350f, 8.12, 1.3, 0, upstairsGroup); // kapi paneli (paylasilan duvar x=8)
       const libSign = makePlaquePlane('📚 KÜTÜPHANE', 3.2, 0.6, '#92400e', '#fef3c7');
-      libSign.position.set(21.85, 2.8, 0); libSign.rotation.y = -Math.PI / 2; upstairsGroup.add(libSign);
+      libSign.position.set(21.85, 3.2, 0); libSign.rotation.y = -Math.PI / 2; upstairsGroup.add(libSign);
+      makeBox(0.08, 1.95, 3.85, 0x78350f, 21.92, 1.85, 0, upstairsGroup);
+      const libBoard = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.85), new THREE.MeshBasicMaterial({ map: boardTex }));
+      libBoard.position.set(21.85, 1.85, 0); libBoard.rotation.y = -Math.PI / 2; upstairsGroup.add(libBoard); // CANLI tahta
       const bookColors = [0xef4444, 0x3b82f6, 0x22c55e, 0xf59e0b, 0xa855f7, 0xec4899, 0x14b8a6, 0xf97316];
       [-4.45, 4.45].forEach((sz) => {
         [10.5, 13.5, 16.5, 19.5].forEach((sx) => {
